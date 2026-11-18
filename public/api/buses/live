@@ -1,0 +1,15 @@
+{
+  "success": true,
+  "bus": {
+    "busNo": "AP-39-Z-4821",
+    "route": "పాడేరు - మినుములూరు - పెదబయలు",
+    "service": "APSRTC Telugu Velugu Ordinary Service",
+    "liveLat": 18.0833,
+    "liveLng": 82.6667,
+    "speed": 42,
+    "currentStop": "మినుములూరు జలపాతం (Minumuluru)",
+    "nextStop": "పెదబయలు ఘాట్ (Pedabayalu)",
+    "etaMinutes": 8,
+    "status": "సమయానికి నడుస్తోంది (On Time)"
+  }
+}

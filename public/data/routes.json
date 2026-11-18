@@ -1,0 +1,328 @@
+[
+  {
+    "id": "paderu-araku",
+    "from": "Paderu",
+    "to": "Araku",
+    "distance": "68 km",
+    "distanceKm": 68,
+    "time": "2h 30m",
+    "fare": 49,
+    "busNo": "AP-31-Z-1234",
+    "stops": ["Paderu Depot", "Minumuluru", "Chaparai", "Borra Road", "Araku Valley"],
+    "coordinates": [
+      [18.0821, 82.6700],
+      [18.1500, 82.7200],
+      [18.2800, 82.8300],
+      [18.3273, 82.8775]
+    ]
+  },
+  {
+    "id": "paderu-pedabayalu",
+    "from": "Paderu",
+    "to": "Pedabayalu",
+    "distance": "45 km",
+    "distanceKm": 45,
+    "time": "1h 30m",
+    "fare": 35,
+    "busNo": "AP-31-Z-1045",
+    "stops": ["Paderu Depot", "Minumuluru", "Gudem Junction", "Matsyapuram", "Pedabayalu"],
+    "coordinates": [
+      [18.0821, 82.6700],
+      [18.1500, 82.7200],
+      [18.2100, 82.6200],
+      [18.2560, 82.5230]
+    ]
+  },
+  {
+    "id": "paderu-chintapalli",
+    "from": "Paderu",
+    "to": "Chintapalli",
+    "distance": "60 km",
+    "distanceKm": 60,
+    "time": "2h 00m",
+    "fare": 45,
+    "busNo": "AP-31-Z-2211",
+    "stops": ["Paderu Depot", "Tajangi Reservoir", "Lammasingi Cross", "Chintapalli Centre"],
+    "coordinates": [
+      [18.0821, 82.6700],
+      [17.9800, 82.6000],
+      [17.9100, 82.5200],
+      [17.8732, 82.3551]
+    ]
+  },
+  {
+    "id": "paderu-vizag",
+    "from": "Paderu",
+    "to": "Vizag",
+    "distance": "110 km",
+    "distanceKm": 110,
+    "time": "3h 30m",
+    "fare": 120,
+    "busNo": "AP-31-Z-9988",
+    "stops": ["Paderu Depot", "Vaddadi", "Chodavaram", "Anakapalle", "Vizag RTC Complex"],
+    "coordinates": [
+      [18.0821, 82.6700],
+      [17.9200, 82.8500],
+      [17.7800, 83.0000],
+      [17.6868, 83.2185]
+    ]
+  },
+  {
+    "id": "paderu-borra",
+    "from": "Paderu",
+    "to": "Borra",
+    "distance": "55 km",
+    "distanceKm": 55,
+    "time": "1h 45m",
+    "fare": 40,
+    "busNo": "AP-31-Z-3055",
+    "stops": ["Paderu Depot", "Minumuluru", "Ananthagiri", "Borra Caves"],
+    "coordinates": [
+      [18.0821, 82.6700],
+      [18.1500, 82.7200],
+      [18.2300, 82.9000],
+      [18.2800, 83.0400]
+    ]
+  },
+  {
+    "id": "paderu-gmadugula",
+    "from": "Paderu",
+    "to": "G.Madugula",
+    "distance": "32 km",
+    "distanceKm": 32,
+    "time": "1h 10m",
+    "fare": 28,
+    "busNo": "AP-31-Z-1032",
+    "stops": ["Paderu Depot", "Bheemavaram", "Sagara", "G.Madugula"],
+    "coordinates": [
+      [18.0821, 82.6700],
+      [18.0200, 82.6000],
+      [17.9700, 82.5200]
+    ]
+  },
+  {
+    "id": "paderu-chodavaram",
+    "from": "Paderu",
+    "to": "Chodavaram",
+    "distance": "70 km",
+    "distanceKm": 70,
+    "time": "2h 15m",
+    "fare": 65,
+    "busNo": "AP-31-Z-4070",
+    "stops": ["Paderu Depot", "Ghat Road", "Vaddadi", "Chodavaram"],
+    "coordinates": [
+      [18.0821, 82.6700],
+      [17.9800, 82.8000],
+      [17.8300, 82.9300]
+    ]
+  },
+  {
+    "id": "paderu-narsipatnam",
+    "from": "Paderu",
+    "to": "Narsipatnam",
+    "distance": "85 km",
+    "distanceKm": 85,
+    "time": "2h 45m",
+    "fare": 80,
+    "busNo": "AP-31-Z-5085",
+    "stops": ["Paderu Depot", "Chintapalli Cross", "Downuru", "Narsipatnam"],
+    "coordinates": [
+      [18.0821, 82.6700],
+      [17.8800, 82.4800],
+      [17.6700, 82.6100]
+    ]
+  },
+  {
+    "id": "paderu-tuni",
+    "from": "Paderu",
+    "to": "Tuni",
+    "distance": "125 km",
+    "distanceKm": 125,
+    "time": "4h 00m",
+    "fare": 130,
+    "busNo": "AP-31-Z-6125",
+    "stops": ["Paderu Depot", "Chintapalli", "Narsipatnam", "Kotananduru", "Tuni RTC"],
+    "coordinates": [
+      [18.0821, 82.6700],
+      [17.8700, 82.3500],
+      [17.3500, 82.5500]
+    ]
+  },
+  {
+    "id": "paderu-hukumpeta",
+    "from": "Paderu",
+    "to": "Hukumpeta",
+    "distance": "22 km",
+    "distanceKm": 22,
+    "time": "45m",
+    "fare": 20,
+    "busNo": "AP-31-Z-7022",
+    "stops": ["Paderu Depot", "Gonthevanipalem", "Hukumpeta Centre"],
+    "coordinates": [
+      [18.0821, 82.6700],
+      [18.1200, 82.6900],
+      [18.1700, 82.7100]
+    ]
+  },
+  {
+    "id": "paderu-munchingputtu",
+    "from": "Paderu",
+    "to": "Munchingputtu",
+    "distance": "75 km",
+    "distanceKm": 75,
+    "time": "2h 50m",
+    "fare": 60,
+    "busNo": "AP-31-Z-8075",
+    "stops": ["Paderu Depot", "Pedabayalu Junction", "Jolaput Road", "Munchingputtu"],
+    "coordinates": [
+      [18.0821, 82.6700],
+      [18.2500, 82.5200],
+      [18.4200, 82.5000]
+    ]
+  },
+  {
+    "id": "paderu-gkveedhi",
+    "from": "Paderu",
+    "to": "G.K.Veedhi",
+    "distance": "90 km",
+    "distanceKm": 90,
+    "time": "3h 10m",
+    "fare": 75,
+    "busNo": "AP-31-Z-9090",
+    "stops": ["Paderu Depot", "Chintapalli", "Lammasingi", "Sileru Road", "G.K.Veedhi"],
+    "coordinates": [
+      [18.0821, 82.6700],
+      [17.8700, 82.3500],
+      [17.8000, 82.2000]
+    ]
+  },
+  {
+    "id": "paderu-ananthagiri",
+    "from": "Paderu",
+    "to": "Ananthagiri",
+    "distance": "48 km",
+    "distanceKm": 48,
+    "time": "1h 35m",
+    "fare": 38,
+    "busNo": "AP-31-Z-1048",
+    "stops": ["Paderu Depot", "Minumuluru Coffee Plantations", "Tyda", "Ananthagiri Coffee Estate"],
+    "coordinates": [
+      [18.0821, 82.6700],
+      [18.1500, 82.7200],
+      [18.2300, 82.9000]
+    ]
+  },
+  {
+    "id": "paderu-koyyuru",
+    "from": "Paderu",
+    "to": "Koyyuru",
+    "distance": "78 km",
+    "distanceKm": 78,
+    "time": "2h 40m",
+    "fare": 65,
+    "busNo": "AP-31-Z-1078",
+    "stops": ["Paderu Depot", "G.Madugula", "Mampa", "Koyyuru"],
+    "coordinates": [
+      [18.0821, 82.6700],
+      [17.9700, 82.5200],
+      [17.7500, 82.2500]
+    ]
+  },
+  {
+    "id": "paderu-kakinada",
+    "from": "Paderu",
+    "to": "Kakinada",
+    "distance": "165 km",
+    "distanceKm": 165,
+    "time": "5h 15m",
+    "fare": 180,
+    "busNo": "AP-31-Z-1165",
+    "stops": ["Paderu Depot", "Chintapalli", "Narsipatnam", "Tuni", "Kakinada Port Bus Stand"],
+    "coordinates": [
+      [18.0821, 82.6700],
+      [17.8700, 82.3500],
+      [17.3500, 82.5500],
+      [16.9891, 82.2475]
+    ]
+  },
+  {
+    "id": "paderu-minumuluru",
+    "from": "Paderu",
+    "to": "Minumuluru",
+    "distance": "12 km",
+    "distanceKm": 12,
+    "time": "25m",
+    "fare": 15,
+    "busNo": "AP-31-Z-1012",
+    "stops": ["Paderu Depot", "Kothavalasa", "Minumuluru Waterfalls"],
+    "coordinates": [
+      [18.0821, 82.6700],
+      [18.1200, 82.7000],
+      [18.1500, 82.7200]
+    ]
+  },
+  {
+    "id": "paderu-chaparai",
+    "from": "Paderu",
+    "to": "Chaparai",
+    "distance": "52 km",
+    "distanceKm": 52,
+    "time": "1h 40m",
+    "fare": 42,
+    "busNo": "AP-31-Z-1052",
+    "stops": ["Paderu Depot", "Minumuluru", "Chaparai Waterfalls Cascades"],
+    "coordinates": [
+      [18.0821, 82.6700],
+      [18.1500, 82.7200],
+      [18.2800, 82.8300]
+    ]
+  },
+  {
+    "id": "paderu-dumbriguda",
+    "from": "Paderu",
+    "to": "Dumbriguda",
+    "distance": "62 km",
+    "distanceKm": 62,
+    "time": "2h 10m",
+    "fare": 48,
+    "busNo": "AP-31-Z-1062",
+    "stops": ["Paderu Depot", "Minumuluru", "Chaparai", "Dumbriguda Tribal Centre"],
+    "coordinates": [
+      [18.0821, 82.6700],
+      [18.2000, 82.7800],
+      [18.2700, 82.8500]
+    ]
+  },
+  {
+    "id": "paderu-skota",
+    "from": "Paderu",
+    "to": "S.Kota",
+    "distance": "82 km",
+    "distanceKm": 82,
+    "time": "2h 35m",
+    "fare": 75,
+    "busNo": "AP-31-Z-1082",
+    "stops": ["Paderu Depot", "Ananthagiri", "Bowdara Ghat Road", "Srungavarapukota (S.Kota)"],
+    "coordinates": [
+      [18.0821, 82.6700],
+      [18.2300, 82.9000],
+      [18.1100, 83.1500]
+    ]
+  },
+  {
+    "id": "paderu-lambasingi",
+    "from": "Paderu",
+    "to": "Lambasingi",
+    "distance": "50 km",
+    "distanceKm": 50,
+    "time": "1h 35m",
+    "fare": 40,
+    "busNo": "AP-31-Z-1050",
+    "stops": ["Paderu Depot", "Tajangi Water Reservoir", "Cheruvupakalu", "Lambasingi Hill Station"],
+    "coordinates": [
+      [18.0821, 82.6700],
+      [17.9800, 82.6000],
+      [17.9100, 82.5200]
+    ]
+  }
+]

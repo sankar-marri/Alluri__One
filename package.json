@@ -1,0 +1,27 @@
+{
+  "name": "alluri-one-website",
+  "version": "1.0.0",
+  "description": "ALLURI ONE - Paderu Smart Transport, Tourism & Emergency Web Application",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "node backend/server.js",
+    "live": "live-server --port=5500 --no-browser"
+  },
+  "keywords": [
+    "paderu",
+    "alluri-sitharama-raju",
+    "transport",
+    "tourism",
+    "emergency-sos",
+    "stree-shakti"
+  ],
+  "author": "ALLURI ONE Team",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "live-server": "^1.2.2",
+    "mongoose": "^8.4.0"
+  }
+}

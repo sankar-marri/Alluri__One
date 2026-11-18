@@ -1,0 +1,2030 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ALLURI ONE - Paderu Smart Transport, Tourism & Emergency Services</title>
+  <meta name="description" content="Welcome to ALLURI ONE - From Paderu to Every Village. Bus, Auto, Jeep, Tourism & Emergency SOS in Alluri Sitharama Raju District, Andhra Pradesh - 531024.">
+
+  <!-- Google Fonts: Outfit, Plus Jakarta Sans & Inter (Modern Glassmorphic Typography) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Leaflet.js CSS (Free OpenStreetMap, No API Key needed) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ========================================================
+       1. TOP NAVBAR / HEADER
+  ======================================================== -->
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="nav-brand" onclick="window.showSection('hero')">
+        <div class="logo-badge">🚍</div>
+        <div class="logo-text">
+          <h1>ALLURI ONE</h1>
+          <span data-i18n="nav_tagline">PADERU • ASR DISTRICT (531024)</span>
+        </div>
+      </div>
+
+      <!-- Navigation Menu -->
+      <nav>
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="#hero" class="nav-link active" data-section="hero" data-i18n="home">హోమ్</a></li>
+          <li><a href="#booking" class="nav-link" data-section="booking" data-i18n="book_ticket">టికెట్ బుక్ చేయండి</a></li>
+          <li><a href="#tracking" class="nav-link" data-section="tracking" data-i18n="track_bus">లైవ్ బస్సు ట్రాకింగ్</a></li>
+          <li><a href="#qr" class="nav-link" data-section="qr" data-i18n="my_tickets">QR టికెట్ & హిస్టరీ</a></li>
+          <li><a href="#streeshakti" class="nav-link stree-nav-btn" data-section="streeshakti" data-i18n="stree_shakti">🌸 స్త్రీ శక్తి (FREE)</a></li>
+          <li><a href="#buspass" class="nav-link" data-section="buspass" data-i18n="bus_pass">బస్సు పాస్</a></li>
+          <li><a href="#tourist" class="nav-link" data-section="tourist" data-i18n="tourist">పర్యాటకం</a></li>
+          <li><a href="#rooms" class="nav-link" data-section="rooms" data-i18n="room_booking">🏨 రూమ్ బుకింగ్</a></li>
+          <li><a href="#sos" class="nav-link sos-nav-btn" data-section="sos" data-i18n="sos">🚨 SOS (112)</a></li>
+          <li><a href="#profile" class="nav-link" data-section="profile" data-i18n="profile">ప్రొఫైల్</a></li>
+          <li id="navConductorItem" style="display:none;"><a href="#conductor" class="nav-link conductor-nav-btn" data-section="conductor">🚍 కండక్టర్ బోర్డింగ్</a></li>
+          <li id="navAdminItem" style="display:none;"><a href="#admin" class="nav-link" data-section="admin" data-i18n="admin">అడ్మిన్</a></li>
+        </ul>
+      </nav>
+
+      <!-- Right Actions: Language Dropdown & Auth Button -->
+      <div class="nav-actions">
+        <div class="lang-select-wrapper">
+          <span class="lang-icon">🌐</span>
+          <select id="langSelect" class="lang-select" aria-label="Select Language" onchange="window.setSessionLanguage(this.value)">
+            <option value="telugu">తెలుగు (Telugu)</option>
+            <option value="english">English</option>
+            <option value="hindi">हिन्दी (Hindi)</option>
+            <option value="tamil">தமிழ் (Tamil)</option>
+            <option value="malayalam">മലയാളം (Malayalam)</option>
+            <option value="oriya">ଓଡ଼ିଆ (Oriya)</option>
+            <option value="kannada">ಕನ್ನಡ (Kannada)</option>
+            <option value="bengali">বাংলা (Bengali)</option>
+          </select>
+        </div>
+
+        <button id="btnAuthNav" class="btn-auth-nav">
+          🔐 <span data-i18n="login">లాగిన్ / రిజిస్టర్</span>
+        </button>
+
+        <button id="navToggle" class="nav-toggle" aria-label="Toggle Menu">☰</button>
+      </div>
+    </div>
+
+    <!-- APSRTC Telugu Velugu Animated Highway Strip (From Pinterest: Telugu Velugu Ordinary Service) -->
+    <div class="nav-velugu-track" title="APSRTC తెలుగు వెలుగు • పాడేరు డిపో (Paderu Depo)" data-i18n-title="telugu_velugu_badge">
+      <div class="nav-velugu-road">
+        <div class="nav-road-dashes"></div>
+        <div class="nav-bus-rider" onclick="window.showSection('tracking')" role="button" tabindex="0" aria-label="APSRTC Telugu Velugu Bus - Paderu to Tribal Villages">
+          <div class="bus-suspension-wrap">
+            <svg viewBox="0 0 170 54" class="svg-telugu-velugu" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="tvHeadlightBeam" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#fffbeb" stop-opacity="0.95" />
+                  <stop offset="30%" stop-color="#fde047" stop-opacity="0.55" />
+                  <stop offset="100%" stop-color="#fde047" stop-opacity="0" />
+                </linearGradient>
+                <linearGradient id="tvGreenGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#16a34a" />
+                  <stop offset="50%" stop-color="#15803d" />
+                  <stop offset="100%" stop-color="#14532d" />
+                </linearGradient>
+                <linearGradient id="tvGlassGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#e0f2fe" />
+                  <stop offset="60%" stop-color="#7dd3fc" />
+                  <stop offset="100%" stop-color="#0284c7" />
+                </linearGradient>
+                <linearGradient id="tvRimGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#f8fafc" />
+                  <stop offset="50%" stop-color="#cbd5e1" />
+                  <stop offset="100%" stop-color="#64748b" />
+                </linearGradient>
+              </defs>
+              <ellipse cx="68" cy="50" rx="60" ry="3.5" fill="#000000" opacity="0.38" />
+              <!-- Rear ladder -->
+              <line x1="9" y1="11" x2="9" y2="28" stroke="#334155" stroke-width="1.2" />
+              <line x1="12" y1="11" x2="12" y2="28" stroke="#334155" stroke-width="1.2" />
+              <line x1="9" y1="15" x2="12" y2="15" stroke="#334155" stroke-width="1" />
+              <line x1="9" y1="19" x2="12" y2="19" stroke="#334155" stroke-width="1" />
+              <line x1="9" y1="23" x2="12" y2="23" stroke="#334155" stroke-width="1" />
+              <!-- Roof Luggage Carrier -->
+              <line x1="16" y1="6" x2="108" y2="6" stroke="#475569" stroke-width="1.4" stroke-linecap="round" />
+              <line x1="16" y1="9" x2="108" y2="9" stroke="#475569" stroke-width="1.2" />
+              <line x1="18" y1="6" x2="18" y2="10" stroke="#475569" stroke-width="1.2" />
+              <line x1="36" y1="6" x2="36" y2="10" stroke="#475569" stroke-width="1.2" />
+              <line x1="56" y1="6" x2="56" y2="10" stroke="#475569" stroke-width="1.2" />
+              <line x1="76" y1="6" x2="76" y2="10" stroke="#475569" stroke-width="1.2" />
+              <line x1="96" y1="6" x2="96" y2="10" stroke="#475569" stroke-width="1.2" />
+              <line x1="106" y1="6" x2="106" y2="10" stroke="#475569" stroke-width="1.2" />
+              <!-- Luggage Bundles -->
+              <path d="M 24 9 Q 32 3 40 9 Z" fill="#0284c7" opacity="0.85" />
+              <rect x="42" y="4" width="16" height="5" rx="1.2" fill="#ca8a04" opacity="0.9" />
+              <rect x="60" y="5" width="22" height="4" rx="1" fill="#dc2626" opacity="0.85" />
+              <path d="M 84 9 Q 94 4 102 9 Z" fill="#047857" opacity="0.85" />
+              <!-- Bus Body (White top) -->
+              <path d="M 10 10 L 118 10 C 124 10 128 13 131 18 L 134 26 L 8 26 L 8 13 C 8 11 9 10 10 10 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.5" />
+              <!-- Destination Board -->
+              <rect x="104" y="6.5" width="25" height="5.5" rx="1" fill="#fef08a" stroke="#ca8a04" stroke-width="0.6" />
+              <text x="116.5" y="10.5" font-size="3" font-weight="900" fill="#713f12" text-anchor="middle" font-family="sans-serif">పాడేరు PADERU</text>
+              <!-- Yellow mid stripe -->
+              <rect x="7.8" y="26" width="126.8" height="4.5" fill="#f59e0b" />
+              <line x1="8" y1="26" x2="134" y2="26" stroke="#ca8a04" stroke-width="0.4" />
+              <!-- Lower Body Emerald Green -->
+              <path d="M 8 30.5 L 134.5 30.5 L 135 38 C 135 41 133 43 129 43 L 8 43 C 6 43 5 40 5 37 L 5 30.5 Z" fill="url(#tvGreenGrad)" />
+              <!-- Front Bumper -->
+              <path d="M 132 37 L 136 37 C 137 37 137.5 39 137.5 41 L 132 41 Z" fill="#14532d" />
+              <rect x="131" y="32" width="4.5" height="3" rx="0.5" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.4" />
+              <line x1="131.5" y1="33" x2="135" y2="33" stroke="#475569" stroke-width="0.4" />
+              <line x1="131.5" y1="34" x2="135" y2="34" stroke="#475569" stroke-width="0.4" />
+              <!-- Side Branding -->
+              <circle cx="20" cy="35" r="2.8" fill="#fde047" stroke="#ffffff" stroke-width="0.4" />
+              <text x="20" y="36" font-size="2.2" font-weight="900" fill="#15803d" text-anchor="middle">RTC</text>
+              <text x="70" y="35" font-size="4" font-weight="900" fill="#ffffff" letter-spacing="1.2" font-family="'Segoe UI', Roboto, sans-serif">తెలుగు వెలుగు</text>
+              <text x="70" y="39.5" font-size="2.2" font-weight="800" fill="#fde047" letter-spacing="0.8" font-family="sans-serif">APSRTC • PADERU DEPOT</text>
+              <!-- Windshield -->
+              <path d="M 119 12 L 129 18 L 133 25 L 118 25 L 118 12 Z" fill="url(#tvGlassGrad)" stroke="#1e293b" stroke-width="0.7" />
+              <circle cx="123" cy="18" r="2" fill="#1e293b" opacity="0.8" />
+              <path d="M 125 21 L 128 20" stroke="#0f172a" stroke-width="0.9" />
+              <!-- Side Windows -->
+              <g fill="url(#tvGlassGrad)" stroke="#334155" stroke-width="0.6">
+                <rect x="12" y="13" width="13" height="11" rx="1.5" />
+                <rect x="28" y="13" width="13" height="11" rx="1.5" />
+                <rect x="44" y="13" width="13" height="11" rx="1.5" />
+                <rect x="60" y="13" width="13" height="11" rx="1.5" />
+                <rect x="76" y="13" width="13" height="11" rx="1.5" />
+                <rect x="92" y="13" width="13" height="11" rx="1.5" />
+                <rect x="107" y="13" width="8" height="11" rx="1.5" />
+              </g>
+              <g stroke="#ffffff" stroke-width="0.5" opacity="0.7">
+                <line x1="18.5" y1="13" x2="18.5" y2="24" />
+                <line x1="34.5" y1="13" x2="34.5" y2="24" />
+                <line x1="50.5" y1="13" x2="50.5" y2="24" />
+                <line x1="66.5" y1="13" x2="66.5" y2="24" />
+                <line x1="82.5" y1="13" x2="82.5" y2="24" />
+                <line x1="98.5" y1="13" x2="98.5" y2="24" />
+              </g>
+              <!-- Passenger silhouettes -->
+              <g fill="#1e293b" opacity="0.45">
+                <circle cx="16" cy="18" r="1.8" />
+                <circle cx="32" cy="17.5" r="1.8" />
+                <circle cx="48" cy="18" r="1.8" />
+                <circle cx="64" cy="17.5" r="1.8" />
+                <circle cx="80" cy="18" r="1.8" />
+                <circle cx="96" cy="17.5" r="1.8" />
+              </g>
+              <!-- Headlights -->
+              <circle cx="135.5" cy="32.5" r="2.2" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.4" />
+              <circle cx="135.5" cy="32.5" r="1.5" fill="#fef08a" />
+              <circle cx="134.5" cy="35" r="1.2" fill="#f59e0b" />
+              <!-- Taillight -->
+              <rect x="4.5" y="32" width="1.5" height="5" rx="0.5" fill="#ef4444" stroke="#991b1b" stroke-width="0.3" />
+              <rect x="4.5" y="37" width="1.5" height="2" rx="0.4" fill="#f59e0b" />
+              <!-- Wheel wells -->
+              <path d="M 23 43 A 10 10 0 0 1 43 43 Z" fill="#0f172a" />
+              <path d="M 103 43 A 10 10 0 0 1 123 43 Z" fill="#0f172a" />
+              <!-- Rear Wheel -->
+              <g class="tv-bus-wheel wheel-rear" transform="translate(33, 43)">
+                <circle cx="0" cy="0" r="7.8" fill="#1e293b" stroke="#0f172a" stroke-width="1.5" />
+                <circle cx="0" cy="0" r="7.2" fill="none" stroke="#334155" stroke-dasharray="2 1.5" stroke-width="0.5" />
+                <circle cx="0" cy="0" r="5" fill="url(#tvRimGrad)" stroke="#475569" stroke-width="0.5" />
+                <circle cx="0" cy="0" r="2.6" fill="#15803d" stroke="#fde047" stroke-width="0.4" />
+                <circle cx="0" cy="0" r="0.9" fill="#f8fafc" />
+                <g class="wheel-spokes" stroke="#64748b" stroke-width="0.7">
+                  <line x1="-4" y1="0" x2="4" y2="0" />
+                  <line x1="0" y1="-4" x2="0" y2="4" />
+                  <line x1="-2.8" y1="-2.8" x2="2.8" y2="2.8" />
+                  <line x1="-2.8" y1="2.8" x2="2.8" y2="-2.8" />
+                </g>
+              </g>
+              <!-- Front Wheel -->
+              <g class="tv-bus-wheel wheel-front" transform="translate(113, 43)">
+                <circle cx="0" cy="0" r="7.8" fill="#1e293b" stroke="#0f172a" stroke-width="1.5" />
+                <circle cx="0" cy="0" r="7.2" fill="none" stroke="#334155" stroke-dasharray="2 1.5" stroke-width="0.5" />
+                <circle cx="0" cy="0" r="5" fill="url(#tvRimGrad)" stroke="#475569" stroke-width="0.5" />
+                <circle cx="0" cy="0" r="2.6" fill="#15803d" stroke="#fde047" stroke-width="0.4" />
+                <circle cx="0" cy="0" r="0.9" fill="#f8fafc" />
+                <g class="wheel-spokes" stroke="#64748b" stroke-width="0.7">
+                  <line x1="-4" y1="0" x2="4" y2="0" />
+                  <line x1="0" y1="-4" x2="0" y2="4" />
+                  <line x1="-2.8" y1="-2.8" x2="2.8" y2="2.8" />
+                  <line x1="-2.8" y1="2.8" x2="2.8" y2="-2.8" />
+                </g>
+              </g>
+              <!-- Headlight Beam -->
+              <polygon points="137,32 168,22 168,46" fill="url(#tvHeadlightBeam)" />
+            </svg>
+          </div>
+          <span class="nav-bus-badge" data-i18n="telugu_velugu_badge">🚌 APSRTC తెలుగు వెలుగు • పాడేరు డిపో</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================
+       2. HERO / SPLASH SECTION
+  ======================================================== -->
+  <section id="section-hero" class="hero-section">
+    <div class="hero-content">
+      <span class="hero-tag" data-i18n="hero_tag">ALLURI SITHARAMA RAJU DISTRICT • PADERU 531024</span>
+      <h1 class="hero-title">
+        <span id="heroGreeting" data-i18n="greeting">ALLURI ONE ki Swagatam</span>
+      </h1>
+      <p class="hero-subtitle" data-i18n="tagline">
+        పాడేరు నుండి ప్రతి గ్రామానికి - బస్సు, ఆటో, జీపు, పర్యాటకం ఒకే వెబ్‌సైట్‌లో
+      </p>
+
+                  <!-- Moving APSRTC Telugu Velugu Bus on Scenic Paderu Ghat Road -->
+      <div class="ghat-bus-strip">
+        <div class="ghat-road-surface">
+          <div class="ghat-road-markings"></div>
+          <div class="moving-apsrtc-bus">
+            <svg viewBox="0 0 170 54" class="svg-bus-element" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="ghatBeam" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#fffbeb" stop-opacity="0.95" />
+                  <stop offset="30%" stop-color="#fde047" stop-opacity="0.55" />
+                  <stop offset="100%" stop-color="#fde047" stop-opacity="0" />
+                </linearGradient>
+                <linearGradient id="ghatGreenGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#16a34a" />
+                  <stop offset="50%" stop-color="#15803d" />
+                  <stop offset="100%" stop-color="#14532d" />
+                </linearGradient>
+                <linearGradient id="ghatGlassGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#e0f2fe" />
+                  <stop offset="60%" stop-color="#7dd3fc" />
+                  <stop offset="100%" stop-color="#0284c7" />
+                </linearGradient>
+                <linearGradient id="ghatRimGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#f8fafc" />
+                  <stop offset="50%" stop-color="#cbd5e1" />
+                  <stop offset="100%" stop-color="#64748b" />
+                </linearGradient>
+              </defs>
+              <ellipse cx="68" cy="50" rx="60" ry="3.5" fill="#000000" opacity="0.4" />
+              <!-- Rear ladder -->
+              <line x1="9" y1="11" x2="9" y2="28" stroke="#334155" stroke-width="1.2" />
+              <line x1="12" y1="11" x2="12" y2="28" stroke="#334155" stroke-width="1.2" />
+              <line x1="9" y1="15" x2="12" y2="15" stroke="#334155" stroke-width="1" />
+              <line x1="9" y1="19" x2="12" y2="19" stroke="#334155" stroke-width="1" />
+              <line x1="9" y1="23" x2="12" y2="23" stroke="#334155" stroke-width="1" />
+              <!-- Roof Luggage Carrier -->
+              <line x1="16" y1="6" x2="108" y2="6" stroke="#475569" stroke-width="1.4" stroke-linecap="round" />
+              <line x1="16" y1="9" x2="108" y2="9" stroke="#475569" stroke-width="1.2" />
+              <line x1="18" y1="6" x2="18" y2="10" stroke="#475569" stroke-width="1.2" />
+              <line x1="36" y1="6" x2="36" y2="10" stroke="#475569" stroke-width="1.2" />
+              <line x1="56" y1="6" x2="56" y2="10" stroke="#475569" stroke-width="1.2" />
+              <line x1="76" y1="6" x2="76" y2="10" stroke="#475569" stroke-width="1.2" />
+              <line x1="96" y1="6" x2="96" y2="10" stroke="#475569" stroke-width="1.2" />
+              <line x1="106" y1="6" x2="106" y2="10" stroke="#475569" stroke-width="1.2" />
+              <!-- Luggage Bundles -->
+              <path d="M 24 9 Q 32 3 40 9 Z" fill="#0284c7" opacity="0.85" />
+              <rect x="42" y="4" width="16" height="5" rx="1.2" fill="#ca8a04" opacity="0.9" />
+              <rect x="60" y="5" width="22" height="4" rx="1" fill="#dc2626" opacity="0.85" />
+              <path d="M 84 9 Q 94 4 102 9 Z" fill="#047857" opacity="0.85" />
+              <!-- Bus Body (White top) -->
+              <path d="M 10 10 L 118 10 C 124 10 128 13 131 18 L 134 26 L 8 26 L 8 13 C 8 11 9 10 10 10 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.5" />
+              <!-- Destination Board -->
+              <rect x="104" y="6.5" width="25" height="5.5" rx="1" fill="#fef08a" stroke="#ca8a04" stroke-width="0.6" />
+              <text x="116.5" y="10.5" font-size="3" font-weight="900" fill="#713f12" text-anchor="middle" font-family="sans-serif">పాడేరు PADERU</text>
+              <!-- Yellow mid stripe -->
+              <rect x="7.8" y="26" width="126.8" height="4.5" fill="#f59e0b" />
+              <line x1="8" y1="26" x2="134" y2="26" stroke="#ca8a04" stroke-width="0.4" />
+              <!-- Lower Body Emerald Green -->
+              <path d="M 8 30.5 L 134.5 30.5 L 135 38 C 135 41 133 43 129 43 L 8 43 C 6 43 5 40 5 37 L 5 30.5 Z" fill="url(#ghatGreenGrad)" />
+              <!-- Front Bumper -->
+              <path d="M 132 37 L 136 37 C 137 37 137.5 39 137.5 41 L 132 41 Z" fill="#14532d" />
+              <rect x="131" y="32" width="4.5" height="3" rx="0.5" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.4" />
+              <line x1="131.5" y1="33" x2="135" y2="33" stroke="#475569" stroke-width="0.4" />
+              <line x1="131.5" y1="34" x2="135" y2="34" stroke="#475569" stroke-width="0.4" />
+              <!-- Side Branding -->
+              <circle cx="20" cy="35" r="2.8" fill="#fde047" stroke="#ffffff" stroke-width="0.4" />
+              <text x="20" y="36" font-size="2.2" font-weight="900" fill="#15803d" text-anchor="middle">RTC</text>
+              <text x="70" y="35" font-size="4" font-weight="900" fill="#ffffff" letter-spacing="1.2" font-family="'Segoe UI', Roboto, sans-serif">తెలుగు వెలుగు</text>
+              <text x="70" y="39.5" font-size="2.2" font-weight="800" fill="#fde047" letter-spacing="0.8" font-family="sans-serif">APSRTC • PADERU DEPOT</text>
+              <!-- Windshield -->
+              <path d="M 119 12 L 129 18 L 133 25 L 118 25 L 118 12 Z" fill="url(#ghatGlassGrad)" stroke="#1e293b" stroke-width="0.7" />
+              <circle cx="123" cy="18" r="2" fill="#1e293b" opacity="0.8" />
+              <path d="M 125 21 L 128 20" stroke="#0f172a" stroke-width="0.9" />
+              <!-- Side Windows -->
+              <g fill="url(#ghatGlassGrad)" stroke="#334155" stroke-width="0.6">
+                <rect x="12" y="13" width="13" height="11" rx="1.5" />
+                <rect x="28" y="13" width="13" height="11" rx="1.5" />
+                <rect x="44" y="13" width="13" height="11" rx="1.5" />
+                <rect x="60" y="13" width="13" height="11" rx="1.5" />
+                <rect x="76" y="13" width="13" height="11" rx="1.5" />
+                <rect x="92" y="13" width="13" height="11" rx="1.5" />
+                <rect x="107" y="13" width="8" height="11" rx="1.5" />
+              </g>
+              <g stroke="#ffffff" stroke-width="0.5" opacity="0.7">
+                <line x1="18.5" y1="13" x2="18.5" y2="24" />
+                <line x1="34.5" y1="13" x2="34.5" y2="24" />
+                <line x1="50.5" y1="13" x2="50.5" y2="24" />
+                <line x1="66.5" y1="13" x2="66.5" y2="24" />
+                <line x1="82.5" y1="13" x2="82.5" y2="24" />
+                <line x1="98.5" y1="13" x2="98.5" y2="24" />
+              </g>
+              <!-- Passenger silhouettes -->
+              <g fill="#1e293b" opacity="0.45">
+                <circle cx="16" cy="18" r="1.8" />
+                <circle cx="32" cy="17.5" r="1.8" />
+                <circle cx="48" cy="18" r="1.8" />
+                <circle cx="64" cy="17.5" r="1.8" />
+                <circle cx="80" cy="18" r="1.8" />
+                <circle cx="96" cy="17.5" r="1.8" />
+              </g>
+              <!-- Headlights -->
+              <circle cx="135.5" cy="32.5" r="2.2" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.4" />
+              <circle cx="135.5" cy="32.5" r="1.5" fill="#fef08a" />
+              <circle cx="134.5" cy="35" r="1.2" fill="#f59e0b" />
+              <!-- Taillight -->
+              <rect x="4.5" y="32" width="1.5" height="5" rx="0.5" fill="#ef4444" stroke="#991b1b" stroke-width="0.3" />
+              <rect x="4.5" y="37" width="1.5" height="2" rx="0.4" fill="#f59e0b" />
+              <!-- Wheel wells -->
+              <path d="M 23 43 A 10 10 0 0 1 43 43 Z" fill="#0f172a" />
+              <path d="M 103 43 A 10 10 0 0 1 123 43 Z" fill="#0f172a" />
+              <!-- Rear Wheel -->
+              <g class="tv-bus-wheel wheel-rear" transform="translate(33, 43)">
+                <circle cx="0" cy="0" r="7.8" fill="#1e293b" stroke="#0f172a" stroke-width="1.5" />
+                <circle cx="0" cy="0" r="7.2" fill="none" stroke="#334155" stroke-dasharray="2 1.5" stroke-width="0.5" />
+                <circle cx="0" cy="0" r="5" fill="url(#ghatRimGrad)" stroke="#475569" stroke-width="0.5" />
+                <circle cx="0" cy="0" r="2.6" fill="#15803d" stroke="#fde047" stroke-width="0.4" />
+                <circle cx="0" cy="0" r="0.9" fill="#f8fafc" />
+                <g class="wheel-spokes" stroke="#64748b" stroke-width="0.7">
+                  <line x1="-4" y1="0" x2="4" y2="0" />
+                  <line x1="0" y1="-4" x2="0" y2="4" />
+                  <line x1="-2.8" y1="-2.8" x2="2.8" y2="2.8" />
+                  <line x1="-2.8" y1="2.8" x2="2.8" y2="-2.8" />
+                </g>
+              </g>
+              <!-- Front Wheel -->
+              <g class="tv-bus-wheel wheel-front" transform="translate(113, 43)">
+                <circle cx="0" cy="0" r="7.8" fill="#1e293b" stroke="#0f172a" stroke-width="1.5" />
+                <circle cx="0" cy="0" r="7.2" fill="none" stroke="#334155" stroke-dasharray="2 1.5" stroke-width="0.5" />
+                <circle cx="0" cy="0" r="5" fill="url(#ghatRimGrad)" stroke="#475569" stroke-width="0.5" />
+                <circle cx="0" cy="0" r="2.6" fill="#15803d" stroke="#fde047" stroke-width="0.4" />
+                <circle cx="0" cy="0" r="0.9" fill="#f8fafc" />
+                <g class="wheel-spokes" stroke="#64748b" stroke-width="0.7">
+                  <line x1="-4" y1="0" x2="4" y2="0" />
+                  <line x1="0" y1="-4" x2="0" y2="4" />
+                  <line x1="-2.8" y1="-2.8" x2="2.8" y2="2.8" />
+                  <line x1="-2.8" y1="2.8" x2="2.8" y2="-2.8" />
+                </g>
+              </g>
+              <!-- Headlight Beam -->
+              <polygon points="137,32 168,22 168,46" fill="url(#ghatBeam)" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Search Bar with Telugu & English Voice Assistant -->
+      <div class="hero-search-box">
+        <input type="text" id="heroSearchInput" placeholder="Where to from Paderu...? (e.g. Vanjangi, Araku, Lambasingi, Katiki)" data-i18n-placeholder="search_placeholder">
+        <button id="heroVoiceBtn" type="button" class="btn-hero-mic" onclick="window.startVoiceBookingSearch()" title="Voice Search in Telugu / English">
+          🎙️
+        </button>
+        <button id="heroSearchBtn">
+          🔍 <span data-i18n="search">శోధించండి</span>
+        </button>
+      </div>
+      <div id="voiceSearchStatus" class="voice-search-status-pill" style="display:none;"></div>
+
+      <!-- Quick Category Cards -->
+      <div class="quick-cards-grid">
+        <div class="quick-card" onclick="window.selectDestinationAndJump('Araku')">
+          <div class="quick-icon">🚌</div>
+          <h4 data-i18n="quick_bus">ఆర్టీసీ బస్సు</h4>
+          <p data-i18n="quick_bus_desc">Paderu Depot Express</p>
+        </div>
+        <div class="quick-card" onclick="window.selectDestinationAndJump('Minumuluru')">
+          <div class="quick-icon">🛺</div>
+          <h4 data-i18n="quick_auto">షేరింగ్ ఆటో</h4>
+          <p data-i18n="quick_auto_desc">Local & Ghat Connectivity</p>
+        </div>
+        <div class="quick-card" onclick="window.selectDestinationAndJump('Pedabayalu')">
+          <div class="quick-icon">🚙</div>
+          <h4 data-i18n="quick_jeep">ఘాట్ జీప్</h4>
+          <p data-i18n="quick_jeep_desc">Deep Tribal Villages</p>
+        </div>
+        <div class="quick-card" onclick="window.showSection('tourist')">
+          <div class="quick-icon">🌄</div>
+          <h4 data-i18n="quick_tourist">టూరిజం ప్యాకేజీ</h4>
+          <p data-i18n="quick_tourist_desc">12 Scenic Hills & Waterfalls</p>
+        </div>
+        <div class="quick-card" onclick="window.showSection('rooms')">
+          <div class="quick-icon">🏨</div>
+          <h4 data-i18n="quick_rooms">రూమ్ & రిసార్ట్</h4>
+          <p data-i18n="quick_rooms_desc">Paderu, Araku, Lambasingi</p>
+        </div>
+      </div>
+
+      <!-- LAMBASINGI WINTER WEATHER & GHAT ROAD FOG SAFETY MONITOR -->
+      <div class="weather-fog-widget-card">
+        <div class="wfw-header">
+          <div class="wfw-title">
+            <span class="wfw-icon">🌫️</span>
+            <div>
+              <h3>లంబసింగి & పాడేరు ఘాట్ రోడ్ వెదర్ & ఫాగ్ మానిటర్</h3>
+              <p>Lambasingi Winter Fog & Ghat Road Live Safety Advisory • ASR District</p>
+            </div>
+          </div>
+          <div class="wfw-badge">
+            <span class="pulse-dot"></span> LIVE GHAT TELEMETRY
+          </div>
+        </div>
+
+        <div class="wfw-grid">
+          <!-- Lambasingi -->
+          <div class="wfw-stat-col">
+            <span class="loc-tag">❄️ లంబసింగి (Kashmir of AP)</span>
+            <div class="wfw-temp">4°C</div>
+            <div class="wfw-cond">విపరీతమైన మంచు (Dense Fog)</div>
+            <small class="wfw-vis">దూరదృష్టి (Visibility): <b>65 మీటర్లు</b></small>
+          </div>
+          <!-- Vanjangi Hills -->
+          <div class="wfw-stat-col">
+            <span class="loc-tag">☁️ వనజాంగి (Megha Samudram)</span>
+            <div class="wfw-temp">8°C</div>
+            <div class="wfw-cond">మేఘ సముద్రం (Sea of Clouds)</div>
+            <small class="wfw-vis">సూర్యోదయం (Sunrise Peak): <b>05:45 AM</b></small>
+          </div>
+          <!-- Paderu -->
+          <div class="wfw-stat-col">
+            <span class="loc-tag">🌲 పాడేరు (Depot Centre)</span>
+            <div class="wfw-temp">14°C</div>
+            <div class="wfw-cond">చల్లని ఘాట్ గాలి (Cool Ghat Breeze)</div>
+            <small class="wfw-vis">రోడ్ల స్థితి (Road Status): <b>క్లియర్ (Clear)</b></small>
+          </div>
+          <!-- Araku Valley -->
+          <div class="wfw-stat-col">
+            <span class="loc-tag">☕ అరకు లోయ (Coffee Valleys)</span>
+            <div class="wfw-temp">11°C</div>
+            <div class="wfw-cond">తేలికపాటి పొగమంచు (Crisp Mist)</div>
+            <small class="wfw-vis">ట్రాఫిక్ (Traffic): <b>సాధారణం (Normal)</b></small>
+          </div>
+        </div>
+
+        <div class="wfw-advisory">
+          <div class="wfw-adv-icon">⚠️</div>
+          <div class="wfw-adv-text">
+            <strong>ఘాట్ రోడ్ హెచ్చరిక (Ghat Road Advisory):</strong>
+            పాడేరు-మినుములూరు మరియు లంబసింగి మధ్య ఉదయం వేళల్లో దట్టమైన పొగమంచు ఉంటుంది. వాహనదారులు ఎల్లో ఫాగ్ ల్యాంప్స్ ఆన్ చేసి, హెయిర్‌పిన్ వంపుల వద్ద 30 km/h లోపు నెమ్మదిగా డ్రైవ్ చేయండి.
+          </div>
+          <a href="https://www.google.com/maps/dir/?api=1&origin=18.0821,82.6700&destination=17.9100,82.5200&travelmode=driving" target="_blank" rel="noopener noreferrer" class="btn-adv-map">
+            🧭 వ్యూ ఘాట్ రూట్ మ్యాప్
+          </a>
+        </div>
+      </div>
+
+      <!-- WEEKLY SANTHA (సంత) TRIBAL MARKET CALENDAR & LOCAL PRODUCTS -->
+      <div class="santha-tracker-card">
+        <div class="santha-header">
+          <div class="santha-title">
+            <span class="santha-icon">🛍️</span>
+            <div>
+              <h3>ఏజెన్సీ వీక్లీ సంతల క్యాలెండర్ & గిరిజన ఉత్పత్తులు</h3>
+              <p>Weekly Tribal Santha Tracker & GI-Tagged Araku Products Guide</p>
+            </div>
+          </div>
+          <button type="button" class="btn-santha-today" onclick="window.highlightTodaySantha()">
+            📅 నేటి సంత (Today's Active Santha)
+          </button>
+        </div>
+
+        <div class="santha-grid" id="santhaListGrid">
+          <!-- Wednesday: Paderu -->
+          <div class="santha-item" data-day="3">
+            <div class="santha-day-badge">బుధవారం (Wednesday)</div>
+            <h4>పాడేరు పెద్ద సంత (Paderu Major Santha)</h4>
+            <p>అల్లూరి జిల్లాలోనే అతిపెద్ద సంత! కొండ పసుపు, ఆర్గానిక్ కాఫీ, పిప్పళ్ళు, అటవీ తేనె మరియు గిరిజన హస్తకళలు.</p>
+            <div class="santha-timing">⏰ ఉదయం 06:00 నుండి సాయంత్రం 05:00 వరకు</div>
+            <div class="santha-bus">🚍 పాడేరు డిపో నుండి ప్రత్యేక బస్సులు అందుబాటులో ఉన్నాయి</div>
+            <button class="btn-santha-bus" onclick="window.selectDestinationAndJump('Paderu')">🚍 సంతకు బస్సు బుక్ చేయండి</button>
+          </div>
+
+          <!-- Friday: G. Madugula -->
+          <div class="santha-item" data-day="5">
+            <div class="santha-day-badge">శుక్రవారం (Friday)</div>
+            <h4>జి.మాడుగుల సంత (G. Madugula Santha)</h4>
+            <p>స్వచ్ఛమైన కొండ తేనె, చిరుధాన్యాలు (రాగులు, కొర్రలు), పచ్చి కాఫీ గింజలు మరియు అటవీ మూలికలు.</p>
+            <div class="santha-timing">⏰ ఉదయం 07:00 నుండి మధ్యాహ్నం 03:00 వరకు</div>
+            <div class="santha-bus">🚍 బస్సు: ఉదయం 06:45 & 08:30 (రూట్: పాడేరు ➔ జి.మాడుగుల)</div>
+            <button class="btn-santha-bus" onclick="window.selectDestinationAndJump('G.Madugula')">🚍 బస్సు బుక్ చేయండి (₹28)</button>
+          </div>
+
+          <!-- Saturday: Araku -->
+          <div class="santha-item" data-day="6">
+            <div class="santha-day-badge">శనివారం (Saturday)</div>
+            <h4>అరకు లోయ సంత (Araku Valley Santha)</h4>
+            <p>ప్రసిద్ధ వెదురు బొంగులు, బ్యాంబూ చికెన్ మసాలాలు, తాజా కూరగాయలు మరియు సాంప్రదాయ ధింసా నృత్య వస్తువులు.</p>
+            <div class="santha-timing">⏰ ఉదయం 07:30 నుండి సాయంత్రం 04:00 వరకు</div>
+            <div class="santha-bus">🚍 బస్సు: ప్రతి 40 నిమిషాలకు ఒక బస్సు (పాడేరు ➔ అరకు)</div>
+            <button class="btn-santha-bus" onclick="window.selectDestinationAndJump('Araku')">🚍 బస్సు బుక్ చేయండి (₹49)</button>
+          </div>
+
+          <!-- Sunday: Chintapalli -->
+          <div class="santha-item" data-day="0">
+            <div class="santha-day-badge">ఆదివారం (Sunday)</div>
+            <h4>చింతపల్లి సంత (Chintapalli Santha)</h4>
+            <p>లంబసింగి పరిసర ప్రాంతాల స్ట్రాబెర్రీలు, నల్ల మిరియాలు, అల్లం మరియు ఏజెన్సీ రాజమా గింజలు.</p>
+            <div class="santha-timing">⏰ ఉదయం 07:00 నుండి మధ్యాహ్నం 03:30 వరకు</div>
+            <div class="santha-bus">🚍 బస్సు: ఉదయం 06:30 & 08:15 (పాడేరు ➔ చింతపల్లి)</div>
+            <button class="btn-santha-bus" onclick="window.selectDestinationAndJump('Chintapalli')">🚍 బస్సు బుక్ చేయండి (₹45)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       5. BOOKING SECTION
+  ======================================================== -->
+  <section id="section-booking" class="app-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge" data-i18n="badge_ticketing">APSRTC SMART TICKETING</span>
+        <h2 class="section-title" data-i18n="book_ticket">టికెట్ బుక్ చేయండి</h2>
+        <p class="section-desc" data-i18n="booking_subtitle">పాడేరు నుండి 26+ ఏజెన్సీ గ్రామాలు, కొండలు మరియు జలపాతాలకు వేగవంతమైన టికెటింగ్</p>
+      </div>
+
+      <div class="booking-grid">
+        <!-- Booking Form Card -->
+        <div class="booking-card">
+          <form id="bookingForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label data-i18n="from">నుండి (ప్రారంభ స్థానం)</label>
+                <input type="text" class="form-control" value="Paderu (Paderu Depot - 531024)" data-i18n-value="from_paderu_val" disabled>
+              </div>
+
+              <div class="form-group">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                  <label data-i18n="to" style="margin-bottom:0;">చేరుకోవలసిన ప్రదేశం (26+ గమ్యస్థానాలు)</label>
+                  <button type="button" class="btn-voice-inline" onclick="window.startVoiceBookingSearch()" title="Speak in Telugu/English">
+                    🎙️ మాట్లాడండి (Voice)
+                  </button>
+                </div>
+                <select id="bookingDestination" class="form-control" required>
+                  <option value="" data-i18n="select_destination">-- గమ్యస్థానాన్ని ఎంచుకోండి --</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Route Summary & Fare Preview -->
+            <div id="routeSummaryBox" class="route-summary-box" style="display:none;">
+              <div class="route-stats">
+                <div class="stat-item">
+                  <div class="stat-label" data-i18n="distance">దూరం</div>
+                  <div class="stat-value" id="statDistance">--</div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-label" data-i18n="duration">సమయం</div>
+                  <div class="stat-value" id="statTime">--</div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-label" data-i18n="fare">ఛార్జీ</div>
+                  <div class="stat-value" id="statFare">--</div>
+                </div>
+              </div>
+
+              <!-- Route Stops -->
+              <div class="route-stops-list">
+                <span data-i18n="stops">మధ్యలో ఆగే స్టాప్‌లు</span>:
+                <strong id="routeStopsText">--</strong>
+              </div>
+            </div>
+
+            <!-- Stree Shakti Free Badge -->
+            <div id="streeShaktiBadge" class="stree-shakti-badge" style="display:none;"></div>
+
+            <!-- Payment Options -->
+            <div class="form-group">
+              <label class="payment-methods-title" data-i18n="upi_pay">UPI తో సులభంగా చెల్లించండి</label>
+              <div class="upi-providers">
+                <button type="button" class="upi-btn active" data-method="phonepe">
+                  <span>📱 PhonePe</span>
+                </button>
+                <button type="button" class="upi-btn" data-method="gpay">
+                  <span>💳 Google Pay</span>
+                </button>
+                <button type="button" class="upi-btn" data-method="paytm">
+                  <span>🪙 Paytm UPI</span>
+                </button>
+              </div>
+            </div>
+
+            <button type="submit" id="btnSubmitBooking" class="btn-primary-book">
+              🎫 <span data-i18n="pay_now">చెల్లించి టికెట్ పొందండి</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Interactive Route Map (Google Maps Engine) -->
+        <div class="booking-map-wrapper">
+          <div class="booking-map-header">
+            <h4 style="font-weight:700;">🗺️ <span data-i18n="route_map_title">రూట్ మ్యాప్ & స్టాప్‌లు</span></h4>
+            <div class="bmap-layer-pills">
+              <button type="button" class="bmap-btn active" data-blayer="roadmap">🗺️ Google Map</button>
+              <button type="button" class="bmap-btn" data-blayer="hybrid">🛰️ Satellite</button>
+              <button type="button" class="bmap-btn" data-blayer="terrain">⛰️ Terrain</button>
+            </div>
+          </div>
+          <div id="bookingMap"></div>
+          <div id="bookingGmapAction" style="margin-top:12px; display:none;">
+            <a id="btnBookingGmapNav" href="#" target="_blank" rel="noopener noreferrer" class="btn-gmap-nav">
+              🧭 <span data-i18n="open_in_google_maps">Open Route in Google Maps App</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Generated Ticket Card Display -->
+      <div id="ticketDisplayContainer" class="ticket-container"></div>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       6. LIVE BUS TRACKING SECTION
+  ======================================================== -->
+  <section id="section-tracking" class="app-section map-sunset-clouds-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge" data-i18n="badge_live_gps">GPS LIVE TELEMETRY</span>
+        <h2 class="section-title" data-i18n="track_bus">బస్సు లైవ్ ట్రాకింగ్</h2>
+        <p class="section-desc" data-i18n="tracking_subtitle">పాడేరు - మినుములూరు - పెదబయలు ఘాట్ రోడ్డు బస్సు లైవ్ లొకేషన్</p>
+      </div>
+
+      <div class="tracking-grid">
+        <!-- Live Map Card with Full Google Maps Suite & Live APIs -->
+        <div class="tracking-map-card" id="trackingMapCard">
+          
+          <!-- Google Maps Top Controls: Live Search & Google Layer Modes -->
+          <div class="gmap-top-bar">
+            <!-- Google Places Geocoding Search Bar -->
+            <div class="gmap-search-wrap">
+              <span class="gmap-search-icon">🔍</span>
+              <input type="text" id="gmapSearchInput" placeholder="Google Search village, bus stop, ghat point (e.g. Araku, Borra, Minumuluru)..." autocomplete="off" data-i18n-placeholder="gmap_search_placeholder">
+              <button type="button" id="gmapSearchClear" class="gmap-clear-btn" title="Clear">✕</button>
+              <div id="gmapSearchResults" class="gmap-search-dropdown" style="display:none;"></div>
+            </div>
+
+            <!-- Google Map Layer Switcher Pills -->
+            <div class="gmap-layers-group">
+              <button type="button" class="gmap-layer-pill active" data-layer="roadmap" id="btnLayerRoadmap" title="Google Standard Roadmap">
+                🗺️ <span>Google Map</span>
+              </button>
+              <button type="button" class="gmap-layer-pill" data-layer="hybrid" id="btnLayerHybrid" title="Google Satellite Imagery with Labels">
+                🛰️ <span>Satellite</span>
+              </button>
+              <button type="button" class="gmap-layer-pill" data-layer="terrain" id="btnLayerTerrain" title="Google 3D Hill Terrain & Contours">
+                ⛰️ <span>Terrain</span>
+              </button>
+              <button type="button" class="gmap-layer-pill traffic-pill" id="btnToggleTraffic" title="Live Google Traffic Congestion Flow">
+                🚦 <span id="trafficPillText">Traffic: OFF</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Google Maps Action Toolbar: Live GPS, Navigation, Street View, POIs, Fullscreen -->
+          <div class="gmap-actions-bar">
+            <button type="button" class="gmap-action-btn" id="btnGpsLocate" title="Locate My GPS Position">
+              📍 <span data-i18n="locate_me">My Location</span>
+            </button>
+            <button type="button" class="gmap-action-btn" id="btnFocusBus" title="Center on Moving Telugu Velugu Bus">
+              🎯 <span data-i18n="focus_bus">Focus Bus</span>
+            </button>
+            <a id="btnGmapNavApp" href="https://www.google.com/maps/dir/?api=1&destination=18.0821,82.6700" target="_blank" rel="noopener noreferrer" class="gmap-action-btn gmap-nav-btn" title="Open Turn-by-Turn Driving Directions in Google Maps App">
+              🧭 <span data-i18n="google_nav">Google Navigation</span>
+            </a>
+            <a id="btnGmapStreetView" href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=18.0821,82.6700" target="_blank" rel="noopener noreferrer" class="gmap-action-btn" title="360° Photosphere / Street View of Ghats">
+              👁️ <span data-i18n="street_view">360° View</span>
+            </a>
+            <button type="button" class="gmap-action-btn" id="btnTogglePoiMenu" title="Toggle Nearby Services (Hospitals, Police, Fuel, Bus Stops)">
+              🏢 <span data-i18n="nearby_pois">Nearby POIs</span>
+            </button>
+            <button type="button" class="gmap-action-btn" id="btnToggleFullscreen" title="Toggle Fullscreen Map View">
+              ⛶ <span data-i18n="fullscreen">Fullscreen</span>
+            </button>
+          </div>
+
+          <!-- POI Filter Dropdown Bar (Collapsible) -->
+          <div id="poiFilterBar" class="gmap-poi-chips-bar" style="display:none;">
+            <span class="poi-label">Show on Map:</span>
+            <label class="poi-chip active"><input type="checkbox" id="chkPoiBus" checked> 🚏 Bus Stops</label>
+            <label class="poi-chip active"><input type="checkbox" id="chkPoiHospital" checked> 🏥 Hospitals</label>
+            <label class="poi-chip active"><input type="checkbox" id="chkPoiPolice" checked> 🚓 Police</label>
+            <label class="poi-chip active"><input type="checkbox" id="chkPoiFuel" checked> ⛽ Petrol Pumps</label>
+            <label class="poi-chip active"><input type="checkbox" id="chkPoiTourist" checked> 📸 Scenic Spots</label>
+          </div>
+
+          <!-- Map Viewport with HUD Telemetry Overlay -->
+          <div class="map-viewport-wrapper">
+            <div id="trackingMap"></div>
+
+            <!-- In-Map Heads-Up Display (HUD) -->
+            <div class="gmap-hud-panel">
+              <div class="hud-item speed-hud">
+                <span class="hud-label">SPEED</span>
+                <strong id="hudSpeedVal">38 <small>km/h</small></strong>
+              </div>
+              <div class="hud-item altitude-hud">
+                <span class="hud-label">ALTITUDE</span>
+                <strong id="hudAltitudeVal">910 <small>m MSL</small></strong>
+              </div>
+              <div class="hud-item weather-hud">
+                <span class="hud-label">GHAT WEATHER</span>
+                <strong id="hudWeatherVal">22°C • Cool Mist</strong>
+              </div>
+              <div class="hud-item user-dist-hud" id="hudUserDistWrap" style="display:none;">
+                <span class="hud-label">DISTANCE FROM YOU</span>
+                <strong id="hudUserDistVal">-- km</strong>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Telemetry & Voice Widget -->
+        <div class="tracking-info-card">
+          <div class="bus-status-widget">
+            <div class="bus-header">
+              <span class="bus-num" id="liveBusNo">AP-31-Z-1234</span>
+              <span class="bus-pill">● <span data-i18n="live_running">లైవ్ రన్నింగ్</span></span>
+            </div>
+
+            <div class="eta-banner">
+              <h3 id="liveEtaText" data-i18n="bus_coming_10mins">బస్సు 10 నిమిషాల్లో రాబోతోంది</h3>
+              <p>Paderu ➔ Minumuluru ➔ Pedabayalu</p>
+            </div>
+
+            <div class="telemetry-row">
+              <div class="telemetry-item">
+                <span data-i18n="speed">ప్రస్తుత వేగం</span>
+                <strong id="liveBusSpeed">38 km/h</strong>
+              </div>
+              <div class="telemetry-item">
+                <span data-i18n="current_stop">ప్రస్తుత స్టాప్</span>
+                <strong id="liveCurrentStop">Talari Singi Ghat</strong>
+              </div>
+              <div class="telemetry-item">
+                <span data-i18n="next_stop">తదుపరి స్టాప్</span>
+                <strong id="liveNextStop">Minumuluru</strong>
+              </div>
+              <div class="telemetry-item">
+                <span data-i18n="driver_name">డ్రైవర్ పేరు</span>
+                <strong data-i18n="driver_value">రాము నాయుడు</strong>
+              </div>
+            </div>
+
+            <!-- Multilingual Voice Announcement Button -->
+            <button class="btn-voice" onclick="window.speakArrivalTime()">
+              🔊 <span data-i18n="listen_voice">వాయిస్ అనౌన్స్‌మెంట్ వినండి</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       7. QR TICKET & SCAN DEMO SECTION
+  ======================================================== -->
+  <section id="section-qr" class="app-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge" data-i18n="badge_digital_ticket">DIGITAL BOARDING PASS</span>
+        <h2 class="section-title" data-i18n="qr_section_title">QR టికెట్ & బస్సు బోర్డింగ్ స్కానర్</h2>
+        <p class="section-desc" data-i18n="qr_section_desc">డ్రైవర్ లేదా కండక్టర్ వద్ద ఉన్న QR కోడ్‌తో బోర్డింగ్ వెరిఫికేషన్</p>
+      </div>
+
+      <div class="qr-section-grid">
+        <!-- Bus Scan Demo -->
+        <div class="qr-card">
+          <h3 style="font-size:1.15rem; font-weight:800; margin-bottom:12px;" data-i18n="conductor_verify_title">🚍 బస్సు కండక్టర్ వెరిఫికేషన్ (డెమో)</h3>
+          <p style="font-size:0.85rem; color:#cbd5e1; margin-bottom:15px;" data-i18n="conductor_verify_desc">
+            బస్సు నెంబరు: AP-31-Z-1234. మీ టికెట్ ధృవీకరించడానికి డెమో OTP 1234 ఎంటర్ చేయండి.
+          </p>
+
+          <div class="bus-scanner-demo">
+            <label style="font-weight:700; font-size:0.9rem; display:block;" data-i18n="enter_bus_otp">బస్సు OTP ఎంటర్ చేయండి:</label>
+            <input type="text" id="busOtpInput" class="form-control" placeholder="1234" maxlength="4">
+            <button id="btnVerifyBusOtp" class="btn-primary-book" style="margin-top:10px; padding:10px;">
+              ✅ <span data-i18n="verify_ticket">టికెట్ వెరిఫై చేయండి</span>
+            </button>
+            <div id="busOtpResult" style="margin-top:12px; font-size:0.9rem;"></div>
+          </div>
+        </div>
+
+        <!-- My Tickets History -->
+        <div class="qr-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+            <h3 style="font-size:1.15rem; font-weight:800;" data-i18n="my_tickets">నా టికెట్లు (My Tickets)</h3>
+            <button class="btn-ticket-action" onclick="window.renderMyTickets()" style="padding:4px 10px; font-size:0.75rem;">🔄 <span data-i18n="refresh">రీఫ్రెష్</span></button>
+          </div>
+          <div id="myTicketsList" class="tickets-history-list"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       8. STREE SHAKTI SECTION
+  ======================================================== -->
+  <section id="section-streeshakti" class="app-section" style="background:#fff7fb;">
+    <div class="container">
+      <!-- Pink Header Banner -->
+      <div class="stree-banner">
+        <div class="stree-banner-content">
+          <span style="font-size:0.85rem; font-weight:700; text-transform:uppercase; letter-spacing:1px;" data-i18n="stree_gov_badge">ఆంధ్రప్రదేశ్ ప్రభుత్వం • స్త్రీ శక్తి పథకం</span>
+          <h2 data-i18n="stree_headline">మహిళలకు ఆర్టీసీ బస్సు ప్రయాణం ఉచితం</h2>
+          <p data-i18n="stree_subheadline">పాడేరు డిపో పరిధిలోని అన్ని పల్లెవెలుగు, ఎక్స్‌ప్రెస్ బస్సులలో మహిళలకు ₹0 ఉచిత టికెట్!</p>
+        </div>
+        <div class="stree-badge-large" data-i18n="free_rs_0">రూ. 0 ఉచితం</div>
+      </div>
+
+      <!-- Eligibility Check & Aadhaar Pass Generation -->
+      <div class="stree-grid">
+        <div class="stree-verify-box">
+          <div id="streeEligibleBox">
+            <h4 style="color:#f472b6; font-size:1.1rem; font-weight:800; margin-bottom:8px;" data-i18n="women_free_eligible">
+              🎉 మీరు స్త్రీ శక్తి ఉచిత ప్రయాణానికి అర్హులు!
+            </h4>
+            <p style="font-size:0.85rem; color:#cbd5e1; margin-bottom:15px;" data-i18n="women_free_desc">
+              మీ ఆధార్ కార్డు చివరి 4 అంకెలను నమోదు చేసి ఉచిత డిజిటల్ ట్రావెల్ పాస్ పొందండి.
+            </p>
+
+            <div class="form-group">
+              <label data-i18n="aadhaar_last4_label">ఆధార్ కార్డు చివరి 4 అంకెలు (XXXX-1234):</label>
+              <input type="text" id="streeAadhaarInput" class="form-control" placeholder="1234" maxlength="4" value="1234">
+            </div>
+
+            <button id="btnVerifyStreeAadhaar" class="btn-primary-book" style="background:linear-gradient(135deg, #FF1493, #d81b60);">
+              🌸 <span data-i18n="generate_free_pass">ఉచిత QR పాస్ జనరేట్ చేయండి (Rs 0)</span>
+            </button>
+          </div>
+
+          <div id="streeIneligibleBox" style="display:none; text-align:center; padding:20px;">
+            <div style="font-size:3rem; margin-bottom:10px;">ℹ️</div>
+            <h4 style="font-weight:800; color:#ffffff;" data-i18n="men_not_eligible">ఈ పథకం మహిళలకు మాత్రమే వర్తిస్తుంది</h4>
+            <p style="font-size:0.88rem; color:#cbd5e1; margin-top:6px;" data-i18n="men_not_eligible">
+              ఈ ఉచిత పథకం మహిళలకు మాత్రమే వర్తిస్తుంది. పురుషులు సాధారణ టికెట్ బుక్ చేసుకోవచ్చు.
+            </p>
+          </div>
+        </div>
+
+        <!-- Government Statistics Report Card -->
+        <div class="stree-report-col">
+          <h4 style="font-weight:800; margin-bottom:15px;" data-i18n="gov_report_title">📊 ప్రభుత్వ నివేదిక (ASR జిల్లా)</h4>
+          <div class="report-cards-grid">
+            <div class="report-card">
+              <h4 data-i18n="today_free_tickets">నేటి ఉచిత టికెట్లు</h4>
+              <div class="count">125</div>
+              
+            </div>
+            <div class="report-card">
+              <h4 data-i18n="this_month_total">ఈ నెల మొత్తం</h4>
+              <div class="count">3,420</div>
+              
+            </div>
+            <div class="report-card">
+              <h4 data-i18n="total_beneficiaries">మొత్తం లబ్ధిదారులు</h4>
+              <div class="count">12,540</div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       9. BUS PASS SECTION
+  ======================================================== -->
+  <section id="section-buspass" class="app-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge" data-i18n="badge_commuter_passes">COMMUTER PASSES</span>
+        <h2 class="section-title" data-i18n="pass_section_title">బస్సు పాస్ దరఖాస్తు</h2>
+        <p class="section-desc" data-i18n="pass_section_desc">విద్యార్థులు & నిత్య ప్రయాణికుల కోసం నెలవారీ డిజిటల్ పాస్</p>
+      </div>
+
+      <div class="pass-grid">
+        <!-- Pass Application Form -->
+        <div class="booking-card">
+          <form id="busPassForm">
+            <div class="form-group">
+              <label data-i18n="pass_type_label">పాస్ రకం (Pass Type)</label>
+              <select id="passTypeSelect" class="form-control" required>
+                <option value="Student Pass" data-i18n="student_pass_opt">🎓 విద్యార్థి పాస్ (Student Pass - 60% Concession)</option>
+                <option value="Monthly Pass" selected data-i18n="monthly_pass_opt">💼 నెలవారీ సాధారణ పాస్ (Monthly General Pass)</option>
+              </select>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label data-i18n="from">ప్రారంభం</label>
+                <input type="text" class="form-control" value="Paderu (Paderu Depot)" data-i18n-value="from_paderu_depot" disabled>
+              </div>
+              <div class="form-group">
+                <label data-i18n="to">చేరుకోవలసిన ప్రదేశం</label>
+                <select id="passDestinationSelect" class="form-control" required>
+                  <option value="Araku" data-i18n="opt_dest_araku">Araku Valley</option>
+                  <option value="Pedabayalu" data-i18n="opt_dest_pedabayalu">Pedabayalu</option>
+                  <option value="Chintapalli" data-i18n="opt_dest_chintapalli">Chintapalli</option>
+                  <option value="Borra" data-i18n="opt_dest_borra">Borra Caves</option>
+                  <option value="Vizag" data-i18n="opt_dest_vizag">Vizag RTC Complex</option>
+                  <option value="Minumuluru" data-i18n="opt_dest_minumuluru">Minumuluru Waterfalls</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label data-i18n="start_date">ప్రారంభ తేదీ</label>
+                <input type="date" id="passStartDate" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label data-i18n="end_date">ముగింపు తేదీ (+30 రోజులు)</label>
+                <input type="date" id="passEndDate" class="form-control" required readonly>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-primary-book">
+              📝 <span data-i18n="generate_pass">పాస్ జనరేట్ చేయండి (Generate Pass)</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Generated Pass Card Preview -->
+        <div>
+          <div id="activePassDisplayCard" class="pass-card-display" style="display:none;">
+            <div class="pass-header">
+              <div>
+                <h4 style="font-size:1.15rem; font-weight:800;" data-i18n="pass_card_title">APSRTC MONTHLY BUS PASS</h4>
+                <span style="font-size:0.75rem;" data-i18n="pass_card_region">ALLURI SITHARAMA RAJU REGION</span>
+              </div>
+              <span id="passCardType" style="background:#fff; color:#1e3a8a; padding:3px 8px; border-radius:4px; font-size:0.75rem; font-weight:800;" data-i18n="monthly_pass_badge">MONTHLY PASS</span>
+            </div>
+
+            <div class="pass-body">
+              <div>
+                <div class="pass-field">
+                  <span data-i18n="pass_id_label">Pass ID:</span>
+                  <strong id="passCardId">PASS-ASR-000000</strong>
+                </div>
+                <div class="pass-field">
+                  <span data-i18n="passenger_name_label">Passenger Name:</span>
+                  <strong id="passCardHolder">Citizen</strong>
+                </div>
+                <div class="pass-field">
+                  <span data-i18n="route_label">Route:</span>
+                  <strong id="passCardRoute">Paderu ➔ Araku</strong>
+                </div>
+                <div class="pass-field">
+                  <span data-i18n="validity_label">Validity:</span>
+                  <strong id="passCardValidity">--</strong>
+                </div>
+              </div>
+
+              <div id="passQrContainer" style="background:#fff; padding:6px; border-radius:8px; display:flex; align-items:center; justify-content:center;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       10. TOURIST SECTION (12 SCENIC SPOTS, HILLS & WATERFALLS)
+  ======================================================== -->
+  <section id="section-tourist" class="app-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge" data-i18n="badge_tourism">ASR DISTRICT TOURISM</span>
+        <h2 class="section-title" data-i18n="tourist">పర్యాటక ప్రాంతాలు & జలపాతాలు</h2>
+        <p class="section-desc" data-i18n="tourist_subtitle">పాడేరు నుండి వనజాంగి మేఘ సముద్రం, సీతమ్మ పర్వతం, కటికి, కొత్తపల్లి జలపాతాలు మరియు అరకు వ్యూ పాయింట్లు</p>
+      </div>
+
+      <!-- Tourist Category Filter Tabs -->
+      <div class="tourist-filter-tabs">
+        <button type="button" class="tourist-tab-btn active" data-cat="all" onclick="window.filterTouristCategory('all')">
+          🌟 అన్నీ (All 12 Spots)
+        </button>
+        <button type="button" class="tourist-tab-btn" data-cat="viewpoint" onclick="window.filterTouristCategory('viewpoint')">
+          🌄 కొండలు & వ్యూ పాయింట్లు (Hills & Views)
+        </button>
+        <button type="button" class="tourist-tab-btn" data-cat="waterfall" onclick="window.filterTouristCategory('waterfall')">
+          💦 జలపాతాలు (Waterfalls)
+        </button>
+        <button type="button" class="tourist-tab-btn" data-cat="heritage" onclick="window.filterTouristCategory('heritage')">
+          🔮 గుహలు & సంస్కృతి (Caves & Heritage)
+        </button>
+      </div>
+
+      <div class="tourist-grid" id="touristCardsGrid">
+        <!-- 1. Vanjangi Hills (Megha Samudram) -->
+        <div class="tourist-card tourist-card-viewpoint" data-cat="viewpoint">
+          <div class="tourist-img-box">
+            <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=700&q=80" alt="Vanjangi Hills">
+            <span class="tourist-distance-badge">☁️ 6 km from Paderu</span>
+            <span class="tourist-type-tag">🌄 వ్యూ పాయింట్</span>
+          </div>
+          <div class="tourist-details">
+            <h3>వనజాంగి హిల్స్ (Vanjangi Hills - Megha Samudram)</h3>
+            <div class="tourist-meta">
+              <div><span>సముద్ర మట్టం</span>: <b>3,400 అడుగులు (Sea of Clouds)</b></div>
+              <div><span>ఉత్తమ సమయం</span>: <b>ఉదయం 05:00 - 07:30 (సూర్యోదయం)</b></div>
+              <div><span>ప్రవేశం</span>: <b>ఉచితం (ఎకో ఫీ ₹20)</b></div>
+              <div><span>ఆర్టీసీ బస్సు ఛార్జీ</span>: <b style="color:#34d399;">₹15 (జీప్ ₹20)</b></div>
+            </div>
+            <div class="tourist-btn-row">
+              <button class="btn-book-tourist" onclick="window.selectDestinationAndJump('Vanjangi')">
+                🚍 బస్సు బుక్ (₹15)
+              </button>
+              <a href="https://www.google.com/maps/dir/?api=1&origin=18.0821,82.6700&destination=18.0750,82.7200&travelmode=driving" target="_blank" rel="noopener noreferrer" class="btn-tourist-map" title="Google Maps Navigation">
+                🧭 మ్యాప్స్
+              </a>
+              <button class="btn-tourist-audio" onclick="window.playAudioGuide('vanjangi')" title="Listen to Audio Guide">
+                🎧 గైడ్
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Seethamma Parvatham -->
+        <div class="tourist-card tourist-card-viewpoint" data-cat="viewpoint">
+          <div class="tourist-img-box">
+            <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=700&q=80" alt="Seethamma Parvatham">
+            <span class="tourist-distance-badge">🛕 8 km from Paderu</span>
+            <span class="tourist-type-tag">🌄 కొండ శిఖరం</span>
+          </div>
+          <div class="tourist-details">
+            <h3>సీతమ్మ పర్వతం (Seethamma Parvatham Peak)</h3>
+            <div class="tourist-meta">
+              <div><span>ప్రత్యేకత</span>: <b>పాడేరు లోయ సమగ్ర 360° వీక్షణ</b></div>
+              <div><span>ఉత్తమ సమయం</span>: <b>సూర్యోదయం & సూర్యాస్తమయం</b></div>
+              <div><span>ప్రవేశం</span>: <b>ఉచితం (శిఖర ఆలయం)</b></div>
+              <div><span>ఆర్టీసీ బస్సు ఛార్జీ</span>: <b style="color:#34d399;">₹15 (ఆటో ₹20)</b></div>
+            </div>
+            <div class="tourist-btn-row">
+              <button class="btn-book-tourist" onclick="window.selectDestinationAndJump('Seethamma Parvatham')">
+                🚍 బస్సు బుక్ (₹15)
+              </button>
+              <a href="https://www.google.com/maps/dir/?api=1&origin=18.0821,82.6700&destination=18.0950,82.6850&travelmode=driving" target="_blank" rel="noopener noreferrer" class="btn-tourist-map" title="Google Maps Navigation">
+                🧭 మ్యాప్స్
+              </a>
+              <button class="btn-tourist-audio" onclick="window.playAudioGuide('seethamma')" title="Listen to Audio Guide">
+                🎧 గైడ్
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Katiki Waterfalls -->
+        <div class="tourist-card tourist-card-waterfall" data-cat="waterfall">
+          <div class="tourist-img-box">
+            <img src="https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=700&q=80" alt="Katiki Waterfalls">
+            <span class="tourist-distance-badge">💦 58 km from Paderu</span>
+            <span class="tourist-type-tag">💦 జలపాతం</span>
+          </div>
+          <div class="tourist-details">
+            <h3>కటికి జలపాతం (Katiki Waterfalls)</h3>
+            <div class="tourist-meta">
+              <div><span>మూలం</span>: <b>గోస్తనీ నది (50 అడుగుల జలపాతం)</b></div>
+              <div><span>ఉత్తమ సమయం</span>: <b>ఆగస్టు - ఫిబ్రవరి</b></div>
+              <div><span>ప్రవేశ రుసుము</span>: <b>₹30</b></div>
+              <div><span>ఆర్టీసీ బస్సు ఛార్జీ</span>: <b style="color:#38bdf8;">₹45</b></div>
+            </div>
+            <div class="tourist-btn-row">
+              <button class="btn-book-tourist" onclick="window.selectDestinationAndJump('Katiki')">
+                🚍 బస్సు బుక్ (₹45)
+              </button>
+              <a href="https://www.google.com/maps/dir/?api=1&origin=18.0821,82.6700&destination=18.2950,83.0200&travelmode=driving" target="_blank" rel="noopener noreferrer" class="btn-tourist-map" title="Google Maps Navigation">
+                🧭 మ్యాప్స్
+              </a>
+              <button class="btn-tourist-audio" onclick="window.playAudioGuide('katiki')" title="Listen to Audio Guide">
+                🎧 గైడ్
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Kothapalli Waterfalls -->
+        <div class="tourist-card tourist-card-waterfall" data-cat="waterfall">
+          <div class="tourist-img-box">
+            <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=700&q=80" alt="Kothapalli Waterfalls">
+            <span class="tourist-distance-badge">💦 42 km from Paderu</span>
+            <span class="tourist-type-tag">💦 జలపాతం</span>
+          </div>
+          <div class="tourist-details">
+            <h3>కొత్తపల్లి జలపాతం (Kothapalli Waterfalls)</h3>
+            <div class="tourist-meta">
+              <div><span>ప్రత్యేకత</span>: <b>దట్టమైన అటవీ అంచుల బహుళ అంతస్తుల జలపాతం</b></div>
+              <div><span>ఉత్తమ సమయం</span>: <b>అక్టోబర్ - మార్చి</b></div>
+              <div><span>ప్రవేశ రుసుము</span>: <b>₹10</b></div>
+              <div><span>ఆర్టీసీ బస్సు ఛార్జీ</span>: <b style="color:#38bdf8;">₹35</b></div>
+            </div>
+            <div class="tourist-btn-row">
+              <button class="btn-book-tourist" onclick="window.selectDestinationAndJump('Kothapalli')">
+                🚍 బస్సు బుక్ (₹35)
+              </button>
+              <a href="https://www.google.com/maps/dir/?api=1&origin=18.0821,82.6700&destination=17.9500,82.5500&travelmode=driving" target="_blank" rel="noopener noreferrer" class="btn-tourist-map" title="Google Maps Navigation">
+                🧭 మ్యాప్స్
+              </a>
+              <button class="btn-tourist-audio" onclick="window.playAudioGuide('kothapalli')" title="Listen to Audio Guide">
+                🎧 గైడ్
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Chaparai Water Cascades -->
+        <div class="tourist-card tourist-card-waterfall" data-cat="waterfall">
+          <div class="tourist-img-box">
+            <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=700&q=80" alt="Chaparai Cascades">
+            <span class="tourist-distance-badge">💦 52 km from Paderu</span>
+            <span class="tourist-type-tag">💦 జలపాతం</span>
+          </div>
+          <div class="tourist-details">
+            <h3>చాపరాయి జలపాతం (Chaparai Waterfalls)</h3>
+            <div class="tourist-meta">
+              <div><span>ప్రత్యేకత</span>: <b>రాతి బండలపై నీటి ప్రవాహం & బ్యాంబూ చికెన్</b></div>
+              <div><span>ఉత్తమ సమయం</span>: <b>అక్టోబర్ - మార్చి</b></div>
+              <div><span>ప్రవేశ రుసుము</span>: <b>₹20</b></div>
+              <div><span>ఆర్టీసీ బస్సు ఛార్జీ</span>: <b style="color:#38bdf8;">₹42</b></div>
+            </div>
+            <div class="tourist-btn-row">
+              <button class="btn-book-tourist" onclick="window.selectDestinationAndJump('Chaparai')">
+                🚍 బస్సు బుక్ (₹42)
+              </button>
+              <a href="https://www.google.com/maps/dir/?api=1&origin=18.0821,82.6700&destination=18.2800,82.8300&travelmode=driving" target="_blank" rel="noopener noreferrer" class="btn-tourist-map" title="Google Maps Navigation">
+                🧭 మ్యాప్స్
+              </a>
+              <button class="btn-tourist-audio" onclick="window.playAudioGuide('chaparai')" title="Listen to Audio Guide">
+                🎧 గైడ్
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. Tadimada / Ananthagiri Waterfalls -->
+        <div class="tourist-card tourist-card-waterfall" data-cat="waterfall">
+          <div class="tourist-img-box">
+            <img src="https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=700&q=80" alt="Tadimada Waterfalls">
+            <span class="tourist-distance-badge">💦 48 km from Paderu</span>
+            <span class="tourist-type-tag">💦 జలపాతం</span>
+          </div>
+          <div class="tourist-details">
+            <h3>తాడిమడ జలపాతం (Tadimada Waterfalls)</h3>
+            <div class="tourist-meta">
+              <div><span>పరిసరాలు</span>: <b>అనంతగిరి కాఫీ తోటల నడుమ సహజ ధార</b></div>
+              <div><span>ఉత్తమ సమయం</span>: <b>సంవత్సరం పొడవునా</b></div>
+              <div><span>ప్రవేశ రుసుము</span>: <b>ఉచితం</b></div>
+              <div><span>ఆర్టీసీ బస్సు ఛార్జీ</span>: <b style="color:#38bdf8;">₹38</b></div>
+            </div>
+            <div class="tourist-btn-row">
+              <button class="btn-book-tourist" onclick="window.selectDestinationAndJump('Ananthagiri')">
+                🚍 బస్సు బుక్ (₹38)
+              </button>
+              <a href="https://www.google.com/maps/dir/?api=1&origin=18.0821,82.6700&destination=18.2300,82.9000&travelmode=driving" target="_blank" rel="noopener noreferrer" class="btn-tourist-map" title="Google Maps Navigation">
+                🧭 మ్యాప్స్
+              </a>
+              <button class="btn-tourist-audio" onclick="window.playAudioGuide('tadimada')" title="Listen to Audio Guide">
+                🎧 గైడ్
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. Lambasingi View Point -->
+        <div class="tourist-card tourist-card-viewpoint" data-cat="viewpoint">
+          <div class="tourist-img-box">
+            <img src="https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?auto=format&fit=crop&w=700&q=80" alt="Lambasingi Kashmir of AP">
+            <span class="tourist-distance-badge">❄️ 50 km from Paderu</span>
+            <span class="tourist-type-tag">🌄 ఆంధ్రా కాశ్మీరం</span>
+          </div>
+          <div class="tourist-details">
+            <h3>లంబసింగి వ్యూ పాయింట్ (Lambasingi - Kashmir of AP)</h3>
+            <div class="tourist-meta">
+              <div><span>శీతాకాల ఉష్ణోగ్రత</span>: <b>0°C నుండి 2°C (మంచు చినుకులు)</b></div>
+              <div><span>ఆకర్షణలు</span>: <b>తాజంగి రిజర్వాయర్, స్ట్రాబెర్రీ తోటలు</b></div>
+              <div><span>ఉత్తమ సమయం</span>: <b>నవంబర్ - జనవరి</b></div>
+              <div><span>ఆర్టీసీ బస్సు ఛార్జీ</span>: <b style="color:#34d399;">₹40</b></div>
+            </div>
+            <div class="tourist-btn-row">
+              <button class="btn-book-tourist" onclick="window.selectDestinationAndJump('Lambasingi')">
+                🚍 బస్సు బుక్ (₹40)
+              </button>
+              <a href="https://www.google.com/maps/dir/?api=1&origin=18.0821,82.6700&destination=17.9100,82.5200&travelmode=driving" target="_blank" rel="noopener noreferrer" class="btn-tourist-map" title="Google Maps Navigation">
+                🧭 మ్యాప్స్
+              </a>
+              <button class="btn-tourist-audio" onclick="window.playAudioGuide('lambasingi')" title="Listen to Audio Guide">
+                🎧 గైడ్
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 8. Galikonda View Point -->
+        <div class="tourist-card tourist-card-viewpoint" data-cat="viewpoint">
+          <div class="tourist-img-box">
+            <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=700&q=80" alt="Galikonda View Point">
+            <span class="tourist-distance-badge">🏔️ 54 km from Paderu</span>
+            <span class="tourist-type-tag">🌄 ఎత్తైన శిఖరం</span>
+          </div>
+          <div class="tourist-details">
+            <h3>గాలికొండ వ్యూ పాయింట్ (Galikonda Peak - 5,000 ft)</h3>
+            <div class="tourist-meta">
+              <div><span>ఎత్తు</span>: <b>5,000 అడుగులు (జిల్లాలోనే ఎత్తైన వ్యూ పాయింట్)</b></div>
+              <div><span>ప్రత్యేకత</span>: <b>చల్లని గాలి, లోయ దృశ్యాలు, రైల్వే టన్నెల్స్</b></div>
+              <div><span>ఉత్తమ సమయం</span>: <b>సంవత్సరం పొడవునా</b></div>
+              <div><span>ఆర్టీసీ బస్సు ఛార్జీ</span>: <b style="color:#34d399;">₹42</b></div>
+            </div>
+            <div class="tourist-btn-row">
+              <button class="btn-book-tourist" onclick="window.selectDestinationAndJump('Galikonda')">
+                🚍 బస్సు బుక్ (₹42)
+              </button>
+              <a href="https://www.google.com/maps/dir/?api=1&origin=18.0821,82.6700&destination=18.2600,82.8800&travelmode=driving" target="_blank" rel="noopener noreferrer" class="btn-tourist-map" title="Google Maps Navigation">
+                🧭 మ్యాప్స్
+              </a>
+              <button class="btn-tourist-audio" onclick="window.playAudioGuide('galikonda')" title="Listen to Audio Guide">
+                🎧 గైడ్
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 9. Minumuluru View Point -->
+        <div class="tourist-card tourist-card-viewpoint" data-cat="viewpoint">
+          <div class="tourist-img-box">
+            <img src="https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?auto=format&fit=crop&w=700&q=80" alt="Minumuluru Viewpoint">
+            <span class="tourist-distance-badge">☕ 12 km from Paderu</span>
+            <span class="tourist-type-tag">🌄 కాఫీ ఎస్టేట్స్</span>
+          </div>
+          <div class="tourist-details">
+            <h3>మినుములూరు వ్యూ పాయింట్ & కాఫీ తోటలు</h3>
+            <div class="tourist-meta">
+              <div><span>చరిత్ర</span>: <b>1898 లో నాటిన మొదటి కాఫీ తోట & రోడ్ జలపాతం</b></div>
+              <div><span>పరిసరాలు</span>: <b>ఘాట్ రోడ్ వంపులు, కాఫీ సువాసనలు</b></div>
+              <div><span>ఉత్తమ సమయం</span>: <b>సెప్టెంబర్ - మార్చి</b></div>
+              <div><span>ఆర్టీసీ బస్సు ఛార్జీ</span>: <b style="color:#34d399;">₹15</b></div>
+            </div>
+            <div class="tourist-btn-row">
+              <button class="btn-book-tourist" onclick="window.selectDestinationAndJump('Minumuluru')">
+                🚍 బస్సు బుక్ (₹15)
+              </button>
+              <a href="https://www.google.com/maps/dir/?api=1&origin=18.0821,82.6700&destination=18.1500,82.7200&travelmode=driving" target="_blank" rel="noopener noreferrer" class="btn-tourist-map" title="Google Maps Navigation">
+                🧭 మ్యాప్స్
+              </a>
+              <button class="btn-tourist-audio" onclick="window.playAudioGuide('minumuluru')" title="Listen to Audio Guide">
+                🎧 గైడ్
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 10. Araku Valley & Tribal Museum -->
+        <div class="tourist-card tourist-card-heritage" data-cat="heritage">
+          <div class="tourist-img-box">
+            <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=700&q=80" alt="Araku Valley">
+            <span class="tourist-distance-badge">🌲 68 km from Paderu</span>
+            <span class="tourist-type-tag">🔮 లోయ & సంస్కృతి</span>
+          </div>
+          <div class="tourist-details">
+            <h3>అరకు లోయ & ట్రైబల్ మ్యూజియం (Araku Valley)</h3>
+            <div class="tourist-meta">
+              <div><span>ఆకర్షణలు</span>: <b>పద్మాపురం గార్డెన్స్, కాఫీ మ్యూజియం, ధింసా డాన్స్</b></div>
+              <div><span>ఉత్తమ సమయం</span>: <b>సెప్టెంబర్ - ఫిబ్రవరి</b></div>
+              <div><span>ప్రవేశ రుసుము</span>: <b>గార్డెన్స్ ₹30, మ్యూజియం ₹40</b></div>
+              <div><span>ఆర్టీసీ బస్సు ఛార్జీ</span>: <b style="color:#059669;">₹49</b></div>
+            </div>
+            <div class="tourist-btn-row">
+              <button class="btn-book-tourist" onclick="window.selectDestinationAndJump('Araku')">
+                🚍 బస్సు బుక్ (₹49)
+              </button>
+              <a href="https://www.google.com/maps/dir/?api=1&origin=18.0821,82.6700&destination=18.3273,82.8775&travelmode=driving" target="_blank" rel="noopener noreferrer" class="btn-tourist-map" title="Google Maps Navigation">
+                🧭 మ్యాప్స్
+              </a>
+              <button class="btn-tourist-audio" onclick="window.playAudioGuide('araku')" title="Listen to Audio Guide">
+                🎧 గైడ్
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 11. Borra Caves -->
+        <div class="tourist-card tourist-card-heritage" data-cat="heritage">
+          <div class="tourist-img-box">
+            <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=700&q=80" alt="Borra Caves">
+            <span class="tourist-distance-badge">🔮 55 km from Paderu</span>
+            <span class="tourist-type-tag">🔮 సహజ గుహలు</span>
+          </div>
+          <div class="tourist-details">
+            <h3>బొర్రా గుహలు (Million-Year Borra Caves)</h3>
+            <div class="tourist-meta">
+              <div><span>భూగర్భ వింత</span>: <b>లక్షల సంవత్సరాల నాటి స్టాలగ్మైట్ గుహలు</b></div>
+              <div><span>ఉత్తమ సమయం</span>: <b>ఉదయం 09:00 - సాయంత్రం 05:00</b></div>
+              <div><span>ప్రవేశ రుసుము</span>: <b>పెద్దలకు ₹50, పిల్లలకు ₹30</b></div>
+              <div><span>ఆర్టీసీ బస్సు ఛార్జీ</span>: <b style="color:#7c3aed;">₹40</b></div>
+            </div>
+            <div class="tourist-btn-row">
+              <button class="btn-book-tourist" onclick="window.selectDestinationAndJump('Borra')">
+                🚍 బస్సు బుక్ (₹40)
+              </button>
+              <a href="https://www.google.com/maps/dir/?api=1&origin=18.0821,82.6700&destination=18.2800,83.0400&travelmode=driving" target="_blank" rel="noopener noreferrer" class="btn-tourist-map" title="Google Maps Navigation">
+                🧭 మ్యాప్స్
+              </a>
+              <button class="btn-tourist-audio" onclick="window.playAudioGuide('borra')" title="Listen to Audio Guide">
+                🎧 గైడ్
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 12. Matsyagundam Sacred Stream -->
+        <div class="tourist-card tourist-card-heritage" data-cat="heritage">
+          <div class="tourist-img-box">
+            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=700&q=80" alt="Matsyagundam Sacred Stream">
+            <span class="tourist-distance-badge">🐟 28 km from Paderu</span>
+            <span class="tourist-type-tag">🔮 ఆధ్యాత్మిక క్షేత్రం</span>
+          </div>
+          <div class="tourist-details">
+            <h3>మత్స్యగుండం (Matsyagundam Sacred Fish Stream)</h3>
+            <div class="tourist-meta">
+              <div><span>ప్రాశస్త్యం</span>: <b>శ్రీ మత్స్యలింగేశ్వర స్వామి & రక్షిత చేపలు</b></div>
+              <div><span>ఆచారం</span>: <b>చేపలకు భక్తుల ఆహారం సమర్పణ</b></div>
+              <div><span>ప్రవేశం</span>: <b>ఉచితం</b></div>
+              <div><span>ఆర్టీసీ బస్సు ఛార్జీ</span>: <b style="color:#34d399;">₹25</b></div>
+            </div>
+            <div class="tourist-btn-row">
+              <button class="btn-book-tourist" onclick="window.selectDestinationAndJump('Matsyagundam')">
+                🚍 బస్సు బుక్ (₹25)
+              </button>
+              <a href="https://www.google.com/maps/dir/?api=1&origin=18.0821,82.6700&destination=18.2100,82.7300&travelmode=driving" target="_blank" rel="noopener noreferrer" class="btn-tourist-map" title="Google Maps Navigation">
+                🧭 మ్యాప్స్
+              </a>
+              <button class="btn-tourist-audio" onclick="window.playAudioGuide('matsyagundam')" title="Listen to Audio Guide">
+                🎧 గైడ్
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       10. ROOM & RESORT BOOKING SECTION (PADERU, ARAKU, LAMBASINGI)
+  ======================================================== -->
+  <section id="section-rooms" class="app-section" style="background:#f8fafc;">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge" data-i18n="badge_resorts">HOTELS, COTTAGES & TRANSIT REST ROOMS</span>
+        <h2 class="section-title" data-i18n="rooms_title">🏨 హోటల్స్ & రిసార్ట్ రూమ్ బుకింగ్</h2>
+        <p class="section-desc" data-i18n="rooms_subtitle">పాడేరు, అరకు వ్యాలీ, లంబసింగి మరియు మన్యం ప్రాంతాలలో సురక్షితమైన మరియు సరసమైన బస</p>
+      </div>
+
+      <!-- Filters & Date Selector Bar -->
+      <div class="room-filters-card">
+        <div class="room-filters-grid">
+          <div class="r-filter-item">
+            <label for="roomFilterDest" data-i18n="filter_dest">గమ్యస్థానం (Location)</label>
+            <select id="roomFilterDest" class="r-select">
+              <option value="all" data-i18n="opt_all_locations">అన్ని ప్రాంతాలు (All Locations)</option>
+              <option value="Paderu" data-i18n="opt_paderu">పాడేరు (Paderu 531024)</option>
+              <option value="Araku" data-i18n="opt_araku">అరకు వ్యాలీ (Araku Valley)</option>
+              <option value="Lambasingi" data-i18n="opt_lambasingi">లంబసింగి (Lambasingi)</option>
+              <option value="Minumuluru" data-i18n="opt_minumuluru">మినుములూరు (Minumuluru)</option>
+              <option value="Chaparai" data-i18n="opt_chaparai">చాపరాయి (Chaparai)</option>
+              <option value="Tyda" data-i18n="opt_tyda">టైడా ఫారెస్ట్ (Tyda)</option>
+            </select>
+          </div>
+
+          <div class="r-filter-item">
+            <label for="roomFilterType" data-i18n="filter_type">బస రకం (Room Type)</label>
+            <select id="roomFilterType" class="r-select">
+              <option value="all" data-i18n="opt_all_types">అన్ని రకాలు (All Types)</option>
+              <option value="Resort" data-i18n="opt_resort">హిల్ రిసార్ట్ (Hill Resort)</option>
+              <option value="Transit" data-i18n="opt_transit">APSRTC ట్రాన్సిట్ రూమ్స్ (Transit)</option>
+              <option value="Homestay" data-i18n="opt_homestay">ట్రైబల్ హోమ్‌స్టే (Homestay)</option>
+              <option value="Cottage" data-i18n="opt_cottage">ఎకో కాటేజ్ & ట్రీహౌస్ (Cottage)</option>
+              <option value="Tent" data-i18n="opt_tent">లగ్జరీ క్యాంపింగ్ టెంట్స్ (Tents)</option>
+            </select>
+          </div>
+
+          <div class="r-filter-item">
+            <label for="roomFilterPrice" data-i18n="filter_price">ధర బడ్జెట్ (Budget)</label>
+            <select id="roomFilterPrice" class="r-select">
+              <option value="all" data-i18n="opt_all_prices">అన్ని ధరలు (All Prices)</option>
+              <option value="budget" data-i18n="opt_price_budget">₹1,000 లోపు (Budget)</option>
+              <option value="mid" data-i18n="opt_price_mid">₹1,000 - ₹2,000 (Mid-Range)</option>
+              <option value="luxury" data-i18n="opt_price_luxury">₹2,000 పైన (Premium / Deluxe)</option>
+            </select>
+          </div>
+
+          <div class="r-filter-item">
+            <label for="roomCheckInDate" data-i18n="check_in_date">చెక్-ఇన్ తేదీ (Check-in)</label>
+            <input type="date" id="roomCheckInDate" class="r-input">
+          </div>
+
+          <div class="r-filter-item">
+            <label for="roomCheckOutDate" data-i18n="check_out_date">చెక్-అవుట్ తేదీ (Check-out)</label>
+            <input type="date" id="roomCheckOutDate" class="r-input">
+          </div>
+        </div>
+      </div>
+
+      <!-- Generated Room Voucher Container -->
+      <div id="roomVoucherContainer" class="room-voucher-wrap"></div>
+
+      <!-- Available Rooms Grid -->
+      <div id="roomsListContainer" class="rooms-cards-grid">
+        <!-- Rendered dynamically by js/rooms.js -->
+      </div>
+
+      <!-- My Room Bookings Section -->
+      <div class="my-room-bookings-section">
+        <h3 class="my-rooms-title">
+          📋 <span data-i18n="my_room_bookings">నా రూమ్ బుకింగ్‌లు (My Bookings)</span>
+        </h3>
+        <div id="myRoomBookingsList" class="my-rooms-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Room Booking Modal -->
+  <div id="roomBookingModal" class="room-modal-overlay" style="display:none;">
+    <div class="room-modal-card">
+      <div class="room-modal-header">
+        <div>
+          <h3 id="modalRoomName">Booking Confirmation</h3>
+          <span id="modalRoomType" class="modal-sub">Resort Room</span>
+        </div>
+        <button type="button" id="btnCloseRoomModal" class="btn-close-modal">✕</button>
+      </div>
+
+      <div class="room-modal-summary">
+        <p id="modalRoomLocation" class="modal-location">📍 Paderu</p>
+        <div class="modal-fare-strip">
+          <div>Price: <strong id="modalRoomPricePerNight">₹1,850</strong> / night</div>
+          <div>Duration: <strong id="modalRoomNights">1 Night</strong></div>
+          <div>Total: <strong id="modalRoomTotalFare" style="color:#16a34a; font-size:1.15rem;">₹1,850</strong></div>
+        </div>
+      </div>
+
+      <form id="roomBookingForm" class="room-modal-form">
+        <div class="modal-form-grid">
+          <div class="form-group">
+            <label for="modalGuestName">Guest Full Name *</label>
+            <input type="text" id="modalGuestName" placeholder="Enter full name" required>
+          </div>
+          <div class="form-group">
+            <label for="modalGuestPhone">Mobile Number (WhatsApp) *</label>
+            <input type="tel" id="modalGuestPhone" placeholder="10-digit mobile number" required pattern="[0-9]{10}">
+          </div>
+          <div class="form-group">
+            <label for="modalGuestCount">Number of Guests</label>
+            <select id="modalGuestCount">
+              <option value="1">1 Adult</option>
+              <option value="2" selected>2 Adults (1 Room)</option>
+              <option value="3">3 Adults (1 Room + Extra Bed)</option>
+              <option value="4">4 Guests / Family</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="modalCheckIn">Check-In Date</label>
+            <input type="date" id="modalCheckIn" required>
+          </div>
+          <div class="form-group">
+            <label for="modalCheckOut">Check-Out Date</label>
+            <input type="date" id="modalCheckOut" required>
+          </div>
+        </div>
+
+        <div class="modal-pay-methods">
+          <label class="pay-option">
+            <input type="radio" name="roomPayMethod" value="upi" checked>
+            <span>💳 Pay via UPI (PhonePe / GPay / Paytm)</span>
+          </label>
+          <label class="pay-option">
+            <input type="radio" name="roomPayMethod" value="hotel">
+            <span>🏨 Pay at Hotel / Resort on Check-in</span>
+          </label>
+        </div>
+
+        <button type="submit" class="btn-confirm-booking">
+          ✅ Confirm & Reserve Room
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       11. EMERGENCY SOS SECTION (MOST IMPORTANT)
+  ======================================================== -->
+  <section id="section-sos" class="app-section">
+    <div class="container">
+      <!-- Big Red SOS Trigger Card -->
+      <div class="sos-hero-card">
+        <h2 data-i18n="sos_headline">🚨 ALLURI EMERGENCY SOS (112)</h2>
+        <p data-i18n="sos_desc">ఘాట్ రోడ్డు ప్రమాదాలు, ఆరోగ్య అత్యవసర పరిస్థితులు లేదా రక్షణ కోసం వెంటనే ఒక్క క్లిక్‌తో పోలీసులకు & కుటుంబ సభ్యులకు మీ లొకేషన్ పంపండి.</p>
+
+        <div class="big-sos-btn-wrapper">
+          <button id="btnTriggerSos" class="btn-giant-sos">
+            SOS
+            <span data-i18n="click_to_alert">CLICK TO ALERT</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Offline-Capable Categorized Click-to-Call Emergency Grid -->
+      <div id="emergencyNumbersContainer"></div>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       13. PROFILE & ADMIN SECTION
+  ======================================================== -->
+  <!-- Profile Section -->
+  <section id="section-profile" class="app-section" style="background:#fafafa;">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge" data-i18n="badge_profile">USER PROFILE</span>
+        <h2 class="section-title" data-i18n="profile">నా ప్రొఫైల్</h2>
+        <p class="section-desc" data-i18n="profile_subtitle">మీ వ్యక్తిగత సమాచారం & అత్యవసర కాంటాక్ట్ వివరాలు</p>
+      </div>
+
+      <div class="profile-card">
+        <div class="profile-avatar-row">
+          <div class="profile-avatar" id="profileAvatarLetter">S</div>
+          <div>
+            <h3 id="profileName" style="font-size:1.4rem; font-weight:800;">Sita Kumari</h3>
+            <span id="profilePhone" style="color:#38bdf8; font-weight:700;">9876543210</span>
+            <div id="profileRoleBadgeContainer" style="margin-top:6px;">
+              <span id="profileRoleBadge" class="profile-role-badge">👤 CITIZEN PASSENGER</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="profile-details-grid">
+          <div class="profile-item">
+            <label data-i18n="profile_aadhaar">ఆధార్ చివరి 4 అంకెలు</label>
+            <span id="profileAadhaar">XXXX-5678</span>
+          </div>
+          <div class="profile-item">
+            <label data-i18n="profile_gender">లింగం (Gender)</label>
+            <span id="profileGender" data-i18n="profile_gender_val">Female (మహిళ)</span>
+          </div>
+          <div class="profile-item profile-lang-item">
+            <label data-i18n="profile_language">🌐 ఎంచుకున్న భాష (Session Language)</label>
+            <select id="profileLanguageSelect" class="form-control profile-lang-select" onchange="window.setSessionLanguage(this.value)">
+              <option value="telugu">తెలుగు (Telugu)</option>
+              <option value="english">English</option>
+              <option value="hindi">हिन्दी (Hindi)</option>
+              <option value="tamil">தமிழ் (Tamil)</option>
+              <option value="malayalam">മലയാളം (Malayalam)</option>
+              <option value="kannada">ಕನ್ನಡ (Kannada)</option>
+              <option value="oriya">ଓଡ଼ిଆ (Oriya)</option>
+              <option value="bengali">বাংলা (Bengali)</option>
+            </select>
+            <span id="profileLanguage" style="display:none;">Telugu</span>
+          </div>
+          <div class="profile-item">
+            <label data-i18n="profile_emergency">అత్యవసర కాంటాక్ట్ నంబర్</label>
+            <span id="profileEmergency" style="color:#C51A1A;">9440123456</span>
+          </div>
+          <div class="profile-item" id="profileStaffRow" style="display:none;">
+            <label>స్టాఫ్ ID / అసైన్డ్ బస్సు</label>
+            <span id="profileStaffDetail" style="color:#fbbf24;">--</span>
+          </div>
+        </div>
+
+        <!-- Session Language Switcher Toolbar -->
+        <div class="profile-lang-switcher-box">
+          <label style="font-size:0.82rem; font-weight:800; color:#38bdf8; display:block; margin-bottom:8px;">
+            🌐 సెషన్ భాష మార్చండి (Switch Session Language):
+          </label>
+          <div class="demo-lang-pills-grid">
+            <button type="button" class="btn-lang-pill active" data-lang="telugu" onclick="window.setSessionLanguage('telugu')">తెలుగు</button>
+            <button type="button" class="btn-lang-pill" data-lang="english" onclick="window.setSessionLanguage('english')">English</button>
+            <button type="button" class="btn-lang-pill" data-lang="hindi" onclick="window.setSessionLanguage('hindi')">हिन्दी</button>
+            <button type="button" class="btn-lang-pill" data-lang="tamil" onclick="window.setSessionLanguage('tamil')">தமிழ்</button>
+            <button type="button" class="btn-lang-pill" data-lang="malayalam" onclick="window.setSessionLanguage('malayalam')">മലയാളം</button>
+            <button type="button" class="btn-lang-pill" data-lang="kannada" onclick="window.setSessionLanguage('kannada')">ಕನ್ನಡ</button>
+            <button type="button" class="btn-lang-pill" data-lang="oriya" onclick="window.setSessionLanguage('oriya')">ଓଡ଼ିଆ</button>
+            <button type="button" class="btn-lang-pill" data-lang="bengali" onclick="window.setSessionLanguage('bengali')">বাংলা</button>
+          </div>
+        </div>
+
+        <!-- Role Switcher Panel for Testing RBAC -->
+        <div class="profile-role-switcher-box">
+          <label style="font-size:0.82rem; font-weight:800; color:#38bdf8; display:block; margin-bottom:8px;">
+            ⚡ రోల్ మార్చండి (Test Role Switcher):
+          </label>
+          <div class="demo-role-btns-grid">
+            <button type="button" class="btn-role-quick" onclick="window.switchActiveRole('passenger')">👤 Passenger (Sita Kumari)</button>
+            <button type="button" class="btn-role-quick" onclick="window.switchActiveRole('conductor')">🚍 Conductor (K. Raju - Bus 1234)</button>
+            <button type="button" class="btn-role-quick" onclick="window.switchActiveRole('admin')">👑 Depot Admin (P. Venkata Rao)</button>
+          </div>
+        </div>
+
+        <button onclick="window.logoutUser()" class="btn-primary-book" style="background:#111; margin-top:14px;">
+          🚪 <span data-i18n="logout">లాగౌట్ (Logout)</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       12. APSRTC CONDUCTOR BOARDING CONSOLE (RBAC)
+  ======================================================== -->
+  <section id="section-conductor" class="app-section" style="display:none;">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge" style="background:rgba(245,158,11,0.2); color:#fbbf24; border-color:#f59e0b;">APSRTC CONDUCTOR CONSOLE</span>
+        <h2 class="section-title">🚍 కండక్టర్ బోర్డింగ్ పోర్టల్</h2>
+        <p class="section-desc">పాడేరు డిపో బస్సు నెంబరు AP-31-Z-1234 • లైవ్ ప్యాసింజర్ వెరిఫికేషన్ & సీట్ మేనిఫెస్ట్</p>
+      </div>
+
+      <div class="conductor-dashboard-card">
+        <!-- Conductor Top Bar -->
+        <div class="conductor-top-bar">
+          <div class="cond-profile-info">
+            <div class="cond-avatar">🚍</div>
+            <div>
+              <h3 id="condBusStaffName">K. Raju (Staff ID: RTC-COND-1234)</h3>
+              <p>బస్సు: <b>AP-31-Z-1234 (Telugu Velugu)</b> • రూట్: <b>పాడేరు ➔ అరకు లోయ</b></p>
+            </div>
+          </div>
+          <div class="cond-duty-badge">
+            <span class="pulse-dot"></span> ఆన్ డ్యూటీ (ON DUTY)
+          </div>
+        </div>
+
+        <!-- Conductor Telemetry KPI Grid -->
+        <div class="cond-kpi-grid">
+          <div class="cond-kpi-col">
+            <span class="cond-kpi-label">మొత్తం సీట్లు (Capacity)</span>
+            <div class="cond-kpi-val">45</div>
+            <small>Ordinary Express 3x2</small>
+          </div>
+          <div class="cond-kpi-col">
+            <span class="cond-kpi-label">బోర్డ్ అయినవారు (Boarded)</span>
+            <div class="cond-kpi-val" id="condBoardedCount" style="color:#34d399;">18</div>
+            <small>● ధృవీకరించబడ్డారు</small>
+          </div>
+          <div class="cond-kpi-col">
+            <span class="cond-kpi-label">మిగిలిన సీట్లు (Available)</span>
+            <div class="cond-kpi-val" id="condAvailableCount" style="color:#38bdf8;">27</div>
+            <small>ఖాళీ సీట్లు అందుబాటులో ఉన్నాయి</small>
+          </div>
+          <div class="cond-kpi-col">
+            <span class="cond-kpi-label">🌸 స్త్రీ శక్తి ఉచిత పాస్‌లు</span>
+            <div class="cond-kpi-val" id="condStreeCount" style="color:#ec4899;">11</div>
+            <small>మహిళా ఉచిత ప్రయాణికులు</small>
+          </div>
+        </div>
+
+        <!-- Conductor Quick Verify Box -->
+        <div class="cond-verify-box">
+          <h4>🎟️ డిజిటల్ టికెట్ వెరిఫికేషన్ (Scan QR or Enter Passenger OTP)</h4>
+          <div class="cond-verify-form">
+            <input type="text" id="condOtpInput" class="form-control" placeholder="Enter Demo OTP: 1234" maxlength="4" value="1234">
+            <button type="button" class="btn-primary-book" onclick="window.conductorVerifyTicket()">
+              ✅ టికెట్ ధృవీకరించండి (Verify & Board)
+            </button>
+            <button type="button" class="btn-cond-quick-scan" onclick="window.conductorQuickScanNext()">
+              📸 కెమెరా QR స్కానర్ (Simulate Scan)
+            </button>
+          </div>
+          <div id="condVerifyResult" class="cond-result-pill" style="display:none;"></div>
+        </div>
+
+        <!-- Conductor Live Passenger Manifest Table -->
+        <div class="cond-manifest-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
+            <h4 style="color:#ffffff; margin:0;">📋 బస్సు ప్యాసింజర్ మేనిఫెస్ట్ (Live Passenger Manifest)</h4>
+            <span style="font-size:0.8rem; color:#94a3b8;">పాడేరు డిపో ➔ ఘాట్ రోడ్ ➔ అరకు లోయ</span>
+          </div>
+
+          <div class="table-responsive">
+            <table class="admin-table" id="condPassengerTable">
+              <thead>
+                <tr>
+                  <th>సీట్ #</th>
+                  <th>ప్యాసింజర్ పేరు</th>
+                  <th>బుకింగ్ ID</th>
+                  <th>గమ్యస్థానం</th>
+                  <th>ఛార్జీ</th>
+                  <th>బోర్డింగ్ స్థితి</th>
+                  <th>చర్య (Action)</th>
+                </tr>
+              </thead>
+              <tbody id="condManifestBody">
+                <!-- Populated dynamically via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Admin Dashboard Section -->
+  <section id="section-admin" class="app-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge" data-i18n="badge_admin">ADMIN CONTROL PANEL</span>
+        <h2 class="section-title" data-i18n="admin_title">అడ్మిన్ డాష్‌బోర్డ్</h2>
+        <p class="section-desc" data-i18n="admin_subtitle">పాడేరు డిపో బుకింగ్స్, స్త్రీ శక్తి గణాంకాలు & SOS అలర్ట్స్</p>
+      </div>
+
+      <div class="admin-stats-grid">
+        <div class="admin-stat-card">
+          <span data-i18n="total_bookings">మొత్తం బుకింగ్స్</span>
+          <h3 id="adminStatTotalBookings">3,605</h3>
+        </div>
+        <div class="admin-stat-card green">
+          <span data-i18n="total_revenue">మొత్తం టికెట్ ఆదాయం</span>
+          <h3 id="adminStatRevenue">₹1,48,500</h3>
+        </div>
+        <div class="admin-stat-card pink">
+          <span data-i18n="stree_travels">స్త్రీ శక్తి ఉచిత ప్రయాణాలు</span>
+          <h3 id="adminStatFreeTickets">12,540</h3>
+        </div>
+        <div class="admin-stat-card orange">
+          <span data-i18n="active_buses">యాక్టివ్ ఘాట్ బస్సులు</span>
+          <h3 id="adminStatLiveBuses">24</h3>
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+        <h4 style="font-weight:800;">🚨 <span data-i18n="recent_sos_title">ఇటీవలి అత్యవసర SOS అలర్ట్స్ (Realtime Feed)</span></h4>
+        <button id="btnRefreshAdminStats" class="btn-ticket-action" style="padding:6px 14px;">🔄 <span data-i18n="refresh">రీఫ్రెష్</span></button>
+      </div>
+
+      <div class="table-responsive">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th data-i18n="table_alert_type">అలర్ట్ రకం</th>
+              <th data-i18n="table_caller">కాల్ చేసిన వ్యక్తి</th>
+              <th data-i18n="table_number">నంబర్</th>
+              <th data-i18n="table_time">సమయం</th>
+              <th data-i18n="table_status">స్టేటస్</th>
+            </tr>
+          </thead>
+          <tbody id="adminSosTableBody">
+            <tr>
+              <td><b>RED SOS BUTTON TRIGGER</b></td>
+              <td>9876543210</td>
+              <td>112</td>
+              <td>Just Now</td>
+              <td><span style="background:#e6f9ed; color:#10b981; font-weight:700; padding:2px 8px; border-radius:4px;">DISPATCHED</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       12. FLOATING AI CHATBOT WIDGET
+  ======================================================== -->
+  <div class="ai-chat-floater">
+    <button id="btnToggleAiChat" class="btn-chat-trigger" title="Alluri AI Assistant">
+      🤖
+      <div class="chat-pulse-badge"></div>
+    </button>
+
+    <div id="aiChatWindow" class="chat-box-window">
+      <div class="chat-box-header">
+        <div class="chat-header-info">
+          <h4 data-i18n="ai_helper">అల్లూరి AI సహాయకుడు</h4>
+          <span data-i18n="ai_helper_desc">Paderu Smart Transport AI Assistant</span>
+        </div>
+        <button id="btnCloseAiChat" class="btn-close-chat">&times;</button>
+      </div>
+
+      <!-- Quick Query Buttons -->
+      <div class="chat-quick-actions">
+        <button class="btn-quick-ask" data-query="Araku ticket">🎟️ <span data-i18n="ai_quick_book">Book Ticket</span></button>
+        <button class="btn-quick-ask" data-query="where is bus">🚍 <span data-i18n="ai_quick_bus">Where is Bus?</span></button>
+        <button class="btn-quick-ask" data-query="free ticket">🌸 <span data-i18n="ai_quick_free">FREE Ticket</span></button>
+        <button class="btn-quick-ask" data-query="sos">🚨 <span data-i18n="ai_quick_sos">SOS</span></button>
+        <button class="btn-quick-ask" data-query="borra caves">🌄 <span data-i18n="ai_quick_tourist">Tourist Guide</span></button>
+      </div>
+
+      <!-- Messages Stream -->
+      <div id="aiChatMessages" class="chat-messages-container">
+        <div class="chat-msg bot" data-i18n="ai_initial_msg">
+          నమస్కారం! నేను అల్లూరి AI సహాయకుడిని. బస్సు సమయాలు, టికెట్లు లేదా అత్యవసర సేవల గురించి నన్ను ఏదైనా అడగవచ్చు.
+        </div>
+      </div>
+
+      <!-- Input Bar -->
+      <form id="aiChatForm" class="chat-input-bar">
+        <input type="text" id="aiChatInput" placeholder="Type a message or ask bus timing..." data-i18n-placeholder="chat_placeholder" required>
+        <button type="submit"><span data-i18n="chat_send">పంపు</span></button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       4. AUTH MODAL (LOGIN / REGISTER)
+  ======================================================== -->
+  <div id="authModal" class="modal-overlay">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="authModalTitle" data-i18n="login_title">ALLURI ONE పౌరుల లాగిన్</h3>
+        <button id="btnCloseAuthModal" style="background:none; font-size:1.5rem;">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-tabs">
+          <button id="tabLoginBtn" class="modal-tab-btn active" data-i18n="tab_login">లాగిన్ (Login)</button>
+          <button id="tabRegisterBtn" class="modal-tab-btn" data-i18n="tab_register">కొత్త రిజిస్ట్రేషన్ (Register)</button>
+        </div>
+
+        <!-- Quick Demo Role Picker Bar -->
+        <div class="demo-role-picker-box">
+          <label style="font-size:0.78rem; font-weight:800; color:#38bdf8; text-transform:uppercase; letter-spacing:0.5px; display:block; margin-bottom:8px;">
+            ⚡ త్వరిత డెమో రోల్ లాగిన్ (Quick Demo Role Switcher):
+          </label>
+          <div class="demo-role-btns-grid">
+            <button type="button" class="btn-role-quick" onclick="window.quickSelectDemoRole('passenger')" title="Login as Sita Kumari (Passenger)">
+              👤 Passenger (ప్రయాణికుడు)
+            </button>
+            <button type="button" class="btn-role-quick" onclick="window.quickSelectDemoRole('conductor')" title="Login as K. Raju (APSRTC Conductor)">
+              🚍 Conductor (కండక్టర్)
+            </button>
+            <button type="button" class="btn-role-quick" onclick="window.quickSelectDemoRole('admin')" title="Login as P. Venkata Rao (Depot Manager)">
+              👑 Depot Admin (డిపో మేనేజర్)
+            </button>
+          </div>
+        </div>
+
+        <!-- Login Form -->
+        <form id="loginForm">
+          <div class="form-group">
+            <label data-i18n="profile_phone">మొబైల్ నంబర్ (Mobile Number)</label>
+            <input type="tel" id="loginPhone" class="form-control" placeholder="9876543210" value="9876543210" required>
+          </div>
+          <div class="form-group">
+            <label data-i18n="otp_label">OTP (Demo OTP: 1234)</label>
+            <input type="text" id="loginOtp" class="form-control" placeholder="1234" maxlength="4" value="1234" required>
+            <small style="color:#38bdf8; font-weight:700; margin-top:4px; display:block;" data-i18n="otp_note">గమనిక: డెమో లాగిన్ కోసం OTP ఎల్లప్పుడూ 1234 మాత్రమే.</small>
+          </div>
+          <button type="submit" class="btn-primary-book" style="margin-top:10px;">
+            <span data-i18n="tab_login">లాగిన్ అవ్వండి (Login)</span>
+          </button>
+        </form>
+
+        <!-- Register Form -->
+        <form id="registerForm" style="display:none;">
+          <div class="form-group">
+            <label data-i18n="full_name_label">పూర్తి పేరు (Full Name)</label>
+            <input type="text" id="regName" class="form-control" placeholder="e.g. Sita Kumari" data-i18n-placeholder="name_placeholder" required>
+          </div>
+          <div class="form-group">
+            <label>మీ పాత్ర (User Role)</label>
+            <select id="regRole" class="form-control" required>
+              <option value="passenger">👤 Citizen / Passenger (ప్రయాణికుడు)</option>
+              <option value="conductor">🚍 APSRTC Bus Conductor (బస్సు కండక్టర్)</option>
+              <option value="admin">👑 Depot Chief Admin (డిపో మేనేజర్)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label data-i18n="profile_phone">మొబైల్ నంబర్</label>
+            <input type="tel" id="regPhone" class="form-control" placeholder="9876543210" required>
+          </div>
+          <div class="form-group">
+            <label data-i18n="aadhaar_last4_label">ఆధార్ చివరి 4 అంకెలు (XXXX-1234)</label>
+            <input type="text" id="regAadhaar" class="form-control" placeholder="1234" maxlength="4" required>
+          </div>
+          <div class="form-group">
+            <label data-i18n="gender_label">లింగం (Gender)</label>
+            <select id="regGender" class="form-control" required>
+              <option value="Female" data-i18n="gender_female_opt">Female (మహిళ - స్త్రీ శక్తి ఉచిత అర్హత)</option>
+              <option value="Male" data-i18n="gender_male_opt">Male (పురుషుడు)</option>
+              <option value="Other" data-i18n="gender_other_opt">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label data-i18n="emergency_contact_label">అత్యవసర కాంటాక్ట్ నంబర్ (కుటుంబ సభ్యుల ఫోన్)</label>
+            <input type="tel" id="regEmergency" class="form-control" placeholder="9440123456" required>
+          </div>
+          <div class="form-group">
+            <label>భాష (Preferred Session Language)</label>
+            <select id="regLanguage" class="form-control" required>
+              <option value="telugu">తెలుగు (Telugu)</option>
+              <option value="english">English</option>
+              <option value="hindi">हिन्दी (Hindi)</option>
+              <option value="tamil">தமிழ் (Tamil)</option>
+              <option value="malayalam">മലയാളം (Malayalam)</option>
+              <option value="kannada">ಕನ್ನಡ (Kannada)</option>
+              <option value="oriya">ଓଡ଼ିଆ (Oriya)</option>
+              <option value="bengali">বাংলা (Bengali)</option>
+            </select>
+          </div>
+          <button type="submit" class="btn-primary-book" style="margin-top:10px;">
+            <span data-i18n="tab_register">రిజిస్టర్ చేసుకోండి (Register)</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       SOS TRIGGER MODAL DIALOG
+  ======================================================== -->
+  <div id="sosModal" class="modal-overlay">
+    <div class="modal-dialog">
+      <div class="modal-body sos-modal-content">
+        <div class="sos-beacon">🚨</div>
+        <h3 data-i18n="emergency_calling">112 కి అత్యవసర కాల్ కనెక్ట్ అవుతోంది...</h3>
+        <p style="font-size:0.9rem; color:#cbd5e1;" data-i18n="sos_control_room_desc">ఆల్-ఇండియా పోలీస్, ఫైర్ మరియు అంబులెన్స్ కంట్రోల్ రూమ్</p>
+
+        <!-- Live Location Box -->
+        <div id="sosLocationDisplay" class="sos-geo-box" data-i18n="gps_searching">
+          GPS సిగ్నల్ శೋధిస్తోంది...
+        </div>
+
+        <div id="sosSmsStatus" style="font-size:0.85rem; color:#10b981; font-weight:700; margin-bottom:20px;" data-i18n="sms_sent">
+          కుటుంబ సభ్యులకు & పోలీస్ స్టేషన్‌కు మీ లైవ్ లొకేషన్ తో SMS పంపబడింది!
+        </div>
+
+        <div style="display:flex; gap:10px;">
+          <a id="sosCallLink" href="tel:112" class="btn-primary-book" style="text-decoration:none; display:flex; align-items:center; justify-content:center; gap:6px;">
+            📞 <span data-i18n="call_now">వెంటనే కాల్ చేయండి</span> (112)
+          </a>
+          <button onclick="window.closeSosModal()" class="btn-ticket-action" style="background:#555;" data-i18n="close_btn">మూసివేయి (Close)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       FOOTER
+  ======================================================== -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h3 style="color:#fff; font-size:1.3rem; margin-bottom:10px;">🚍 ALLURI ONE</h3>
+        <p data-i18n="footer_desc">పాడేరు నుండి ప్రతి గ్రామానికి అనుసంధానించే స్మార్ట్ రవాణా, పర్యాటక మరియు అత్యవసర సేవల వెబ్‌సైట్.</p>
+        <p data-i18n="footer_address">📍 పాడేరు, అల్లూరి సీతారామరాజు జిల్లా, ఆంధ్రప్రదేశ్ - 531024.</p>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer_quick_links">త్వరిత లింకులు</h4>
+        <ul class="footer-links">
+          <li><a href="#hero" onclick="window.showSection('hero')" data-i18n="home">హోమ్</a></li>
+          <li><a href="#booking" onclick="window.showSection('booking')" data-i18n="book_ticket">టికెట్ బుకింగ్</a></li>
+          <li><a href="#tracking" onclick="window.showSection('tracking')" data-i18n="track_bus">లైవ్ బస్సు ట్రాకింగ్</a></li>
+          <li><a href="#streeshakti" onclick="window.showSection('streeshakti')" data-i18n="stree_shakti">స్త్రీ శక్తి ఉచిత పథకం</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer_emergency">అత్యవసర విభాగాలు</h4>
+        <ul class="footer-links">
+          <li><a href="tel:112">🚨 112 Super Emergency</a></li>
+          <li><a href="tel:108">🚑 108 Emergency Ambulance</a></li>
+          <li><a href="tel:181">👩 181 Women Helpline</a></li>
+          <li><a href="tel:1077">🏛️ 1077 ASR Disaster Control</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer_tourist">పర్యాటక ప్రాంతాలు</h4>
+        <ul class="footer-links">
+          <li><a href="#tourist" onclick="window.selectDestinationAndJump('Araku')" data-i18n="tourist_araku_link">అరకు లోయ</a></li>
+          <li><a href="#tourist" onclick="window.selectDestinationAndJump('Borra')" data-i18n="tourist_borra_link">బొర్రా గుహలు</a></li>
+          <li><a href="#tourist" onclick="window.selectDestinationAndJump('Chaparai')" data-i18n="tourist_chaparai_link">చాపరాయి జలపాతం</a></li>
+          <li><a href="#tourist" onclick="window.selectDestinationAndJump('Lambasingi')" data-i18n="tourist_lambasingi_link">లంబసింగి హిల్ స్టేషన్</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom" data-i18n="footer_copyright">
+      &copy; 2026 ALLURI ONE - Paderu Smart Transport, Tourism & Emergency. All Rights Reserved.
+    </div>
+  </footer>
+
+  <!-- CDNs -->
+  <!-- Leaflet.js (OpenStreetMap) -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+  <!-- QRCode.js CDN for reliable QR generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <!-- Application Modules -->
+  <script src="js/language.js"></script>
+  <script src="js/tracking.js"></script>
+  <script src="js/booking.js"></script>
+  <script src="js/rooms.js"></script>
+  <script src="js/sos.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

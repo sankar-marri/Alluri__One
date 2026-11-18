@@ -1,0 +1,178 @@
+{
+  "super_emergency": [
+    {
+      "name": "Super Emergency National",
+      "number": "112",
+      "desc": "Police, Fire & Ambulance Integrated All-India Emergency",
+      "badge": "24x7 Priority"
+    },
+    {
+      "name": "Police Control Room",
+      "number": "100",
+      "desc": "Law & Order, Crime Emergency",
+      "badge": "Police"
+    },
+    {
+      "name": "Medical Emergency Ambulance",
+      "number": "108",
+      "desc": "Free 24x7 AP Govt Emergency Ambulance",
+      "badge": "Ambulance"
+    },
+    {
+      "name": "Fire & Rescue Services",
+      "number": "101",
+      "desc": "Fire outbreak & forest wildfire emergency rescue",
+      "badge": "Fire"
+    },
+    {
+      "name": "Maternal & Child Ambulance",
+      "number": "102",
+      "desc": "Pregnant women & newborn medical transport",
+      "badge": "Maternal"
+    },
+    {
+      "name": "Health Advice & Tele-Consultation",
+      "number": "104",
+      "desc": "AP Health Medical Advice & Guidance",
+      "badge": "Medical"
+    }
+  ],
+  "women_children": [
+    {
+      "name": "Women Helpline National",
+      "number": "181",
+      "desc": "Support for women facing distress or domestic issues",
+      "badge": "Women"
+    },
+    {
+      "name": "Women Police Emergency",
+      "number": "1091",
+      "desc": "Immediate police protection & emergency dispatch",
+      "badge": "Police"
+    },
+    {
+      "name": "Childline India",
+      "number": "1098",
+      "desc": "Care and protection for children in distress",
+      "badge": "Children"
+    },
+    {
+      "name": "Crime Stopper",
+      "number": "1090",
+      "desc": "Anonymous tip line & prevention of crime against women",
+      "badge": "Confidential"
+    }
+  ],
+  "paderu_asr": [
+    {
+      "name": "ASR District Disaster Control",
+      "number": "1077",
+      "desc": "Cyclones, landslides, ghat road blockages & flood control",
+      "badge": "Collectorate"
+    },
+    {
+      "name": "State Emergency Rescue Operation",
+      "number": "1070",
+      "desc": "AP State Disaster Management Authority (APSDMA)",
+      "badge": "State SDMA"
+    },
+    {
+      "name": "Paderu Government Area Hospital",
+      "number": "08935250108",
+      "displayNumber": "08935-250108",
+      "desc": "District Hospital Emergency Casualty & Trauma Ward",
+      "badge": "Hospital"
+    },
+    {
+      "name": "Paderu Police Station Town",
+      "number": "08935250133",
+      "displayNumber": "08935-250133",
+      "desc": "Sub-Divisional Police Office, Paderu",
+      "badge": "Police Station"
+    },
+    {
+      "name": "Paderu APSRTC Depot Control",
+      "number": "08935250022",
+      "displayNumber": "08935-250022",
+      "desc": "Bus breakdown, bus timings, ghat road traffic alert",
+      "badge": "APSRTC Depot"
+    },
+    {
+      "name": "AP Citizen Call Centre",
+      "number": "1100",
+      "desc": "Unified public service delivery & civic enquiry",
+      "badge": "Civic Support"
+    }
+  ],
+  "tourist_travel": [
+    {
+      "name": "National Tourist Helpline",
+      "number": "1363",
+      "desc": "Multi-language travel assistance for visitors & tourists",
+      "badge": "Tourism"
+    },
+    {
+      "name": "Indian Railway Enquiry & SOS",
+      "number": "139",
+      "desc": "Train status, Araku Vistadome coach & emergency on train",
+      "badge": "Railways"
+    },
+    {
+      "name": "Railway Protection Force (RPF)",
+      "number": "182",
+      "desc": "Railway security & passenger safety helpline",
+      "badge": "RPF"
+    },
+    {
+      "name": "National Highway Helpline",
+      "number": "1033",
+      "desc": "Towing, crane, ambulance assistance on Highway",
+      "badge": "Highway"
+    },
+    {
+      "name": "Cyber Crime Helpline",
+      "number": "1930",
+      "desc": "Report online banking fraud & digital extortion immediately",
+      "badge": "Cyber"
+    },
+    {
+      "name": "Elder Line (Senior Citizens)",
+      "number": "14567",
+      "desc": "Dignity, healthcare & emotional support for seniors",
+      "badge": "Elders"
+    },
+    {
+      "name": "Tele MANAS Mental Health",
+      "number": "14416",
+      "desc": "Free 24x7 psychological counseling & distress support",
+      "badge": "Mental Health"
+    }
+  ],
+  "utility_others": [
+    {
+      "name": "EPDCL Electricity Helpline",
+      "number": "1912",
+      "desc": "Power cuts, transformer sparks, line breakdown in Agency areas",
+      "badge": "Electricity"
+    },
+    {
+      "name": "Rural Drinking Water Helpline",
+      "number": "1915",
+      "desc": "Water supply issues in tribal & rural habitations",
+      "badge": "Water"
+    },
+    {
+      "name": "Central Blood Bank Locator",
+      "number": "155300",
+      "desc": "Urgent availability of rare blood groups in AP",
+      "badge": "Blood Bank"
+    },
+    {
+      "name": "National Health Portal Info",
+      "number": "1800114000",
+      "displayNumber": "1800-11-4000",
+      "desc": "National health schemes, epidemic & snake bite protocol",
+      "badge": "Toll Free"
+    }
+  ]
+}
