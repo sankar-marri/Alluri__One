@@ -1211,3 +1211,195 @@ window.renderConductorConsole = renderConductorConsole;
 window.conductorVerifyTicket = conductorVerifyTicket;
 window.conductorQuickScanNext = conductorQuickScanNext;
 window.conductorBoardPassenger = conductorBoardPassenger;
+
+// ========================================================
+// FIGMA HUB & LIVE DESIGN SYSTEM INTERACTION LOGIC
+// ========================================================
+function openFigmaHubModal() {
+  const modal = document.getElementById('figmaHubModal');
+  if (modal) {
+    modal.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+  }
+}
+
+function closeFigmaHubModal() {
+  const modal = document.getElementById('figmaHubModal');
+  if (modal) {
+    modal.style.display = 'none';
+    document.body.style.overflow = '';
+  }
+}
+
+function switchFigmaDevicePreview(device) {
+  const tabMobile = document.getElementById('figmaTabMobile');
+  const tabConductor = document.getElementById('figmaTabConductor');
+  const tabTokens = document.getElementById('figmaTabTokens');
+
+  const viewMobile = document.getElementById('figmaViewMobile');
+  const viewConductor = document.getElementById('figmaViewConductor');
+  const viewTokens = document.getElementById('figmaViewTokens');
+
+  [tabMobile, tabConductor, tabTokens].forEach(t => t && t.classList.remove('active'));
+  [viewMobile, viewConductor, viewTokens].forEach(v => {
+    if (v) {
+      v.classList.remove('active');
+      v.style.display = 'none';
+    }
+  });
+
+  if (device === 'mobile') {
+    if (tabMobile) tabMobile.classList.add('active');
+    if (viewMobile) { viewMobile.classList.add('active'); viewMobile.style.display = 'block'; }
+  } else if (device === 'conductor') {
+    if (tabConductor) tabConductor.classList.add('active');
+    if (viewConductor) { viewConductor.classList.add('active'); viewConductor.style.display = 'block'; }
+  } else if (device === 'tokens') {
+    if (tabTokens) tabTokens.classList.add('active');
+    if (viewTokens) { viewTokens.classList.add('active'); viewTokens.style.display = 'block'; }
+  }
+}
+
+function copyTokenHex(hex, el) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(hex).then(() => {
+      showTokenCopiedFeedback(el);
+    }).catch(() => {
+      fallbackCopy(hex);
+      showTokenCopiedFeedback(el);
+    });
+  } else {
+    fallbackCopy(hex);
+    showTokenCopiedFeedback(el);
+  }
+}
+
+function fallbackCopy(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); } catch(e) {}
+  document.body.removeChild(ta);
+}
+
+function showTokenCopiedFeedback(el) {
+  if (!el) return;
+  el.classList.add('copied');
+  setTimeout(() => {
+    el.classList.remove('copied');
+  }, 1600);
+}
+
+// ========================================================
+// FIGMA-GRADE 3D GYROSCOPIC SPRING TILT MICRO-INTERACTIONS
+// ========================================================
+function initFigmaTiltEffects() {
+  const cards = document.querySelectorAll('.tourist-card, .ticket-card, .room-card, .quick-card, .figma-token-card');
+  cards.forEach(card => {
+    if (card.dataset.tiltInitialized) return;
+    card.dataset.tiltInitialized = 'true';
+
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+      const rotateX = ((y - centerY) / centerY) * -9; // Max 9 deg tilt
+      const rotateY = ((x - centerX) / centerX) * 9;
+
+      card.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.025, 1.025, 1.025)`;
+      card.style.transition = 'transform 0.08s ease-out';
+    });
+
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+      card.style.transition = 'transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1)';
+    });
+  });
+}
+
+// Auto-run tilt initialization on load and periodic refresh
+setTimeout(initFigmaTiltEffects, 800);
+setInterval(initFigmaTiltEffects, 3000);
+
+// ========================================================
+// CLEAN UI INSIGHTS & DROPDOWN CONTROLLERS
+// ========================================================
+function switchInsightsTab(tabName, btn) {
+  const btnFog = document.getElementById('btnTabFog');
+  const btnSantha = document.getElementById('btnTabSantha');
+  const paneFog = document.getElementById('insightPaneFog');
+  const paneSantha = document.getElementById('insightPaneSantha');
+
+  [btnFog, btnSantha].forEach(b => b && b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+
+  if (tabName === 'fog') {
+    if (paneFog) { paneFog.style.display = 'block'; paneFog.classList.add('active'); }
+    if (paneSantha) { paneSantha.style.display = 'none'; paneSantha.classList.remove('active'); }
+  } else if (tabName === 'santha') {
+    if (paneFog) { paneFog.style.display = 'none'; paneFog.classList.remove('active'); }
+    if (paneSantha) { paneSantha.style.display = 'block'; paneSantha.classList.add('active'); }
+  }
+}
+
+// Touch dropdown support
+document.addEventListener('click', (e) => {
+  const trigger = e.target.closest('.nav-dropdown-btn');
+  const item = e.target.closest('.nav-dropdown-item');
+  if (trigger) {
+    e.preventDefault();
+    const menu = item.querySelector('.nav-dropdown-menu');
+    if (menu) {
+      const isVis = menu.style.visibility === 'visible' || menu.style.opacity === '1';
+      menu.style.visibility = isVis ? 'hidden' : 'visible';
+      menu.style.opacity = isVis ? '0' : '1';
+      menu.style.transform = isVis ? 'translateY(8px)' : 'translateY(0)';
+      menu.style.pointerEvents = isVis ? 'none' : 'auto';
+    }
+  } else if (!e.target.closest('.nav-dropdown-menu')) {
+    document.querySelectorAll('.nav-dropdown-menu').forEach(m => {
+      m.style.visibility = '';
+      m.style.opacity = '';
+      m.style.transform = '';
+      m.style.pointerEvents = '';
+    });
+  }
+});
+
+// ========================================================
+// DYNAMIC GRADIENT THEME SWITCHER
+// ========================================================
+function applyGradientTheme(theme, btn) {
+  document.querySelectorAll('.btn-grad-pill').forEach(b => b.classList.remove('active'));
+  if (btn) {
+    btn.classList.add('active');
+  } else {
+    const matchingBtn = document.querySelector(`.btn-grad-pill[onclick*="'${theme}'"]`);
+    if (matchingBtn) matchingBtn.classList.add('active');
+  }
+
+  document.body.setAttribute('data-gradient-theme', theme);
+  try {
+    localStorage.setItem('alluri_gradient_theme', theme);
+  } catch (e) {}
+}
+
+// Auto-restore saved gradient theme on load
+document.addEventListener('DOMContentLoaded', () => {
+  try {
+    const saved = localStorage.getItem('alluri_gradient_theme') || 'aurora';
+    applyGradientTheme(saved);
+  } catch (e) {}
+});
+
+// Figma & Clean UI exports
+window.openFigmaHubModal = openFigmaHubModal;
+window.closeFigmaHubModal = closeFigmaHubModal;
+window.switchFigmaDevicePreview = switchFigmaDevicePreview;
+window.copyTokenHex = copyTokenHex;
+window.initFigmaTiltEffects = initFigmaTiltEffects;
+window.switchInsightsTab = switchInsightsTab;
+window.applyGradientTheme = applyGradientTheme;

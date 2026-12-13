@@ -30,28 +30,99 @@
           <h1>ALLURI ONE</h1>
           <span data-i18n="nav_tagline">PADERU • ASR DISTRICT (531024)</span>
         </div>
+
+        <!-- PANE 3: VANJANGI SUNRISE & CLOUD SEA LIVE TELEMETRY & HORIZON SIMULATOR -->
+        <div id="insightPaneSunrise" class="insight-pane" style="display:none;">
+          <div class="vanjangi-sunrise-card">
+            <div class="vs-header">
+              <div class="vs-title">
+                <span class="vs-icon">🌅</span>
+                <div>
+                  <h3>వనజాంగి కొండలు • మేఘ సముద్రం సూర్యోదయ మానిటర్</h3>
+                  <p>Vanjangi Hills (Megha Samudram) 360° Cloud Sea & Live Sunrise Horizon • 3,400 ft MSL</p>
+                </div>
+              </div>
+              <div class="vs-status-badge">
+                <span class="pulse-dot-gold"></span> PEAK VISIBILITY: 05:45 AM
+              </div>
+            </div>
+
+            <div class="vs-grid">
+              <!-- Sunrise Countdown Clock -->
+              <div class="vs-clock-card">
+                <span class="vs-clock-label">⏰ రేపటి సూర్యోదయ కౌంట్‌డౌన్ (Next Sunrise In)</span>
+                <div class="vs-countdown-display" id="vanjangiCountdown">00:00:00</div>
+                <small class="vs-clock-sub">సూర్యోదయ సమయం: <b>05:45:00 AM IST</b></small>
+              </div>
+
+              <!-- Cloud Inversion Telemetry -->
+              <div class="vs-cloud-meter-card">
+                <span class="vs-clock-label">☁️ మేఘ సముద్రం సాంద్రత (Cloud Inversion Index)</span>
+                <div class="vs-meter-val">
+                  <span class="vs-percent">94%</span>
+                  <span class="vs-grade">అద్భుతం (Prime Cloud Sea)</span>
+                </div>
+                <div class="cloud-progress-track">
+                  <div class="cloud-progress-fill" style="width: 94%;"></div>
+                </div>
+                <small class="vs-cloud-sub">ఉష్ణోగ్రత: <b>8°C</b> • గాలి వేగం: <b>6 km/h (Misty Calm)</b></small>
+              </div>
+            </div>
+
+            <!-- Virtual Sunrise Horizon Simulator Canvas -->
+            <div class="vs-simulator-box" id="vsSimulatorSky">
+              <div class="vs-sim-stars">✨ ✦ ⋆ ✦</div>
+              <div class="vs-sim-sun" id="vsSimSun"></div>
+              <div class="vs-sim-clouds">☁️ ☁️ ☁️ ☁️ ☁️ ☁️ ☁️ ☁️ ☁️</div>
+              <div class="vs-sim-caption" id="vsSimCaption">సూర్యోదయ దృశ్యం: తెల్లవారుజాము మంచు కొండలు (Pre-Dawn Horizon)</div>
+            </div>
+
+            <div class="vs-actions-row">
+              <button type="button" class="btn-vs-simulate" onclick="window.simulateVanjangiSunrise()">
+                🌄 సూర్యోదయ సిమ్యులేషన్ ప్లే చేయండి (Simulate Sunrise)
+              </button>
+              <button type="button" class="btn-vs-book" onclick="window.bookSunriseSpecialBus()">
+                🚍 04:15 AM సూర్యోదయ స్పెషల్ బస్సు బుక్ చేయండి (₹42) ➔
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
 
       <!-- Navigation Menu -->
       <nav>
         <ul class="nav-menu" id="navMenu">
           <li><a href="#hero" class="nav-link active" data-section="hero" data-i18n="home">హోమ్</a></li>
-          <li><a href="#booking" class="nav-link" data-section="booking" data-i18n="book_ticket">టికెట్ బుక్ చేయండి</a></li>
-          <li><a href="#tracking" class="nav-link" data-section="tracking" data-i18n="track_bus">లైవ్ బస్సు ట్రాకింగ్</a></li>
-          <li><a href="#qr" class="nav-link" data-section="qr" data-i18n="my_tickets">QR టికెట్ & హిస్టరీ</a></li>
+          <li><a href="#booking" class="nav-link" data-section="booking" data-i18n="book_ticket">బుకింగ్</a></li>
+          <li><a href="#tracking" class="nav-link" data-section="tracking" data-i18n="track_bus">లైవ్ బస్సు</a></li>
           <li><a href="#streeshakti" class="nav-link stree-nav-btn" data-section="streeshakti" data-i18n="stree_shakti">🌸 స్త్రీ శక్తి (FREE)</a></li>
-          <li><a href="#buspass" class="nav-link" data-section="buspass" data-i18n="bus_pass">బస్సు పాస్</a></li>
           <li><a href="#tourist" class="nav-link" data-section="tourist" data-i18n="tourist">పర్యాటకం</a></li>
-          <li><a href="#rooms" class="nav-link" data-section="rooms" data-i18n="room_booking">🏨 రూమ్ బుకింగ్</a></li>
-          <li><a href="#sos" class="nav-link sos-nav-btn" data-section="sos" data-i18n="sos">🚨 SOS (112)</a></li>
-          <li><a href="#profile" class="nav-link" data-section="profile" data-i18n="profile">ప్రొఫైల్</a></li>
-          <li id="navConductorItem" style="display:none;"><a href="#conductor" class="nav-link conductor-nav-btn" data-section="conductor">🚍 కండక్టర్ బోర్డింగ్</a></li>
+          <li><a href="#rooms" class="nav-link" data-section="rooms" data-i18n="room_booking">🏨 రూమ్స్</a></li>
+          
+          <!-- Clean More Dropdown -->
+          <li class="nav-dropdown-item">
+            <a href="javascript:void(0)" class="nav-link nav-dropdown-btn">
+              <span>మరిన్ని</span> <span class="nav-caret">▾</span>
+            </a>
+            <div class="nav-dropdown-menu">
+              <a href="#qr" class="nav-link dropdown-sublink" data-section="qr" data-i18n="my_tickets">🎫 QR టికెట్లు & హిస్టరీ</a>
+              <a href="#buspass" class="nav-link dropdown-sublink" data-section="buspass" data-i18n="bus_pass">💳 బస్సు పాస్ సర్వీస్</a>
+              <a href="#profile" class="nav-link dropdown-sublink" data-section="profile" data-i18n="profile">👤 యూజర్ ప్రొఫైల్</a>
+            </div>
+          </li>
+
+          <li><a href="#sos" class="nav-link sos-nav-btn" data-section="sos" data-i18n="sos">🚨 SOS</a></li>
+          <li id="navConductorItem" style="display:none;"><a href="#conductor" class="nav-link conductor-nav-btn" data-section="conductor">🚍 కండక్టర్</a></li>
           <li id="navAdminItem" style="display:none;"><a href="#admin" class="nav-link" data-section="admin" data-i18n="admin">అడ్మిన్</a></li>
         </ul>
       </nav>
 
       <!-- Right Actions: Language Dropdown & Auth Button -->
       <div class="nav-actions">
+        <button id="btnFigmaHubNav" class="btn-figma-hub" onclick="window.openFigmaHubModal()" title="Open Figma Design Studio & Cloud Canvas">
+          🎨 <span>Figma Studio</span>
+        </button>
+
         <div class="lang-select-wrapper">
           <span class="lang-icon">🌐</span>
           <select id="langSelect" class="lang-select" aria-label="Select Language" onchange="window.setSessionLanguage(this.value)">
@@ -73,155 +144,25 @@
         <button id="navToggle" class="nav-toggle" aria-label="Toggle Menu">☰</button>
       </div>
     </div>
+  </header>
 
-    <!-- APSRTC Telugu Velugu Animated Highway Strip (From Pinterest: Telugu Velugu Ordinary Service) -->
-    <div class="nav-velugu-track" title="APSRTC తెలుగు వెలుగు • పాడేరు డిపో (Paderu Depo)" data-i18n-title="telugu_velugu_badge">
-      <div class="nav-velugu-road">
-        <div class="nav-road-dashes"></div>
-        <div class="nav-bus-rider" onclick="window.showSection('tracking')" role="button" tabindex="0" aria-label="APSRTC Telugu Velugu Bus - Paderu to Tribal Villages">
-          <div class="bus-suspension-wrap">
-            <svg viewBox="0 0 170 54" class="svg-telugu-velugu" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <linearGradient id="tvHeadlightBeam" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stop-color="#fffbeb" stop-opacity="0.95" />
-                  <stop offset="30%" stop-color="#fde047" stop-opacity="0.55" />
-                  <stop offset="100%" stop-color="#fde047" stop-opacity="0" />
-                </linearGradient>
-                <linearGradient id="tvGreenGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#16a34a" />
-                  <stop offset="50%" stop-color="#15803d" />
-                  <stop offset="100%" stop-color="#14532d" />
-                </linearGradient>
-                <linearGradient id="tvGlassGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#e0f2fe" />
-                  <stop offset="60%" stop-color="#7dd3fc" />
-                  <stop offset="100%" stop-color="#0284c7" />
-                </linearGradient>
-                <linearGradient id="tvRimGrad" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#f8fafc" />
-                  <stop offset="50%" stop-color="#cbd5e1" />
-                  <stop offset="100%" stop-color="#64748b" />
-                </linearGradient>
-              </defs>
-              <ellipse cx="68" cy="50" rx="60" ry="3.5" fill="#000000" opacity="0.38" />
-              <!-- Rear ladder -->
-              <line x1="9" y1="11" x2="9" y2="28" stroke="#334155" stroke-width="1.2" />
-              <line x1="12" y1="11" x2="12" y2="28" stroke="#334155" stroke-width="1.2" />
-              <line x1="9" y1="15" x2="12" y2="15" stroke="#334155" stroke-width="1" />
-              <line x1="9" y1="19" x2="12" y2="19" stroke="#334155" stroke-width="1" />
-              <line x1="9" y1="23" x2="12" y2="23" stroke="#334155" stroke-width="1" />
-              <!-- Roof Luggage Carrier -->
-              <line x1="16" y1="6" x2="108" y2="6" stroke="#475569" stroke-width="1.4" stroke-linecap="round" />
-              <line x1="16" y1="9" x2="108" y2="9" stroke="#475569" stroke-width="1.2" />
-              <line x1="18" y1="6" x2="18" y2="10" stroke="#475569" stroke-width="1.2" />
-              <line x1="36" y1="6" x2="36" y2="10" stroke="#475569" stroke-width="1.2" />
-              <line x1="56" y1="6" x2="56" y2="10" stroke="#475569" stroke-width="1.2" />
-              <line x1="76" y1="6" x2="76" y2="10" stroke="#475569" stroke-width="1.2" />
-              <line x1="96" y1="6" x2="96" y2="10" stroke="#475569" stroke-width="1.2" />
-              <line x1="106" y1="6" x2="106" y2="10" stroke="#475569" stroke-width="1.2" />
-              <!-- Luggage Bundles -->
-              <path d="M 24 9 Q 32 3 40 9 Z" fill="#0284c7" opacity="0.85" />
-              <rect x="42" y="4" width="16" height="5" rx="1.2" fill="#ca8a04" opacity="0.9" />
-              <rect x="60" y="5" width="22" height="4" rx="1" fill="#dc2626" opacity="0.85" />
-              <path d="M 84 9 Q 94 4 102 9 Z" fill="#047857" opacity="0.85" />
-              <!-- Bus Body (White top) -->
-              <path d="M 10 10 L 118 10 C 124 10 128 13 131 18 L 134 26 L 8 26 L 8 13 C 8 11 9 10 10 10 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.5" />
-              <!-- Destination Board -->
-              <rect x="104" y="6.5" width="25" height="5.5" rx="1" fill="#fef08a" stroke="#ca8a04" stroke-width="0.6" />
-              <text x="116.5" y="10.5" font-size="3" font-weight="900" fill="#713f12" text-anchor="middle" font-family="sans-serif">పాడేరు PADERU</text>
-              <!-- Yellow mid stripe -->
-              <rect x="7.8" y="26" width="126.8" height="4.5" fill="#f59e0b" />
-              <line x1="8" y1="26" x2="134" y2="26" stroke="#ca8a04" stroke-width="0.4" />
-              <!-- Lower Body Emerald Green -->
-              <path d="M 8 30.5 L 134.5 30.5 L 135 38 C 135 41 133 43 129 43 L 8 43 C 6 43 5 40 5 37 L 5 30.5 Z" fill="url(#tvGreenGrad)" />
-              <!-- Front Bumper -->
-              <path d="M 132 37 L 136 37 C 137 37 137.5 39 137.5 41 L 132 41 Z" fill="#14532d" />
-              <rect x="131" y="32" width="4.5" height="3" rx="0.5" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.4" />
-              <line x1="131.5" y1="33" x2="135" y2="33" stroke="#475569" stroke-width="0.4" />
-              <line x1="131.5" y1="34" x2="135" y2="34" stroke="#475569" stroke-width="0.4" />
-              <!-- Side Branding -->
-              <circle cx="20" cy="35" r="2.8" fill="#fde047" stroke="#ffffff" stroke-width="0.4" />
-              <text x="20" y="36" font-size="2.2" font-weight="900" fill="#15803d" text-anchor="middle">RTC</text>
-              <text x="70" y="35" font-size="4" font-weight="900" fill="#ffffff" letter-spacing="1.2" font-family="'Segoe UI', Roboto, sans-serif">తెలుగు వెలుగు</text>
-              <text x="70" y="39.5" font-size="2.2" font-weight="800" fill="#fde047" letter-spacing="0.8" font-family="sans-serif">APSRTC • PADERU DEPOT</text>
-              <!-- Windshield -->
-              <path d="M 119 12 L 129 18 L 133 25 L 118 25 L 118 12 Z" fill="url(#tvGlassGrad)" stroke="#1e293b" stroke-width="0.7" />
-              <circle cx="123" cy="18" r="2" fill="#1e293b" opacity="0.8" />
-              <path d="M 125 21 L 128 20" stroke="#0f172a" stroke-width="0.9" />
-              <!-- Side Windows -->
-              <g fill="url(#tvGlassGrad)" stroke="#334155" stroke-width="0.6">
-                <rect x="12" y="13" width="13" height="11" rx="1.5" />
-                <rect x="28" y="13" width="13" height="11" rx="1.5" />
-                <rect x="44" y="13" width="13" height="11" rx="1.5" />
-                <rect x="60" y="13" width="13" height="11" rx="1.5" />
-                <rect x="76" y="13" width="13" height="11" rx="1.5" />
-                <rect x="92" y="13" width="13" height="11" rx="1.5" />
-                <rect x="107" y="13" width="8" height="11" rx="1.5" />
-              </g>
-              <g stroke="#ffffff" stroke-width="0.5" opacity="0.7">
-                <line x1="18.5" y1="13" x2="18.5" y2="24" />
-                <line x1="34.5" y1="13" x2="34.5" y2="24" />
-                <line x1="50.5" y1="13" x2="50.5" y2="24" />
-                <line x1="66.5" y1="13" x2="66.5" y2="24" />
-                <line x1="82.5" y1="13" x2="82.5" y2="24" />
-                <line x1="98.5" y1="13" x2="98.5" y2="24" />
-              </g>
-              <!-- Passenger silhouettes -->
-              <g fill="#1e293b" opacity="0.45">
-                <circle cx="16" cy="18" r="1.8" />
-                <circle cx="32" cy="17.5" r="1.8" />
-                <circle cx="48" cy="18" r="1.8" />
-                <circle cx="64" cy="17.5" r="1.8" />
-                <circle cx="80" cy="18" r="1.8" />
-                <circle cx="96" cy="17.5" r="1.8" />
-              </g>
-              <!-- Headlights -->
-              <circle cx="135.5" cy="32.5" r="2.2" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.4" />
-              <circle cx="135.5" cy="32.5" r="1.5" fill="#fef08a" />
-              <circle cx="134.5" cy="35" r="1.2" fill="#f59e0b" />
-              <!-- Taillight -->
-              <rect x="4.5" y="32" width="1.5" height="5" rx="0.5" fill="#ef4444" stroke="#991b1b" stroke-width="0.3" />
-              <rect x="4.5" y="37" width="1.5" height="2" rx="0.4" fill="#f59e0b" />
-              <!-- Wheel wells -->
-              <path d="M 23 43 A 10 10 0 0 1 43 43 Z" fill="#0f172a" />
-              <path d="M 103 43 A 10 10 0 0 1 123 43 Z" fill="#0f172a" />
-              <!-- Rear Wheel -->
-              <g class="tv-bus-wheel wheel-rear" transform="translate(33, 43)">
-                <circle cx="0" cy="0" r="7.8" fill="#1e293b" stroke="#0f172a" stroke-width="1.5" />
-                <circle cx="0" cy="0" r="7.2" fill="none" stroke="#334155" stroke-dasharray="2 1.5" stroke-width="0.5" />
-                <circle cx="0" cy="0" r="5" fill="url(#tvRimGrad)" stroke="#475569" stroke-width="0.5" />
-                <circle cx="0" cy="0" r="2.6" fill="#15803d" stroke="#fde047" stroke-width="0.4" />
-                <circle cx="0" cy="0" r="0.9" fill="#f8fafc" />
-                <g class="wheel-spokes" stroke="#64748b" stroke-width="0.7">
-                  <line x1="-4" y1="0" x2="4" y2="0" />
-                  <line x1="0" y1="-4" x2="0" y2="4" />
-                  <line x1="-2.8" y1="-2.8" x2="2.8" y2="2.8" />
-                  <line x1="-2.8" y1="2.8" x2="2.8" y2="-2.8" />
-                </g>
-              </g>
-              <!-- Front Wheel -->
-              <g class="tv-bus-wheel wheel-front" transform="translate(113, 43)">
-                <circle cx="0" cy="0" r="7.8" fill="#1e293b" stroke="#0f172a" stroke-width="1.5" />
-                <circle cx="0" cy="0" r="7.2" fill="none" stroke="#334155" stroke-dasharray="2 1.5" stroke-width="0.5" />
-                <circle cx="0" cy="0" r="5" fill="url(#tvRimGrad)" stroke="#475569" stroke-width="0.5" />
-                <circle cx="0" cy="0" r="2.6" fill="#15803d" stroke="#fde047" stroke-width="0.4" />
-                <circle cx="0" cy="0" r="0.9" fill="#f8fafc" />
-                <g class="wheel-spokes" stroke="#64748b" stroke-width="0.7">
-                  <line x1="-4" y1="0" x2="4" y2="0" />
-                  <line x1="0" y1="-4" x2="0" y2="4" />
-                  <line x1="-2.8" y1="-2.8" x2="2.8" y2="2.8" />
-                  <line x1="-2.8" y1="2.8" x2="2.8" y2="-2.8" />
-                </g>
-              </g>
-              <!-- Headlight Beam -->
-              <polygon points="137,32 168,22 168,46" fill="url(#tvHeadlightBeam)" />
-            </svg>
-          </div>
-          <span class="nav-bus-badge" data-i18n="telugu_velugu_badge">🚌 APSRTC తెలుగు వెలుగు • పాడేరు డిపో</span>
-        </div>
+  <!-- GHATS OFFLINE NETWORK TELEMETRY RADAR -->
+  <div id="ghatNetworkRadar" class="ghat-network-radar">
+    <div class="radar-container">
+      <div class="radar-status-left">
+        <span class="radar-pulse-dot" id="radarStatusDot"></span>
+        <span id="radarStatusText">🟢 ఏజెన్సీ 4G నెట్‌వర్క్ ఆన్‌లైన్ (Ghat Signal: Strong)</span>
+      </div>
+      <div class="radar-info-center">
+        <span id="radarSyncBadge">🛡️ ఆఫ్‌లైన్ సేఫ్ యాక్టివ్: టికెట్లు & QR లోకల్‌గా భద్రం</span>
+      </div>
+      <div class="radar-actions-right">
+        <button type="button" class="btn-radar-toggle" id="btnToggleGhatRadar" onclick="window.toggleGhatNetworkMode()" title="Simulate entering zero-signal tribal ghat roads">
+          📶 సిమ్యులేట్ ఘాట్ మోడ్
+        </button>
       </div>
     </div>
-  </header>
+  </div>
 
   <!-- ========================================================
        2. HERO / SPLASH SECTION
@@ -236,152 +177,7 @@
         పాడేరు నుండి ప్రతి గ్రామానికి - బస్సు, ఆటో, జీపు, పర్యాటకం ఒకే వెబ్‌సైట్‌లో
       </p>
 
-                  <!-- Moving APSRTC Telugu Velugu Bus on Scenic Paderu Ghat Road -->
-      <div class="ghat-bus-strip">
-        <div class="ghat-road-surface">
-          <div class="ghat-road-markings"></div>
-          <div class="moving-apsrtc-bus">
-            <svg viewBox="0 0 170 54" class="svg-bus-element" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <linearGradient id="ghatBeam" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stop-color="#fffbeb" stop-opacity="0.95" />
-                  <stop offset="30%" stop-color="#fde047" stop-opacity="0.55" />
-                  <stop offset="100%" stop-color="#fde047" stop-opacity="0" />
-                </linearGradient>
-                <linearGradient id="ghatGreenGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#16a34a" />
-                  <stop offset="50%" stop-color="#15803d" />
-                  <stop offset="100%" stop-color="#14532d" />
-                </linearGradient>
-                <linearGradient id="ghatGlassGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#e0f2fe" />
-                  <stop offset="60%" stop-color="#7dd3fc" />
-                  <stop offset="100%" stop-color="#0284c7" />
-                </linearGradient>
-                <linearGradient id="ghatRimGrad" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#f8fafc" />
-                  <stop offset="50%" stop-color="#cbd5e1" />
-                  <stop offset="100%" stop-color="#64748b" />
-                </linearGradient>
-              </defs>
-              <ellipse cx="68" cy="50" rx="60" ry="3.5" fill="#000000" opacity="0.4" />
-              <!-- Rear ladder -->
-              <line x1="9" y1="11" x2="9" y2="28" stroke="#334155" stroke-width="1.2" />
-              <line x1="12" y1="11" x2="12" y2="28" stroke="#334155" stroke-width="1.2" />
-              <line x1="9" y1="15" x2="12" y2="15" stroke="#334155" stroke-width="1" />
-              <line x1="9" y1="19" x2="12" y2="19" stroke="#334155" stroke-width="1" />
-              <line x1="9" y1="23" x2="12" y2="23" stroke="#334155" stroke-width="1" />
-              <!-- Roof Luggage Carrier -->
-              <line x1="16" y1="6" x2="108" y2="6" stroke="#475569" stroke-width="1.4" stroke-linecap="round" />
-              <line x1="16" y1="9" x2="108" y2="9" stroke="#475569" stroke-width="1.2" />
-              <line x1="18" y1="6" x2="18" y2="10" stroke="#475569" stroke-width="1.2" />
-              <line x1="36" y1="6" x2="36" y2="10" stroke="#475569" stroke-width="1.2" />
-              <line x1="56" y1="6" x2="56" y2="10" stroke="#475569" stroke-width="1.2" />
-              <line x1="76" y1="6" x2="76" y2="10" stroke="#475569" stroke-width="1.2" />
-              <line x1="96" y1="6" x2="96" y2="10" stroke="#475569" stroke-width="1.2" />
-              <line x1="106" y1="6" x2="106" y2="10" stroke="#475569" stroke-width="1.2" />
-              <!-- Luggage Bundles -->
-              <path d="M 24 9 Q 32 3 40 9 Z" fill="#0284c7" opacity="0.85" />
-              <rect x="42" y="4" width="16" height="5" rx="1.2" fill="#ca8a04" opacity="0.9" />
-              <rect x="60" y="5" width="22" height="4" rx="1" fill="#dc2626" opacity="0.85" />
-              <path d="M 84 9 Q 94 4 102 9 Z" fill="#047857" opacity="0.85" />
-              <!-- Bus Body (White top) -->
-              <path d="M 10 10 L 118 10 C 124 10 128 13 131 18 L 134 26 L 8 26 L 8 13 C 8 11 9 10 10 10 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.5" />
-              <!-- Destination Board -->
-              <rect x="104" y="6.5" width="25" height="5.5" rx="1" fill="#fef08a" stroke="#ca8a04" stroke-width="0.6" />
-              <text x="116.5" y="10.5" font-size="3" font-weight="900" fill="#713f12" text-anchor="middle" font-family="sans-serif">పాడేరు PADERU</text>
-              <!-- Yellow mid stripe -->
-              <rect x="7.8" y="26" width="126.8" height="4.5" fill="#f59e0b" />
-              <line x1="8" y1="26" x2="134" y2="26" stroke="#ca8a04" stroke-width="0.4" />
-              <!-- Lower Body Emerald Green -->
-              <path d="M 8 30.5 L 134.5 30.5 L 135 38 C 135 41 133 43 129 43 L 8 43 C 6 43 5 40 5 37 L 5 30.5 Z" fill="url(#ghatGreenGrad)" />
-              <!-- Front Bumper -->
-              <path d="M 132 37 L 136 37 C 137 37 137.5 39 137.5 41 L 132 41 Z" fill="#14532d" />
-              <rect x="131" y="32" width="4.5" height="3" rx="0.5" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.4" />
-              <line x1="131.5" y1="33" x2="135" y2="33" stroke="#475569" stroke-width="0.4" />
-              <line x1="131.5" y1="34" x2="135" y2="34" stroke="#475569" stroke-width="0.4" />
-              <!-- Side Branding -->
-              <circle cx="20" cy="35" r="2.8" fill="#fde047" stroke="#ffffff" stroke-width="0.4" />
-              <text x="20" y="36" font-size="2.2" font-weight="900" fill="#15803d" text-anchor="middle">RTC</text>
-              <text x="70" y="35" font-size="4" font-weight="900" fill="#ffffff" letter-spacing="1.2" font-family="'Segoe UI', Roboto, sans-serif">తెలుగు వెలుగు</text>
-              <text x="70" y="39.5" font-size="2.2" font-weight="800" fill="#fde047" letter-spacing="0.8" font-family="sans-serif">APSRTC • PADERU DEPOT</text>
-              <!-- Windshield -->
-              <path d="M 119 12 L 129 18 L 133 25 L 118 25 L 118 12 Z" fill="url(#ghatGlassGrad)" stroke="#1e293b" stroke-width="0.7" />
-              <circle cx="123" cy="18" r="2" fill="#1e293b" opacity="0.8" />
-              <path d="M 125 21 L 128 20" stroke="#0f172a" stroke-width="0.9" />
-              <!-- Side Windows -->
-              <g fill="url(#ghatGlassGrad)" stroke="#334155" stroke-width="0.6">
-                <rect x="12" y="13" width="13" height="11" rx="1.5" />
-                <rect x="28" y="13" width="13" height="11" rx="1.5" />
-                <rect x="44" y="13" width="13" height="11" rx="1.5" />
-                <rect x="60" y="13" width="13" height="11" rx="1.5" />
-                <rect x="76" y="13" width="13" height="11" rx="1.5" />
-                <rect x="92" y="13" width="13" height="11" rx="1.5" />
-                <rect x="107" y="13" width="8" height="11" rx="1.5" />
-              </g>
-              <g stroke="#ffffff" stroke-width="0.5" opacity="0.7">
-                <line x1="18.5" y1="13" x2="18.5" y2="24" />
-                <line x1="34.5" y1="13" x2="34.5" y2="24" />
-                <line x1="50.5" y1="13" x2="50.5" y2="24" />
-                <line x1="66.5" y1="13" x2="66.5" y2="24" />
-                <line x1="82.5" y1="13" x2="82.5" y2="24" />
-                <line x1="98.5" y1="13" x2="98.5" y2="24" />
-              </g>
-              <!-- Passenger silhouettes -->
-              <g fill="#1e293b" opacity="0.45">
-                <circle cx="16" cy="18" r="1.8" />
-                <circle cx="32" cy="17.5" r="1.8" />
-                <circle cx="48" cy="18" r="1.8" />
-                <circle cx="64" cy="17.5" r="1.8" />
-                <circle cx="80" cy="18" r="1.8" />
-                <circle cx="96" cy="17.5" r="1.8" />
-              </g>
-              <!-- Headlights -->
-              <circle cx="135.5" cy="32.5" r="2.2" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.4" />
-              <circle cx="135.5" cy="32.5" r="1.5" fill="#fef08a" />
-              <circle cx="134.5" cy="35" r="1.2" fill="#f59e0b" />
-              <!-- Taillight -->
-              <rect x="4.5" y="32" width="1.5" height="5" rx="0.5" fill="#ef4444" stroke="#991b1b" stroke-width="0.3" />
-              <rect x="4.5" y="37" width="1.5" height="2" rx="0.4" fill="#f59e0b" />
-              <!-- Wheel wells -->
-              <path d="M 23 43 A 10 10 0 0 1 43 43 Z" fill="#0f172a" />
-              <path d="M 103 43 A 10 10 0 0 1 123 43 Z" fill="#0f172a" />
-              <!-- Rear Wheel -->
-              <g class="tv-bus-wheel wheel-rear" transform="translate(33, 43)">
-                <circle cx="0" cy="0" r="7.8" fill="#1e293b" stroke="#0f172a" stroke-width="1.5" />
-                <circle cx="0" cy="0" r="7.2" fill="none" stroke="#334155" stroke-dasharray="2 1.5" stroke-width="0.5" />
-                <circle cx="0" cy="0" r="5" fill="url(#ghatRimGrad)" stroke="#475569" stroke-width="0.5" />
-                <circle cx="0" cy="0" r="2.6" fill="#15803d" stroke="#fde047" stroke-width="0.4" />
-                <circle cx="0" cy="0" r="0.9" fill="#f8fafc" />
-                <g class="wheel-spokes" stroke="#64748b" stroke-width="0.7">
-                  <line x1="-4" y1="0" x2="4" y2="0" />
-                  <line x1="0" y1="-4" x2="0" y2="4" />
-                  <line x1="-2.8" y1="-2.8" x2="2.8" y2="2.8" />
-                  <line x1="-2.8" y1="2.8" x2="2.8" y2="-2.8" />
-                </g>
-              </g>
-              <!-- Front Wheel -->
-              <g class="tv-bus-wheel wheel-front" transform="translate(113, 43)">
-                <circle cx="0" cy="0" r="7.8" fill="#1e293b" stroke="#0f172a" stroke-width="1.5" />
-                <circle cx="0" cy="0" r="7.2" fill="none" stroke="#334155" stroke-dasharray="2 1.5" stroke-width="0.5" />
-                <circle cx="0" cy="0" r="5" fill="url(#ghatRimGrad)" stroke="#475569" stroke-width="0.5" />
-                <circle cx="0" cy="0" r="2.6" fill="#15803d" stroke="#fde047" stroke-width="0.4" />
-                <circle cx="0" cy="0" r="0.9" fill="#f8fafc" />
-                <g class="wheel-spokes" stroke="#64748b" stroke-width="0.7">
-                  <line x1="-4" y1="0" x2="4" y2="0" />
-                  <line x1="0" y1="-4" x2="0" y2="4" />
-                  <line x1="-2.8" y1="-2.8" x2="2.8" y2="2.8" />
-                  <line x1="-2.8" y1="2.8" x2="2.8" y2="-2.8" />
-                </g>
-              </g>
-              <!-- Headlight Beam -->
-              <polygon points="137,32 168,22 168,46" fill="url(#ghatBeam)" />
-            </svg>
-          </div>
-        </div>
-      </div>
-
-      <!-- Quick Search Bar with Telugu & English Voice Assistant -->
+                  <!-- Quick Search Bar with Telugu & English Voice Assistant -->
       <div class="hero-search-box">
         <input type="text" id="heroSearchInput" placeholder="Where to from Paderu...? (e.g. Vanjangi, Araku, Lambasingi, Katiki)" data-i18n-placeholder="search_placeholder">
         <button id="heroVoiceBtn" type="button" class="btn-hero-mic" onclick="window.startVoiceBookingSearch()" title="Voice Search in Telugu / English">
@@ -392,6 +188,26 @@
         </button>
       </div>
       <div id="voiceSearchStatus" class="voice-search-status-pill" style="display:none;"></div>
+
+      <!-- Interactive Gradient Accent Bar -->
+      <div class="gradient-theme-bar">
+        <span class="gradient-bar-label">🎨 Gradient Theme:</span>
+        <button type="button" class="btn-grad-pill active" onclick="window.applyGradientTheme('aurora', this)" title="Ghat Aurora (Cyan/Violet)">
+          🌌 Aurora
+        </button>
+        <button type="button" class="btn-grad-pill" onclick="window.applyGradientTheme('sunrise', this)" title="Vanjangi Sunrise (Coral/Gold)">
+          🌅 Sunrise
+        </button>
+        <button type="button" class="btn-grad-pill" onclick="window.applyGradientTheme('emerald', this)" title="Araku Emerald (Green/Mint)">
+          🍃 Emerald
+        </button>
+        <button type="button" class="btn-grad-pill" onclick="window.applyGradientTheme('shakti', this)" title="Stree Shakti (Rose/Pink)">
+          🌸 Shakti
+        </button>
+        <button type="button" class="btn-grad-pill" onclick="window.applyGradientTheme('velugu', this)" title="Telugu Velugu (Gold/Amber)">
+          🚍 Velugu
+        </button>
+      </div>
 
       <!-- Quick Category Cards -->
       <div class="quick-cards-grid">
@@ -420,9 +236,81 @@
           <h4 data-i18n="quick_rooms">రూమ్ & రిసార్ట్</h4>
           <p data-i18n="quick_rooms_desc">Paderu, Araku, Lambasingi</p>
         </div>
+
+        <!-- PANE 3: VANJANGI SUNRISE & CLOUD SEA LIVE TELEMETRY & HORIZON SIMULATOR -->
+        <div id="insightPaneSunrise" class="insight-pane" style="display:none;">
+          <div class="vanjangi-sunrise-card">
+            <div class="vs-header">
+              <div class="vs-title">
+                <span class="vs-icon">🌅</span>
+                <div>
+                  <h3>వనజాంగి కొండలు • మేఘ సముద్రం సూర్యోదయ మానిటర్</h3>
+                  <p>Vanjangi Hills (Megha Samudram) 360° Cloud Sea & Live Sunrise Horizon • 3,400 ft MSL</p>
+                </div>
+              </div>
+              <div class="vs-status-badge">
+                <span class="pulse-dot-gold"></span> PEAK VISIBILITY: 05:45 AM
+              </div>
+            </div>
+
+            <div class="vs-grid">
+              <!-- Sunrise Countdown Clock -->
+              <div class="vs-clock-card">
+                <span class="vs-clock-label">⏰ రేపటి సూర్యోదయ కౌంట్‌డౌన్ (Next Sunrise In)</span>
+                <div class="vs-countdown-display" id="vanjangiCountdown">00:00:00</div>
+                <small class="vs-clock-sub">సూర్యోదయ సమయం: <b>05:45:00 AM IST</b></small>
+              </div>
+
+              <!-- Cloud Inversion Telemetry -->
+              <div class="vs-cloud-meter-card">
+                <span class="vs-clock-label">☁️ మేఘ సముద్రం సాంద్రత (Cloud Inversion Index)</span>
+                <div class="vs-meter-val">
+                  <span class="vs-percent">94%</span>
+                  <span class="vs-grade">అద్భుతం (Prime Cloud Sea)</span>
+                </div>
+                <div class="cloud-progress-track">
+                  <div class="cloud-progress-fill" style="width: 94%;"></div>
+                </div>
+                <small class="vs-cloud-sub">ఉష్ణోగ్రత: <b>8°C</b> • గాలి వేగం: <b>6 km/h (Misty Calm)</b></small>
+              </div>
+            </div>
+
+            <!-- Virtual Sunrise Horizon Simulator Canvas -->
+            <div class="vs-simulator-box" id="vsSimulatorSky">
+              <div class="vs-sim-stars">✨ ✦ ⋆ ✦</div>
+              <div class="vs-sim-sun" id="vsSimSun"></div>
+              <div class="vs-sim-clouds">☁️ ☁️ ☁️ ☁️ ☁️ ☁️ ☁️ ☁️ ☁️</div>
+              <div class="vs-sim-caption" id="vsSimCaption">సూర్యోదయ దృశ్యం: తెల్లవారుజాము మంచు కొండలు (Pre-Dawn Horizon)</div>
+            </div>
+
+            <div class="vs-actions-row">
+              <button type="button" class="btn-vs-simulate" onclick="window.simulateVanjangiSunrise()">
+                🌄 సూర్యోదయ సిమ్యులేషన్ ప్లే చేయండి (Simulate Sunrise)
+              </button>
+              <button type="button" class="btn-vs-book" onclick="window.bookSunriseSpecialBus()">
+                🚍 04:15 AM సూర్యోదయ స్పెషల్ బస్సు బుక్ చేయండి (₹42) ➔
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <!-- LAMBASINGI WINTER WEATHER & GHAT ROAD FOG SAFETY MONITOR -->
+      <!-- LIVE AGENCY TELEMETRY & TRIBAL INSIGHTS TABBED CONTAINER -->
+      <div class="agency-insights-wrapper">
+        <div class="insights-tabs-bar">
+          <button type="button" class="insights-tab-btn active" id="btnTabFog" onclick="window.switchInsightsTab('fog', this)">
+            🌫️ ఘాట్ రోడ్ వెదర్ & ఫాగ్ మానిటర్ (Weather & Fog)
+          </button>
+          <button type="button" class="insights-tab-btn" id="btnTabSantha" onclick="window.switchInsightsTab('santha', this)">
+            🛍️ ఏజెన్సీ వీక్లీ సంతల క్యాలెండర్ (Weekly Santha Guide)
+          </button>
+          <button type="button" class="insights-tab-btn" id="btnTabSunrise" onclick="window.switchInsightsTab('sunrise', this)">
+            🌅 వనజాంగి మేఘ సముద్రం సూర్యోదయం (Vanjangi Sunrise Tracker)
+          </button>
+        </div>
+
+        <div id="insightPaneFog" class="insight-pane active">
+          <!-- LAMBASINGI WINTER WEATHER & GHAT ROAD FOG SAFETY MONITOR -->
       <div class="weather-fog-widget-card">
         <div class="wfw-header">
           <div class="wfw-title">
@@ -478,9 +366,68 @@
             🧭 వ్యూ ఘాట్ రూట్ మ్యాప్
           </a>
         </div>
-      </div>
 
-      <!-- WEEKLY SANTHA (సంత) TRIBAL MARKET CALENDAR & LOCAL PRODUCTS -->
+        <!-- PANE 3: VANJANGI SUNRISE & CLOUD SEA LIVE TELEMETRY & HORIZON SIMULATOR -->
+        <div id="insightPaneSunrise" class="insight-pane" style="display:none;">
+          <div class="vanjangi-sunrise-card">
+            <div class="vs-header">
+              <div class="vs-title">
+                <span class="vs-icon">🌅</span>
+                <div>
+                  <h3>వనజాంగి కొండలు • మేఘ సముద్రం సూర్యోదయ మానిటర్</h3>
+                  <p>Vanjangi Hills (Megha Samudram) 360° Cloud Sea & Live Sunrise Horizon • 3,400 ft MSL</p>
+                </div>
+              </div>
+              <div class="vs-status-badge">
+                <span class="pulse-dot-gold"></span> PEAK VISIBILITY: 05:45 AM
+              </div>
+            </div>
+
+            <div class="vs-grid">
+              <!-- Sunrise Countdown Clock -->
+              <div class="vs-clock-card">
+                <span class="vs-clock-label">⏰ రేపటి సూర్యోదయ కౌంట్‌డౌన్ (Next Sunrise In)</span>
+                <div class="vs-countdown-display" id="vanjangiCountdown">00:00:00</div>
+                <small class="vs-clock-sub">సూర్యోదయ సమయం: <b>05:45:00 AM IST</b></small>
+              </div>
+
+              <!-- Cloud Inversion Telemetry -->
+              <div class="vs-cloud-meter-card">
+                <span class="vs-clock-label">☁️ మేఘ సముద్రం సాంద్రత (Cloud Inversion Index)</span>
+                <div class="vs-meter-val">
+                  <span class="vs-percent">94%</span>
+                  <span class="vs-grade">అద్భుతం (Prime Cloud Sea)</span>
+                </div>
+                <div class="cloud-progress-track">
+                  <div class="cloud-progress-fill" style="width: 94%;"></div>
+                </div>
+                <small class="vs-cloud-sub">ఉష్ణోగ్రత: <b>8°C</b> • గాలి వేగం: <b>6 km/h (Misty Calm)</b></small>
+              </div>
+            </div>
+
+            <!-- Virtual Sunrise Horizon Simulator Canvas -->
+            <div class="vs-simulator-box" id="vsSimulatorSky">
+              <div class="vs-sim-stars">✨ ✦ ⋆ ✦</div>
+              <div class="vs-sim-sun" id="vsSimSun"></div>
+              <div class="vs-sim-clouds">☁️ ☁️ ☁️ ☁️ ☁️ ☁️ ☁️ ☁️ ☁️</div>
+              <div class="vs-sim-caption" id="vsSimCaption">సూర్యోదయ దృశ్యం: తెల్లవారుజాము మంచు కొండలు (Pre-Dawn Horizon)</div>
+            </div>
+
+            <div class="vs-actions-row">
+              <button type="button" class="btn-vs-simulate" onclick="window.simulateVanjangiSunrise()">
+                🌄 సూర్యోదయ సిమ్యులేషన్ ప్లే చేయండి (Simulate Sunrise)
+              </button>
+              <button type="button" class="btn-vs-book" onclick="window.bookSunriseSpecialBus()">
+                🚍 04:15 AM సూర్యోదయ స్పెషల్ బస్సు బుక్ చేయండి (₹42) ➔
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+        </div>
+
+        <div id="insightPaneSantha" class="insight-pane" style="display:none;">
+          <!-- WEEKLY SANTHA (సంత) TRIBAL MARKET CALENDAR & LOCAL PRODUCTS -->
       <div class="santha-tracker-card">
         <div class="santha-header">
           <div class="santha-title">
@@ -536,8 +483,124 @@
             <button class="btn-santha-bus" onclick="window.selectDestinationAndJump('Chintapalli')">🚍 బస్సు బుక్ చేయండి (₹45)</button>
           </div>
         </div>
+
+        <!-- PANE 3: VANJANGI SUNRISE & CLOUD SEA LIVE TELEMETRY & HORIZON SIMULATOR -->
+        <div id="insightPaneSunrise" class="insight-pane" style="display:none;">
+          <div class="vanjangi-sunrise-card">
+            <div class="vs-header">
+              <div class="vs-title">
+                <span class="vs-icon">🌅</span>
+                <div>
+                  <h3>వనజాంగి కొండలు • మేఘ సముద్రం సూర్యోదయ మానిటర్</h3>
+                  <p>Vanjangi Hills (Megha Samudram) 360° Cloud Sea & Live Sunrise Horizon • 3,400 ft MSL</p>
+                </div>
+              </div>
+              <div class="vs-status-badge">
+                <span class="pulse-dot-gold"></span> PEAK VISIBILITY: 05:45 AM
+              </div>
+            </div>
+
+            <div class="vs-grid">
+              <!-- Sunrise Countdown Clock -->
+              <div class="vs-clock-card">
+                <span class="vs-clock-label">⏰ రేపటి సూర్యోదయ కౌంట్‌డౌన్ (Next Sunrise In)</span>
+                <div class="vs-countdown-display" id="vanjangiCountdown">00:00:00</div>
+                <small class="vs-clock-sub">సూర్యోదయ సమయం: <b>05:45:00 AM IST</b></small>
+              </div>
+
+              <!-- Cloud Inversion Telemetry -->
+              <div class="vs-cloud-meter-card">
+                <span class="vs-clock-label">☁️ మేఘ సముద్రం సాంద్రత (Cloud Inversion Index)</span>
+                <div class="vs-meter-val">
+                  <span class="vs-percent">94%</span>
+                  <span class="vs-grade">అద్భుతం (Prime Cloud Sea)</span>
+                </div>
+                <div class="cloud-progress-track">
+                  <div class="cloud-progress-fill" style="width: 94%;"></div>
+                </div>
+                <small class="vs-cloud-sub">ఉష్ణోగ్రత: <b>8°C</b> • గాలి వేగం: <b>6 km/h (Misty Calm)</b></small>
+              </div>
+            </div>
+
+            <!-- Virtual Sunrise Horizon Simulator Canvas -->
+            <div class="vs-simulator-box" id="vsSimulatorSky">
+              <div class="vs-sim-stars">✨ ✦ ⋆ ✦</div>
+              <div class="vs-sim-sun" id="vsSimSun"></div>
+              <div class="vs-sim-clouds">☁️ ☁️ ☁️ ☁️ ☁️ ☁️ ☁️ ☁️ ☁️</div>
+              <div class="vs-sim-caption" id="vsSimCaption">సూర్యోదయ దృశ్యం: తెల్లవారుజాము మంచు కొండలు (Pre-Dawn Horizon)</div>
+            </div>
+
+            <div class="vs-actions-row">
+              <button type="button" class="btn-vs-simulate" onclick="window.simulateVanjangiSunrise()">
+                🌄 సూర్యోదయ సిమ్యులేషన్ ప్లే చేయండి (Simulate Sunrise)
+              </button>
+              <button type="button" class="btn-vs-book" onclick="window.bookSunriseSpecialBus()">
+                🚍 04:15 AM సూర్యోదయ స్పెషల్ బస్సు బుక్ చేయండి (₹42) ➔
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
-    </div>
+        </div>
+
+        <!-- PANE 3: VANJANGI SUNRISE & CLOUD SEA LIVE TELEMETRY & HORIZON SIMULATOR -->
+        <div id="insightPaneSunrise" class="insight-pane" style="display:none;">
+          <div class="vanjangi-sunrise-card">
+            <div class="vs-header">
+              <div class="vs-title">
+                <span class="vs-icon">🌅</span>
+                <div>
+                  <h3>వనజాంగి కొండలు • మేఘ సముద్రం సూర్యోదయ మానిటర్</h3>
+                  <p>Vanjangi Hills (Megha Samudram) 360° Cloud Sea & Live Sunrise Horizon • 3,400 ft MSL</p>
+                </div>
+              </div>
+              <div class="vs-status-badge">
+                <span class="pulse-dot-gold"></span> PEAK VISIBILITY: 05:45 AM
+              </div>
+            </div>
+
+            <div class="vs-grid">
+              <!-- Sunrise Countdown Clock -->
+              <div class="vs-clock-card">
+                <span class="vs-clock-label">⏰ రేపటి సూర్యోదయ కౌంట్‌డౌన్ (Next Sunrise In)</span>
+                <div class="vs-countdown-display" id="vanjangiCountdown">00:00:00</div>
+                <small class="vs-clock-sub">సూర్యోదయ సమయం: <b>05:45:00 AM IST</b></small>
+              </div>
+
+              <!-- Cloud Inversion Telemetry -->
+              <div class="vs-cloud-meter-card">
+                <span class="vs-clock-label">☁️ మేఘ సముద్రం సాంద్రత (Cloud Inversion Index)</span>
+                <div class="vs-meter-val">
+                  <span class="vs-percent">94%</span>
+                  <span class="vs-grade">అద్భుతం (Prime Cloud Sea)</span>
+                </div>
+                <div class="cloud-progress-track">
+                  <div class="cloud-progress-fill" style="width: 94%;"></div>
+                </div>
+                <small class="vs-cloud-sub">ఉష్ణోగ్రత: <b>8°C</b> • గాలి వేగం: <b>6 km/h (Misty Calm)</b></small>
+              </div>
+            </div>
+
+            <!-- Virtual Sunrise Horizon Simulator Canvas -->
+            <div class="vs-simulator-box" id="vsSimulatorSky">
+              <div class="vs-sim-stars">✨ ✦ ⋆ ✦</div>
+              <div class="vs-sim-sun" id="vsSimSun"></div>
+              <div class="vs-sim-clouds">☁️ ☁️ ☁️ ☁️ ☁️ ☁️ ☁️ ☁️ ☁️</div>
+              <div class="vs-sim-caption" id="vsSimCaption">సూర్యోదయ దృశ్యం: తెల్లవారుజాము మంచు కొండలు (Pre-Dawn Horizon)</div>
+            </div>
+
+            <div class="vs-actions-row">
+              <button type="button" class="btn-vs-simulate" onclick="window.simulateVanjangiSunrise()">
+                🌄 సూర్యోదయ సిమ్యులేషన్ ప్లే చేయండి (Simulate Sunrise)
+              </button>
+              <button type="button" class="btn-vs-book" onclick="window.bookSunriseSpecialBus()">
+                🚍 04:15 AM సూర్యోదయ స్పెషల్ బస్సు బుక్ చేయండి (₹42) ➔
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      </div>
   </section>
 
   <!-- ========================================================
@@ -638,6 +701,63 @@
             <a id="btnBookingGmapNav" href="#" target="_blank" rel="noopener noreferrer" class="btn-gmap-nav">
               🧭 <span data-i18n="open_in_google_maps">Open Route in Google Maps App</span>
             </a>
+          </div>
+        </div>
+
+        <!-- PANE 3: VANJANGI SUNRISE & CLOUD SEA LIVE TELEMETRY & HORIZON SIMULATOR -->
+        <div id="insightPaneSunrise" class="insight-pane" style="display:none;">
+          <div class="vanjangi-sunrise-card">
+            <div class="vs-header">
+              <div class="vs-title">
+                <span class="vs-icon">🌅</span>
+                <div>
+                  <h3>వనజాంగి కొండలు • మేఘ సముద్రం సూర్యోదయ మానిటర్</h3>
+                  <p>Vanjangi Hills (Megha Samudram) 360° Cloud Sea & Live Sunrise Horizon • 3,400 ft MSL</p>
+                </div>
+              </div>
+              <div class="vs-status-badge">
+                <span class="pulse-dot-gold"></span> PEAK VISIBILITY: 05:45 AM
+              </div>
+            </div>
+
+            <div class="vs-grid">
+              <!-- Sunrise Countdown Clock -->
+              <div class="vs-clock-card">
+                <span class="vs-clock-label">⏰ రేపటి సూర్యోదయ కౌంట్‌డౌన్ (Next Sunrise In)</span>
+                <div class="vs-countdown-display" id="vanjangiCountdown">00:00:00</div>
+                <small class="vs-clock-sub">సూర్యోదయ సమయం: <b>05:45:00 AM IST</b></small>
+              </div>
+
+              <!-- Cloud Inversion Telemetry -->
+              <div class="vs-cloud-meter-card">
+                <span class="vs-clock-label">☁️ మేఘ సముద్రం సాంద్రత (Cloud Inversion Index)</span>
+                <div class="vs-meter-val">
+                  <span class="vs-percent">94%</span>
+                  <span class="vs-grade">అద్భుతం (Prime Cloud Sea)</span>
+                </div>
+                <div class="cloud-progress-track">
+                  <div class="cloud-progress-fill" style="width: 94%;"></div>
+                </div>
+                <small class="vs-cloud-sub">ఉష్ణోగ్రత: <b>8°C</b> • గాలి వేగం: <b>6 km/h (Misty Calm)</b></small>
+              </div>
+            </div>
+
+            <!-- Virtual Sunrise Horizon Simulator Canvas -->
+            <div class="vs-simulator-box" id="vsSimulatorSky">
+              <div class="vs-sim-stars">✨ ✦ ⋆ ✦</div>
+              <div class="vs-sim-sun" id="vsSimSun"></div>
+              <div class="vs-sim-clouds">☁️ ☁️ ☁️ ☁️ ☁️ ☁️ ☁️ ☁️ ☁️</div>
+              <div class="vs-sim-caption" id="vsSimCaption">సూర్యోదయ దృశ్యం: తెల్లవారుజాము మంచు కొండలు (Pre-Dawn Horizon)</div>
+            </div>
+
+            <div class="vs-actions-row">
+              <button type="button" class="btn-vs-simulate" onclick="window.simulateVanjangiSunrise()">
+                🌄 సూర్యోదయ సిమ్యులేషన్ ప్లే చేయండి (Simulate Sunrise)
+              </button>
+              <button type="button" class="btn-vs-book" onclick="window.bookSunriseSpecialBus()">
+                🚍 04:15 AM సూర్యోదయ స్పెషల్ బస్సు బుక్ చేయండి (₹42) ➔
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -786,6 +906,63 @@
             </button>
           </div>
         </div>
+
+        <!-- PANE 3: VANJANGI SUNRISE & CLOUD SEA LIVE TELEMETRY & HORIZON SIMULATOR -->
+        <div id="insightPaneSunrise" class="insight-pane" style="display:none;">
+          <div class="vanjangi-sunrise-card">
+            <div class="vs-header">
+              <div class="vs-title">
+                <span class="vs-icon">🌅</span>
+                <div>
+                  <h3>వనజాంగి కొండలు • మేఘ సముద్రం సూర్యోదయ మానిటర్</h3>
+                  <p>Vanjangi Hills (Megha Samudram) 360° Cloud Sea & Live Sunrise Horizon • 3,400 ft MSL</p>
+                </div>
+              </div>
+              <div class="vs-status-badge">
+                <span class="pulse-dot-gold"></span> PEAK VISIBILITY: 05:45 AM
+              </div>
+            </div>
+
+            <div class="vs-grid">
+              <!-- Sunrise Countdown Clock -->
+              <div class="vs-clock-card">
+                <span class="vs-clock-label">⏰ రేపటి సూర్యోదయ కౌంట్‌డౌన్ (Next Sunrise In)</span>
+                <div class="vs-countdown-display" id="vanjangiCountdown">00:00:00</div>
+                <small class="vs-clock-sub">సూర్యోదయ సమయం: <b>05:45:00 AM IST</b></small>
+              </div>
+
+              <!-- Cloud Inversion Telemetry -->
+              <div class="vs-cloud-meter-card">
+                <span class="vs-clock-label">☁️ మేఘ సముద్రం సాంద్రత (Cloud Inversion Index)</span>
+                <div class="vs-meter-val">
+                  <span class="vs-percent">94%</span>
+                  <span class="vs-grade">అద్భుతం (Prime Cloud Sea)</span>
+                </div>
+                <div class="cloud-progress-track">
+                  <div class="cloud-progress-fill" style="width: 94%;"></div>
+                </div>
+                <small class="vs-cloud-sub">ఉష్ణోగ్రత: <b>8°C</b> • గాలి వేగం: <b>6 km/h (Misty Calm)</b></small>
+              </div>
+            </div>
+
+            <!-- Virtual Sunrise Horizon Simulator Canvas -->
+            <div class="vs-simulator-box" id="vsSimulatorSky">
+              <div class="vs-sim-stars">✨ ✦ ⋆ ✦</div>
+              <div class="vs-sim-sun" id="vsSimSun"></div>
+              <div class="vs-sim-clouds">☁️ ☁️ ☁️ ☁️ ☁️ ☁️ ☁️ ☁️ ☁️</div>
+              <div class="vs-sim-caption" id="vsSimCaption">సూర్యోదయ దృశ్యం: తెల్లవారుజాము మంచు కొండలు (Pre-Dawn Horizon)</div>
+            </div>
+
+            <div class="vs-actions-row">
+              <button type="button" class="btn-vs-simulate" onclick="window.simulateVanjangiSunrise()">
+                🌄 సూర్యోదయ సిమ్యులేషన్ ప్లే చేయండి (Simulate Sunrise)
+              </button>
+              <button type="button" class="btn-vs-book" onclick="window.bookSunriseSpecialBus()">
+                🚍 04:15 AM సూర్యోదయ స్పెషల్ బస్సు బుక్ చేయండి (₹42) ➔
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -826,6 +1003,63 @@
             <button class="btn-ticket-action" onclick="window.renderMyTickets()" style="padding:4px 10px; font-size:0.75rem;">🔄 <span data-i18n="refresh">రీఫ్రెష్</span></button>
           </div>
           <div id="myTicketsList" class="tickets-history-list"></div>
+        </div>
+
+        <!-- PANE 3: VANJANGI SUNRISE & CLOUD SEA LIVE TELEMETRY & HORIZON SIMULATOR -->
+        <div id="insightPaneSunrise" class="insight-pane" style="display:none;">
+          <div class="vanjangi-sunrise-card">
+            <div class="vs-header">
+              <div class="vs-title">
+                <span class="vs-icon">🌅</span>
+                <div>
+                  <h3>వనజాంగి కొండలు • మేఘ సముద్రం సూర్యోదయ మానిటర్</h3>
+                  <p>Vanjangi Hills (Megha Samudram) 360° Cloud Sea & Live Sunrise Horizon • 3,400 ft MSL</p>
+                </div>
+              </div>
+              <div class="vs-status-badge">
+                <span class="pulse-dot-gold"></span> PEAK VISIBILITY: 05:45 AM
+              </div>
+            </div>
+
+            <div class="vs-grid">
+              <!-- Sunrise Countdown Clock -->
+              <div class="vs-clock-card">
+                <span class="vs-clock-label">⏰ రేపటి సూర్యోదయ కౌంట్‌డౌన్ (Next Sunrise In)</span>
+                <div class="vs-countdown-display" id="vanjangiCountdown">00:00:00</div>
+                <small class="vs-clock-sub">సూర్యోదయ సమయం: <b>05:45:00 AM IST</b></small>
+              </div>
+
+              <!-- Cloud Inversion Telemetry -->
+              <div class="vs-cloud-meter-card">
+                <span class="vs-clock-label">☁️ మేఘ సముద్రం సాంద్రత (Cloud Inversion Index)</span>
+                <div class="vs-meter-val">
+                  <span class="vs-percent">94%</span>
+                  <span class="vs-grade">అద్భుతం (Prime Cloud Sea)</span>
+                </div>
+                <div class="cloud-progress-track">
+                  <div class="cloud-progress-fill" style="width: 94%;"></div>
+                </div>
+                <small class="vs-cloud-sub">ఉష్ణోగ్రత: <b>8°C</b> • గాలి వేగం: <b>6 km/h (Misty Calm)</b></small>
+              </div>
+            </div>
+
+            <!-- Virtual Sunrise Horizon Simulator Canvas -->
+            <div class="vs-simulator-box" id="vsSimulatorSky">
+              <div class="vs-sim-stars">✨ ✦ ⋆ ✦</div>
+              <div class="vs-sim-sun" id="vsSimSun"></div>
+              <div class="vs-sim-clouds">☁️ ☁️ ☁️ ☁️ ☁️ ☁️ ☁️ ☁️ ☁️</div>
+              <div class="vs-sim-caption" id="vsSimCaption">సూర్యోదయ దృశ్యం: తెల్లవారుజాము మంచు కొండలు (Pre-Dawn Horizon)</div>
+            </div>
+
+            <div class="vs-actions-row">
+              <button type="button" class="btn-vs-simulate" onclick="window.simulateVanjangiSunrise()">
+                🌄 సూర్యోదయ సిమ్యులేషన్ ప్లే చేయండి (Simulate Sunrise)
+              </button>
+              <button type="button" class="btn-vs-book" onclick="window.bookSunriseSpecialBus()">
+                🚍 04:15 AM సూర్యోదయ స్పెషల్ బస్సు బుక్ చేయండి (₹42) ➔
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -894,6 +1128,63 @@
               <h4 data-i18n="total_beneficiaries">మొత్తం లబ్ధిదారులు</h4>
               <div class="count">12,540</div>
               
+            </div>
+          </div>
+        </div>
+
+        <!-- PANE 3: VANJANGI SUNRISE & CLOUD SEA LIVE TELEMETRY & HORIZON SIMULATOR -->
+        <div id="insightPaneSunrise" class="insight-pane" style="display:none;">
+          <div class="vanjangi-sunrise-card">
+            <div class="vs-header">
+              <div class="vs-title">
+                <span class="vs-icon">🌅</span>
+                <div>
+                  <h3>వనజాంగి కొండలు • మేఘ సముద్రం సూర్యోదయ మానిటర్</h3>
+                  <p>Vanjangi Hills (Megha Samudram) 360° Cloud Sea & Live Sunrise Horizon • 3,400 ft MSL</p>
+                </div>
+              </div>
+              <div class="vs-status-badge">
+                <span class="pulse-dot-gold"></span> PEAK VISIBILITY: 05:45 AM
+              </div>
+            </div>
+
+            <div class="vs-grid">
+              <!-- Sunrise Countdown Clock -->
+              <div class="vs-clock-card">
+                <span class="vs-clock-label">⏰ రేపటి సూర్యోదయ కౌంట్‌డౌన్ (Next Sunrise In)</span>
+                <div class="vs-countdown-display" id="vanjangiCountdown">00:00:00</div>
+                <small class="vs-clock-sub">సూర్యోదయ సమయం: <b>05:45:00 AM IST</b></small>
+              </div>
+
+              <!-- Cloud Inversion Telemetry -->
+              <div class="vs-cloud-meter-card">
+                <span class="vs-clock-label">☁️ మేఘ సముద్రం సాంద్రత (Cloud Inversion Index)</span>
+                <div class="vs-meter-val">
+                  <span class="vs-percent">94%</span>
+                  <span class="vs-grade">అద్భుతం (Prime Cloud Sea)</span>
+                </div>
+                <div class="cloud-progress-track">
+                  <div class="cloud-progress-fill" style="width: 94%;"></div>
+                </div>
+                <small class="vs-cloud-sub">ఉష్ణోగ్రత: <b>8°C</b> • గాలి వేగం: <b>6 km/h (Misty Calm)</b></small>
+              </div>
+            </div>
+
+            <!-- Virtual Sunrise Horizon Simulator Canvas -->
+            <div class="vs-simulator-box" id="vsSimulatorSky">
+              <div class="vs-sim-stars">✨ ✦ ⋆ ✦</div>
+              <div class="vs-sim-sun" id="vsSimSun"></div>
+              <div class="vs-sim-clouds">☁️ ☁️ ☁️ ☁️ ☁️ ☁️ ☁️ ☁️ ☁️</div>
+              <div class="vs-sim-caption" id="vsSimCaption">సూర్యోదయ దృశ్యం: తెల్లవారుజాము మంచు కొండలు (Pre-Dawn Horizon)</div>
+            </div>
+
+            <div class="vs-actions-row">
+              <button type="button" class="btn-vs-simulate" onclick="window.simulateVanjangiSunrise()">
+                🌄 సూర్యోదయ సిమ్యులేషన్ ప్లే చేయండి (Simulate Sunrise)
+              </button>
+              <button type="button" class="btn-vs-book" onclick="window.bookSunriseSpecialBus()">
+                🚍 04:15 AM సూర్యోదయ స్పెషల్ బస్సు బుక్ చేయండి (₹42) ➔
+              </button>
             </div>
           </div>
         </div>
@@ -991,6 +1282,63 @@
               </div>
 
               <div id="passQrContainer" style="background:#fff; padding:6px; border-radius:8px; display:flex; align-items:center; justify-content:center;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANE 3: VANJANGI SUNRISE & CLOUD SEA LIVE TELEMETRY & HORIZON SIMULATOR -->
+        <div id="insightPaneSunrise" class="insight-pane" style="display:none;">
+          <div class="vanjangi-sunrise-card">
+            <div class="vs-header">
+              <div class="vs-title">
+                <span class="vs-icon">🌅</span>
+                <div>
+                  <h3>వనజాంగి కొండలు • మేఘ సముద్రం సూర్యోదయ మానిటర్</h3>
+                  <p>Vanjangi Hills (Megha Samudram) 360° Cloud Sea & Live Sunrise Horizon • 3,400 ft MSL</p>
+                </div>
+              </div>
+              <div class="vs-status-badge">
+                <span class="pulse-dot-gold"></span> PEAK VISIBILITY: 05:45 AM
+              </div>
+            </div>
+
+            <div class="vs-grid">
+              <!-- Sunrise Countdown Clock -->
+              <div class="vs-clock-card">
+                <span class="vs-clock-label">⏰ రేపటి సూర్యోదయ కౌంట్‌డౌన్ (Next Sunrise In)</span>
+                <div class="vs-countdown-display" id="vanjangiCountdown">00:00:00</div>
+                <small class="vs-clock-sub">సూర్యోదయ సమయం: <b>05:45:00 AM IST</b></small>
+              </div>
+
+              <!-- Cloud Inversion Telemetry -->
+              <div class="vs-cloud-meter-card">
+                <span class="vs-clock-label">☁️ మేఘ సముద్రం సాంద్రత (Cloud Inversion Index)</span>
+                <div class="vs-meter-val">
+                  <span class="vs-percent">94%</span>
+                  <span class="vs-grade">అద్భుతం (Prime Cloud Sea)</span>
+                </div>
+                <div class="cloud-progress-track">
+                  <div class="cloud-progress-fill" style="width: 94%;"></div>
+                </div>
+                <small class="vs-cloud-sub">ఉష్ణోగ్రత: <b>8°C</b> • గాలి వేగం: <b>6 km/h (Misty Calm)</b></small>
+              </div>
+            </div>
+
+            <!-- Virtual Sunrise Horizon Simulator Canvas -->
+            <div class="vs-simulator-box" id="vsSimulatorSky">
+              <div class="vs-sim-stars">✨ ✦ ⋆ ✦</div>
+              <div class="vs-sim-sun" id="vsSimSun"></div>
+              <div class="vs-sim-clouds">☁️ ☁️ ☁️ ☁️ ☁️ ☁️ ☁️ ☁️ ☁️</div>
+              <div class="vs-sim-caption" id="vsSimCaption">సూర్యోదయ దృశ్యం: తెల్లవారుజాము మంచు కొండలు (Pre-Dawn Horizon)</div>
+            </div>
+
+            <div class="vs-actions-row">
+              <button type="button" class="btn-vs-simulate" onclick="window.simulateVanjangiSunrise()">
+                🌄 సూర్యోదయ సిమ్యులేషన్ ప్లే చేయండి (Simulate Sunrise)
+              </button>
+              <button type="button" class="btn-vs-book" onclick="window.bookSunriseSpecialBus()">
+                🚍 04:15 AM సూర్యోదయ స్పెషల్ బస్సు బుక్ చేయండి (₹42) ➔
+              </button>
             </div>
           </div>
         </div>
@@ -1373,6 +1721,63 @@
             </div>
           </div>
         </div>
+
+        <!-- PANE 3: VANJANGI SUNRISE & CLOUD SEA LIVE TELEMETRY & HORIZON SIMULATOR -->
+        <div id="insightPaneSunrise" class="insight-pane" style="display:none;">
+          <div class="vanjangi-sunrise-card">
+            <div class="vs-header">
+              <div class="vs-title">
+                <span class="vs-icon">🌅</span>
+                <div>
+                  <h3>వనజాంగి కొండలు • మేఘ సముద్రం సూర్యోదయ మానిటర్</h3>
+                  <p>Vanjangi Hills (Megha Samudram) 360° Cloud Sea & Live Sunrise Horizon • 3,400 ft MSL</p>
+                </div>
+              </div>
+              <div class="vs-status-badge">
+                <span class="pulse-dot-gold"></span> PEAK VISIBILITY: 05:45 AM
+              </div>
+            </div>
+
+            <div class="vs-grid">
+              <!-- Sunrise Countdown Clock -->
+              <div class="vs-clock-card">
+                <span class="vs-clock-label">⏰ రేపటి సూర్యోదయ కౌంట్‌డౌన్ (Next Sunrise In)</span>
+                <div class="vs-countdown-display" id="vanjangiCountdown">00:00:00</div>
+                <small class="vs-clock-sub">సూర్యోదయ సమయం: <b>05:45:00 AM IST</b></small>
+              </div>
+
+              <!-- Cloud Inversion Telemetry -->
+              <div class="vs-cloud-meter-card">
+                <span class="vs-clock-label">☁️ మేఘ సముద్రం సాంద్రత (Cloud Inversion Index)</span>
+                <div class="vs-meter-val">
+                  <span class="vs-percent">94%</span>
+                  <span class="vs-grade">అద్భుతం (Prime Cloud Sea)</span>
+                </div>
+                <div class="cloud-progress-track">
+                  <div class="cloud-progress-fill" style="width: 94%;"></div>
+                </div>
+                <small class="vs-cloud-sub">ఉష్ణోగ్రత: <b>8°C</b> • గాలి వేగం: <b>6 km/h (Misty Calm)</b></small>
+              </div>
+            </div>
+
+            <!-- Virtual Sunrise Horizon Simulator Canvas -->
+            <div class="vs-simulator-box" id="vsSimulatorSky">
+              <div class="vs-sim-stars">✨ ✦ ⋆ ✦</div>
+              <div class="vs-sim-sun" id="vsSimSun"></div>
+              <div class="vs-sim-clouds">☁️ ☁️ ☁️ ☁️ ☁️ ☁️ ☁️ ☁️ ☁️</div>
+              <div class="vs-sim-caption" id="vsSimCaption">సూర్యోదయ దృశ్యం: తెల్లవారుజాము మంచు కొండలు (Pre-Dawn Horizon)</div>
+            </div>
+
+            <div class="vs-actions-row">
+              <button type="button" class="btn-vs-simulate" onclick="window.simulateVanjangiSunrise()">
+                🌄 సూర్యోదయ సిమ్యులేషన్ ప్లే చేయండి (Simulate Sunrise)
+              </button>
+              <button type="button" class="btn-vs-book" onclick="window.bookSunriseSpecialBus()">
+                🚍 04:15 AM సూర్యోదయ స్పెషల్ బస్సు బుక్ చేయండి (₹42) ➔
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -1436,6 +1841,63 @@
             <input type="date" id="roomCheckOutDate" class="r-input">
           </div>
         </div>
+
+        <!-- PANE 3: VANJANGI SUNRISE & CLOUD SEA LIVE TELEMETRY & HORIZON SIMULATOR -->
+        <div id="insightPaneSunrise" class="insight-pane" style="display:none;">
+          <div class="vanjangi-sunrise-card">
+            <div class="vs-header">
+              <div class="vs-title">
+                <span class="vs-icon">🌅</span>
+                <div>
+                  <h3>వనజాంగి కొండలు • మేఘ సముద్రం సూర్యోదయ మానిటర్</h3>
+                  <p>Vanjangi Hills (Megha Samudram) 360° Cloud Sea & Live Sunrise Horizon • 3,400 ft MSL</p>
+                </div>
+              </div>
+              <div class="vs-status-badge">
+                <span class="pulse-dot-gold"></span> PEAK VISIBILITY: 05:45 AM
+              </div>
+            </div>
+
+            <div class="vs-grid">
+              <!-- Sunrise Countdown Clock -->
+              <div class="vs-clock-card">
+                <span class="vs-clock-label">⏰ రేపటి సూర్యోదయ కౌంట్‌డౌన్ (Next Sunrise In)</span>
+                <div class="vs-countdown-display" id="vanjangiCountdown">00:00:00</div>
+                <small class="vs-clock-sub">సూర్యోదయ సమయం: <b>05:45:00 AM IST</b></small>
+              </div>
+
+              <!-- Cloud Inversion Telemetry -->
+              <div class="vs-cloud-meter-card">
+                <span class="vs-clock-label">☁️ మేఘ సముద్రం సాంద్రత (Cloud Inversion Index)</span>
+                <div class="vs-meter-val">
+                  <span class="vs-percent">94%</span>
+                  <span class="vs-grade">అద్భుతం (Prime Cloud Sea)</span>
+                </div>
+                <div class="cloud-progress-track">
+                  <div class="cloud-progress-fill" style="width: 94%;"></div>
+                </div>
+                <small class="vs-cloud-sub">ఉష్ణోగ్రత: <b>8°C</b> • గాలి వేగం: <b>6 km/h (Misty Calm)</b></small>
+              </div>
+            </div>
+
+            <!-- Virtual Sunrise Horizon Simulator Canvas -->
+            <div class="vs-simulator-box" id="vsSimulatorSky">
+              <div class="vs-sim-stars">✨ ✦ ⋆ ✦</div>
+              <div class="vs-sim-sun" id="vsSimSun"></div>
+              <div class="vs-sim-clouds">☁️ ☁️ ☁️ ☁️ ☁️ ☁️ ☁️ ☁️ ☁️</div>
+              <div class="vs-sim-caption" id="vsSimCaption">సూర్యోదయ దృశ్యం: తెల్లవారుజాము మంచు కొండలు (Pre-Dawn Horizon)</div>
+            </div>
+
+            <div class="vs-actions-row">
+              <button type="button" class="btn-vs-simulate" onclick="window.simulateVanjangiSunrise()">
+                🌄 సూర్యోదయ సిమ్యులేషన్ ప్లే చేయండి (Simulate Sunrise)
+              </button>
+              <button type="button" class="btn-vs-book" onclick="window.bookSunriseSpecialBus()">
+                🚍 04:15 AM సూర్యోదయ స్పెషల్ బస్సు బుక్ చేయండి (₹42) ➔
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
 
       <!-- Generated Room Voucher Container -->
@@ -1473,6 +1935,63 @@
           <div>Price: <strong id="modalRoomPricePerNight">₹1,850</strong> / night</div>
           <div>Duration: <strong id="modalRoomNights">1 Night</strong></div>
           <div>Total: <strong id="modalRoomTotalFare" style="color:#16a34a; font-size:1.15rem;">₹1,850</strong></div>
+        </div>
+
+        <!-- PANE 3: VANJANGI SUNRISE & CLOUD SEA LIVE TELEMETRY & HORIZON SIMULATOR -->
+        <div id="insightPaneSunrise" class="insight-pane" style="display:none;">
+          <div class="vanjangi-sunrise-card">
+            <div class="vs-header">
+              <div class="vs-title">
+                <span class="vs-icon">🌅</span>
+                <div>
+                  <h3>వనజాంగి కొండలు • మేఘ సముద్రం సూర్యోదయ మానిటర్</h3>
+                  <p>Vanjangi Hills (Megha Samudram) 360° Cloud Sea & Live Sunrise Horizon • 3,400 ft MSL</p>
+                </div>
+              </div>
+              <div class="vs-status-badge">
+                <span class="pulse-dot-gold"></span> PEAK VISIBILITY: 05:45 AM
+              </div>
+            </div>
+
+            <div class="vs-grid">
+              <!-- Sunrise Countdown Clock -->
+              <div class="vs-clock-card">
+                <span class="vs-clock-label">⏰ రేపటి సూర్యోదయ కౌంట్‌డౌన్ (Next Sunrise In)</span>
+                <div class="vs-countdown-display" id="vanjangiCountdown">00:00:00</div>
+                <small class="vs-clock-sub">సూర్యోదయ సమయం: <b>05:45:00 AM IST</b></small>
+              </div>
+
+              <!-- Cloud Inversion Telemetry -->
+              <div class="vs-cloud-meter-card">
+                <span class="vs-clock-label">☁️ మేఘ సముద్రం సాంద్రత (Cloud Inversion Index)</span>
+                <div class="vs-meter-val">
+                  <span class="vs-percent">94%</span>
+                  <span class="vs-grade">అద్భుతం (Prime Cloud Sea)</span>
+                </div>
+                <div class="cloud-progress-track">
+                  <div class="cloud-progress-fill" style="width: 94%;"></div>
+                </div>
+                <small class="vs-cloud-sub">ఉష్ణోగ్రత: <b>8°C</b> • గాలి వేగం: <b>6 km/h (Misty Calm)</b></small>
+              </div>
+            </div>
+
+            <!-- Virtual Sunrise Horizon Simulator Canvas -->
+            <div class="vs-simulator-box" id="vsSimulatorSky">
+              <div class="vs-sim-stars">✨ ✦ ⋆ ✦</div>
+              <div class="vs-sim-sun" id="vsSimSun"></div>
+              <div class="vs-sim-clouds">☁️ ☁️ ☁️ ☁️ ☁️ ☁️ ☁️ ☁️ ☁️</div>
+              <div class="vs-sim-caption" id="vsSimCaption">సూర్యోదయ దృశ్యం: తెల్లవారుజాము మంచు కొండలు (Pre-Dawn Horizon)</div>
+            </div>
+
+            <div class="vs-actions-row">
+              <button type="button" class="btn-vs-simulate" onclick="window.simulateVanjangiSunrise()">
+                🌄 సూర్యోదయ సిమ్యులేషన్ ప్లే చేయండి (Simulate Sunrise)
+              </button>
+              <button type="button" class="btn-vs-book" onclick="window.bookSunriseSpecialBus()">
+                🚍 04:15 AM సూర్యోదయ స్పెషల్ బస్సు బుక్ చేయండి (₹42) ➔
+              </button>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -1538,6 +2057,63 @@
             SOS
             <span data-i18n="click_to_alert">CLICK TO ALERT</span>
           </button>
+        </div>
+
+        <!-- PANE 3: VANJANGI SUNRISE & CLOUD SEA LIVE TELEMETRY & HORIZON SIMULATOR -->
+        <div id="insightPaneSunrise" class="insight-pane" style="display:none;">
+          <div class="vanjangi-sunrise-card">
+            <div class="vs-header">
+              <div class="vs-title">
+                <span class="vs-icon">🌅</span>
+                <div>
+                  <h3>వనజాంగి కొండలు • మేఘ సముద్రం సూర్యోదయ మానిటర్</h3>
+                  <p>Vanjangi Hills (Megha Samudram) 360° Cloud Sea & Live Sunrise Horizon • 3,400 ft MSL</p>
+                </div>
+              </div>
+              <div class="vs-status-badge">
+                <span class="pulse-dot-gold"></span> PEAK VISIBILITY: 05:45 AM
+              </div>
+            </div>
+
+            <div class="vs-grid">
+              <!-- Sunrise Countdown Clock -->
+              <div class="vs-clock-card">
+                <span class="vs-clock-label">⏰ రేపటి సూర్యోదయ కౌంట్‌డౌన్ (Next Sunrise In)</span>
+                <div class="vs-countdown-display" id="vanjangiCountdown">00:00:00</div>
+                <small class="vs-clock-sub">సూర్యోదయ సమయం: <b>05:45:00 AM IST</b></small>
+              </div>
+
+              <!-- Cloud Inversion Telemetry -->
+              <div class="vs-cloud-meter-card">
+                <span class="vs-clock-label">☁️ మేఘ సముద్రం సాంద్రత (Cloud Inversion Index)</span>
+                <div class="vs-meter-val">
+                  <span class="vs-percent">94%</span>
+                  <span class="vs-grade">అద్భుతం (Prime Cloud Sea)</span>
+                </div>
+                <div class="cloud-progress-track">
+                  <div class="cloud-progress-fill" style="width: 94%;"></div>
+                </div>
+                <small class="vs-cloud-sub">ఉష్ణోగ్రత: <b>8°C</b> • గాలి వేగం: <b>6 km/h (Misty Calm)</b></small>
+              </div>
+            </div>
+
+            <!-- Virtual Sunrise Horizon Simulator Canvas -->
+            <div class="vs-simulator-box" id="vsSimulatorSky">
+              <div class="vs-sim-stars">✨ ✦ ⋆ ✦</div>
+              <div class="vs-sim-sun" id="vsSimSun"></div>
+              <div class="vs-sim-clouds">☁️ ☁️ ☁️ ☁️ ☁️ ☁️ ☁️ ☁️ ☁️</div>
+              <div class="vs-sim-caption" id="vsSimCaption">సూర్యోదయ దృశ్యం: తెల్లవారుజాము మంచు కొండలు (Pre-Dawn Horizon)</div>
+            </div>
+
+            <div class="vs-actions-row">
+              <button type="button" class="btn-vs-simulate" onclick="window.simulateVanjangiSunrise()">
+                🌄 సూర్యోదయ సిమ్యులేషన్ ప్లే చేయండి (Simulate Sunrise)
+              </button>
+              <button type="button" class="btn-vs-book" onclick="window.bookSunriseSpecialBus()">
+                🚍 04:15 AM సూర్యోదయ స్పెషల్ బస్సు బుక్ చేయండి (₹42) ➔
+              </button>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -1730,6 +2306,63 @@
             </table>
           </div>
         </div>
+
+        <!-- PANE 3: VANJANGI SUNRISE & CLOUD SEA LIVE TELEMETRY & HORIZON SIMULATOR -->
+        <div id="insightPaneSunrise" class="insight-pane" style="display:none;">
+          <div class="vanjangi-sunrise-card">
+            <div class="vs-header">
+              <div class="vs-title">
+                <span class="vs-icon">🌅</span>
+                <div>
+                  <h3>వనజాంగి కొండలు • మేఘ సముద్రం సూర్యోదయ మానిటర్</h3>
+                  <p>Vanjangi Hills (Megha Samudram) 360° Cloud Sea & Live Sunrise Horizon • 3,400 ft MSL</p>
+                </div>
+              </div>
+              <div class="vs-status-badge">
+                <span class="pulse-dot-gold"></span> PEAK VISIBILITY: 05:45 AM
+              </div>
+            </div>
+
+            <div class="vs-grid">
+              <!-- Sunrise Countdown Clock -->
+              <div class="vs-clock-card">
+                <span class="vs-clock-label">⏰ రేపటి సూర్యోదయ కౌంట్‌డౌన్ (Next Sunrise In)</span>
+                <div class="vs-countdown-display" id="vanjangiCountdown">00:00:00</div>
+                <small class="vs-clock-sub">సూర్యోదయ సమయం: <b>05:45:00 AM IST</b></small>
+              </div>
+
+              <!-- Cloud Inversion Telemetry -->
+              <div class="vs-cloud-meter-card">
+                <span class="vs-clock-label">☁️ మేఘ సముద్రం సాంద్రత (Cloud Inversion Index)</span>
+                <div class="vs-meter-val">
+                  <span class="vs-percent">94%</span>
+                  <span class="vs-grade">అద్భుతం (Prime Cloud Sea)</span>
+                </div>
+                <div class="cloud-progress-track">
+                  <div class="cloud-progress-fill" style="width: 94%;"></div>
+                </div>
+                <small class="vs-cloud-sub">ఉష్ణోగ్రత: <b>8°C</b> • గాలి వేగం: <b>6 km/h (Misty Calm)</b></small>
+              </div>
+            </div>
+
+            <!-- Virtual Sunrise Horizon Simulator Canvas -->
+            <div class="vs-simulator-box" id="vsSimulatorSky">
+              <div class="vs-sim-stars">✨ ✦ ⋆ ✦</div>
+              <div class="vs-sim-sun" id="vsSimSun"></div>
+              <div class="vs-sim-clouds">☁️ ☁️ ☁️ ☁️ ☁️ ☁️ ☁️ ☁️ ☁️</div>
+              <div class="vs-sim-caption" id="vsSimCaption">సూర్యోదయ దృశ్యం: తెల్లవారుజాము మంచు కొండలు (Pre-Dawn Horizon)</div>
+            </div>
+
+            <div class="vs-actions-row">
+              <button type="button" class="btn-vs-simulate" onclick="window.simulateVanjangiSunrise()">
+                🌄 సూర్యోదయ సిమ్యులేషన్ ప్లే చేయండి (Simulate Sunrise)
+              </button>
+              <button type="button" class="btn-vs-book" onclick="window.bookSunriseSpecialBus()">
+                🚍 04:15 AM సూర్యోదయ స్పెషల్ బస్సు బుక్ చేయండి (₹42) ➔
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -1759,6 +2392,63 @@
         <div class="admin-stat-card orange">
           <span data-i18n="active_buses">యాక్టివ్ ఘాట్ బస్సులు</span>
           <h3 id="adminStatLiveBuses">24</h3>
+        </div>
+
+        <!-- PANE 3: VANJANGI SUNRISE & CLOUD SEA LIVE TELEMETRY & HORIZON SIMULATOR -->
+        <div id="insightPaneSunrise" class="insight-pane" style="display:none;">
+          <div class="vanjangi-sunrise-card">
+            <div class="vs-header">
+              <div class="vs-title">
+                <span class="vs-icon">🌅</span>
+                <div>
+                  <h3>వనజాంగి కొండలు • మేఘ సముద్రం సూర్యోదయ మానిటర్</h3>
+                  <p>Vanjangi Hills (Megha Samudram) 360° Cloud Sea & Live Sunrise Horizon • 3,400 ft MSL</p>
+                </div>
+              </div>
+              <div class="vs-status-badge">
+                <span class="pulse-dot-gold"></span> PEAK VISIBILITY: 05:45 AM
+              </div>
+            </div>
+
+            <div class="vs-grid">
+              <!-- Sunrise Countdown Clock -->
+              <div class="vs-clock-card">
+                <span class="vs-clock-label">⏰ రేపటి సూర్యోదయ కౌంట్‌డౌన్ (Next Sunrise In)</span>
+                <div class="vs-countdown-display" id="vanjangiCountdown">00:00:00</div>
+                <small class="vs-clock-sub">సూర్యోదయ సమయం: <b>05:45:00 AM IST</b></small>
+              </div>
+
+              <!-- Cloud Inversion Telemetry -->
+              <div class="vs-cloud-meter-card">
+                <span class="vs-clock-label">☁️ మేఘ సముద్రం సాంద్రత (Cloud Inversion Index)</span>
+                <div class="vs-meter-val">
+                  <span class="vs-percent">94%</span>
+                  <span class="vs-grade">అద్భుతం (Prime Cloud Sea)</span>
+                </div>
+                <div class="cloud-progress-track">
+                  <div class="cloud-progress-fill" style="width: 94%;"></div>
+                </div>
+                <small class="vs-cloud-sub">ఉష్ణోగ్రత: <b>8°C</b> • గాలి వేగం: <b>6 km/h (Misty Calm)</b></small>
+              </div>
+            </div>
+
+            <!-- Virtual Sunrise Horizon Simulator Canvas -->
+            <div class="vs-simulator-box" id="vsSimulatorSky">
+              <div class="vs-sim-stars">✨ ✦ ⋆ ✦</div>
+              <div class="vs-sim-sun" id="vsSimSun"></div>
+              <div class="vs-sim-clouds">☁️ ☁️ ☁️ ☁️ ☁️ ☁️ ☁️ ☁️ ☁️</div>
+              <div class="vs-sim-caption" id="vsSimCaption">సూర్యోదయ దృశ్యం: తెల్లవారుజాము మంచు కొండలు (Pre-Dawn Horizon)</div>
+            </div>
+
+            <div class="vs-actions-row">
+              <button type="button" class="btn-vs-simulate" onclick="window.simulateVanjangiSunrise()">
+                🌄 సూర్యోదయ సిమ్యులేషన్ ప్లే చేయండి (Simulate Sunrise)
+              </button>
+              <button type="button" class="btn-vs-book" onclick="window.bookSunriseSpecialBus()">
+                🚍 04:15 AM సూర్యోదయ స్పెషల్ బస్సు బుక్ చేయండి (₹42) ➔
+              </button>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -1823,6 +2513,63 @@
       <div id="aiChatMessages" class="chat-messages-container">
         <div class="chat-msg bot" data-i18n="ai_initial_msg">
           నమస్కారం! నేను అల్లూరి AI సహాయకుడిని. బస్సు సమయాలు, టికెట్లు లేదా అత్యవసర సేవల గురించి నన్ను ఏదైనా అడగవచ్చు.
+        </div>
+
+        <!-- PANE 3: VANJANGI SUNRISE & CLOUD SEA LIVE TELEMETRY & HORIZON SIMULATOR -->
+        <div id="insightPaneSunrise" class="insight-pane" style="display:none;">
+          <div class="vanjangi-sunrise-card">
+            <div class="vs-header">
+              <div class="vs-title">
+                <span class="vs-icon">🌅</span>
+                <div>
+                  <h3>వనజాంగి కొండలు • మేఘ సముద్రం సూర్యోదయ మానిటర్</h3>
+                  <p>Vanjangi Hills (Megha Samudram) 360° Cloud Sea & Live Sunrise Horizon • 3,400 ft MSL</p>
+                </div>
+              </div>
+              <div class="vs-status-badge">
+                <span class="pulse-dot-gold"></span> PEAK VISIBILITY: 05:45 AM
+              </div>
+            </div>
+
+            <div class="vs-grid">
+              <!-- Sunrise Countdown Clock -->
+              <div class="vs-clock-card">
+                <span class="vs-clock-label">⏰ రేపటి సూర్యోదయ కౌంట్‌డౌన్ (Next Sunrise In)</span>
+                <div class="vs-countdown-display" id="vanjangiCountdown">00:00:00</div>
+                <small class="vs-clock-sub">సూర్యోదయ సమయం: <b>05:45:00 AM IST</b></small>
+              </div>
+
+              <!-- Cloud Inversion Telemetry -->
+              <div class="vs-cloud-meter-card">
+                <span class="vs-clock-label">☁️ మేఘ సముద్రం సాంద్రత (Cloud Inversion Index)</span>
+                <div class="vs-meter-val">
+                  <span class="vs-percent">94%</span>
+                  <span class="vs-grade">అద్భుతం (Prime Cloud Sea)</span>
+                </div>
+                <div class="cloud-progress-track">
+                  <div class="cloud-progress-fill" style="width: 94%;"></div>
+                </div>
+                <small class="vs-cloud-sub">ఉష్ణోగ్రత: <b>8°C</b> • గాలి వేగం: <b>6 km/h (Misty Calm)</b></small>
+              </div>
+            </div>
+
+            <!-- Virtual Sunrise Horizon Simulator Canvas -->
+            <div class="vs-simulator-box" id="vsSimulatorSky">
+              <div class="vs-sim-stars">✨ ✦ ⋆ ✦</div>
+              <div class="vs-sim-sun" id="vsSimSun"></div>
+              <div class="vs-sim-clouds">☁️ ☁️ ☁️ ☁️ ☁️ ☁️ ☁️ ☁️ ☁️</div>
+              <div class="vs-sim-caption" id="vsSimCaption">సూర్యోదయ దృశ్యం: తెల్లవారుజాము మంచు కొండలు (Pre-Dawn Horizon)</div>
+            </div>
+
+            <div class="vs-actions-row">
+              <button type="button" class="btn-vs-simulate" onclick="window.simulateVanjangiSunrise()">
+                🌄 సూర్యోదయ సిమ్యులేషన్ ప్లే చేయండి (Simulate Sunrise)
+              </button>
+              <button type="button" class="btn-vs-book" onclick="window.bookSunriseSpecialBus()">
+                🚍 04:15 AM సూర్యోదయ స్పెషల్ బస్సు బుక్ చేయండి (₹42) ➔
+              </button>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -1963,6 +2710,285 @@
             📞 <span data-i18n="call_now">వెంటనే కాల్ చేయండి</span> (112)
           </a>
           <button onclick="window.closeSosModal()" class="btn-ticket-action" style="background:#555;" data-i18n="close_btn">మూసివేయి (Close)</button>
+        </div>
+
+        <!-- PANE 3: VANJANGI SUNRISE & CLOUD SEA LIVE TELEMETRY & HORIZON SIMULATOR -->
+        <div id="insightPaneSunrise" class="insight-pane" style="display:none;">
+          <div class="vanjangi-sunrise-card">
+            <div class="vs-header">
+              <div class="vs-title">
+                <span class="vs-icon">🌅</span>
+                <div>
+                  <h3>వనజాంగి కొండలు • మేఘ సముద్రం సూర్యోదయ మానిటర్</h3>
+                  <p>Vanjangi Hills (Megha Samudram) 360° Cloud Sea & Live Sunrise Horizon • 3,400 ft MSL</p>
+                </div>
+              </div>
+              <div class="vs-status-badge">
+                <span class="pulse-dot-gold"></span> PEAK VISIBILITY: 05:45 AM
+              </div>
+            </div>
+
+            <div class="vs-grid">
+              <!-- Sunrise Countdown Clock -->
+              <div class="vs-clock-card">
+                <span class="vs-clock-label">⏰ రేపటి సూర్యోదయ కౌంట్‌డౌన్ (Next Sunrise In)</span>
+                <div class="vs-countdown-display" id="vanjangiCountdown">00:00:00</div>
+                <small class="vs-clock-sub">సూర్యోదయ సమయం: <b>05:45:00 AM IST</b></small>
+              </div>
+
+              <!-- Cloud Inversion Telemetry -->
+              <div class="vs-cloud-meter-card">
+                <span class="vs-clock-label">☁️ మేఘ సముద్రం సాంద్రత (Cloud Inversion Index)</span>
+                <div class="vs-meter-val">
+                  <span class="vs-percent">94%</span>
+                  <span class="vs-grade">అద్భుతం (Prime Cloud Sea)</span>
+                </div>
+                <div class="cloud-progress-track">
+                  <div class="cloud-progress-fill" style="width: 94%;"></div>
+                </div>
+                <small class="vs-cloud-sub">ఉష్ణోగ్రత: <b>8°C</b> • గాలి వేగం: <b>6 km/h (Misty Calm)</b></small>
+              </div>
+            </div>
+
+            <!-- Virtual Sunrise Horizon Simulator Canvas -->
+            <div class="vs-simulator-box" id="vsSimulatorSky">
+              <div class="vs-sim-stars">✨ ✦ ⋆ ✦</div>
+              <div class="vs-sim-sun" id="vsSimSun"></div>
+              <div class="vs-sim-clouds">☁️ ☁️ ☁️ ☁️ ☁️ ☁️ ☁️ ☁️ ☁️</div>
+              <div class="vs-sim-caption" id="vsSimCaption">సూర్యోదయ దృశ్యం: తెల్లవారుజాము మంచు కొండలు (Pre-Dawn Horizon)</div>
+            </div>
+
+            <div class="vs-actions-row">
+              <button type="button" class="btn-vs-simulate" onclick="window.simulateVanjangiSunrise()">
+                🌄 సూర్యోదయ సిమ్యులేషన్ ప్లే చేయండి (Simulate Sunrise)
+              </button>
+              <button type="button" class="btn-vs-book" onclick="window.bookSunriseSpecialBus()">
+                🚍 04:15 AM సూర్యోదయ స్పెషల్ బస్సు బుక్ చేయండి (₹42) ➔
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       FIGMA DESIGN SYSTEM & PROTOTYPE HUB MODAL
+  ======================================================== -->
+  <div id="figmaHubModal" class="modal-overlay figma-modal-overlay" style="display:none;" onclick="if(event.target===this) window.closeFigmaHubModal()">
+    <div class="modal-dialog figma-modal-dialog">
+      <div class="modal-content figma-modal-content">
+        <div class="figma-modal-header">
+          <div class="figma-header-title-wrap">
+            <div class="figma-brand-badge">
+              <svg width="20" height="20" viewBox="0 0 38 57" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M19 28.5C19 23.2533 23.2533 19 28.5 19C33.7467 19 38 23.2533 38 28.5C38 33.7467 33.7467 38 28.5 38C23.2533 38 19 33.7467 19 28.5Z" fill="#1ABCFE"/>
+                <path d="M0 47.5C0 42.2533 4.25329 38 9.5 38H19V47.5C19 52.7467 14.7467 57 9.5 57C4.25329 57 0 52.7467 0 47.5Z" fill="#0ACF83"/>
+                <path d="M19 0V19H28.5C33.7467 19 38 14.7467 38 9.5C38 4.25329 33.7467 0 28.5 0H19Z" fill="#FF7262"/>
+                <path d="M0 9.5C0 14.7467 4.25329 19 9.5 19H19V0H9.5C4.25329 0 0 4.25329 0 9.5Z" fill="#F24E1E"/>
+                <path d="M0 28.5C0 33.7467 4.25329 38 9.5 38H19V19H9.5C4.25329 19 0 23.2533 0 28.5Z" fill="#A259FF"/>
+              </svg>
+              <span>Figma Cloud Sync Active</span>
+            </div>
+            <h3>ALLURI ONE — Figma Design System & Prototype Hub</h3>
+            <p class="figma-file-key-sub">
+              File: <code class="figma-code-pill">r4SF87ylfDyAphnKFJ4wlB</code> • Workspace: <strong>Marri Sankar's Team</strong>
+            </p>
+          </div>
+          <button class="modal-close-btn" onclick="window.closeFigmaHubModal()" aria-label="Close Figma Hub">×</button>
+        </div>
+
+        <!-- Viewport Switcher Tabs -->
+        <div class="figma-tabs-bar">
+          <button id="figmaTabMobile" class="figma-tab-btn active" onclick="window.switchFigmaDevicePreview('mobile')">
+            📱 iPhone 16 Pro Citizen App
+          </button>
+          <button id="figmaTabConductor" class="figma-tab-btn" onclick="window.switchFigmaDevicePreview('conductor')">
+            🚍 iPad Conductor Boarding Console
+          </button>
+          <button id="figmaTabTokens" class="figma-tab-btn" onclick="window.switchFigmaDevicePreview('tokens')">
+            🎨 Design Tokens & UI Specs
+          </button>
+        </div>
+
+        <div class="figma-modal-body">
+          <!-- Mobile Frame View -->
+          <div id="figmaViewMobile" class="figma-view-pane active">
+            <div class="figma-device-stage">
+              <div class="iphone-bezel-frame">
+                <div class="iphone-dynamic-island">
+                  <div class="di-camera"></div>
+                  <div class="di-sensor"></div>
+                </div>
+                <div class="iphone-screen">
+                  <img src="images/figma_mobile_preview.png" alt="ALLURI ONE iPhone 16 Pro Citizen App" class="figma-frame-img" />
+                </div>
+                <div class="iphone-home-indicator"></div>
+              </div>
+              <div class="figma-frame-meta">
+                <div class="meta-tag">Figma Node ID: <code>1:33</code> (393 × 852 px)</div>
+                <h4>📱 Mobile Citizen Experience Frame</h4>
+                <p>Designed with iOS Human Interface Guidelines and APSRTC branding. Features Dynamic Island bus status, telemetry hero search, APSRTC live bus tracking banner, Stree Shakti zero-fare booking, Vanjangi Hills tourism audio guide, and 1-tap SOS safety beacon.</p>
+                <div class="figma-quick-actions">
+                  <a href="https://www.figma.com/design/r4SF87ylfDyAphnKFJ4wlB?node-id=1-33" target="_blank" rel="noopener noreferrer" class="btn-figma-deeplink">
+                    🔍 Open Mobile Frame in Figma ↗
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Conductor Frame View -->
+          <div id="figmaViewConductor" class="figma-view-pane" style="display:none;">
+            <div class="figma-device-stage tablet-stage">
+              <div class="ipad-bezel-frame">
+                <div class="ipad-camera-dot"></div>
+                <div class="ipad-screen">
+                  <img src="images/figma_conductor_preview.png" alt="ALLURI ONE Conductor Boarding Console" class="figma-frame-img" />
+                </div>
+                <div class="ipad-home-line"></div>
+              </div>
+              <div class="figma-frame-meta">
+                <div class="meta-tag">Figma Node ID: <code>1:64</code> (760 × 852 px)</div>
+                <h4>🚍 Conductor Telemetry & Boarding Tablet Frame</h4>
+                <p>Designed for field bus conductors in tribal ghat roads. Equipped with live telemetry metrics (Occupancy 38/52, Stree Shakti 24, Revenue ₹1,820), instant 4-digit OTP passenger validator, and real-time passenger manifest with instant board/deboard actions.</p>
+                <div class="figma-quick-actions">
+                  <a href="https://www.figma.com/design/r4SF87ylfDyAphnKFJ4wlB?node-id=1-64" target="_blank" rel="noopener noreferrer" class="btn-figma-deeplink">
+                    🔍 Open Conductor Console in Figma ↗
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tokens View -->
+          <div id="figmaViewTokens" class="figma-view-pane" style="display:none;">
+            <div class="figma-tokens-container">
+              <div class="figma-tokens-intro">
+                <h4>🎨 ALLURI ONE Design Tokens & Color Palette (Node <code>1:2</code>)</h4>
+                <p>Extracted directly from the live Figma variable collection and synchronized with the web stylesheet. Click any card to copy its Hex color.</p>
+              </div>
+              <div class="figma-token-cards-grid">
+                <div class="figma-token-card" onclick="window.copyTokenHex('#ff1a53', this)">
+                  <div class="token-swatch" style="background:#ff1a53;"></div>
+                  <div class="token-info">
+                    <span class="token-name">Primary Crimson</span>
+                    <code class="token-val">#ff1a53</code>
+                    <span class="token-use">Tribal Passion & Core CTA</span>
+                  </div>
+                </div>
+                <div class="figma-token-card" onclick="window.copyTokenHex('#38bdf8', this)">
+                  <div class="token-swatch" style="background:#38bdf8;"></div>
+                  <div class="token-info">
+                    <span class="token-name">Telugu Velugu Sky</span>
+                    <code class="token-val">#38bdf8</code>
+                    <span class="token-use">APSRTC Electric Highway</span>
+                  </div>
+                </div>
+                <div class="figma-token-card" onclick="window.copyTokenHex('#10b981', this)">
+                  <div class="token-swatch" style="background:#10b981;"></div>
+                  <div class="token-info">
+                    <span class="token-name">Emerald Shakti</span>
+                    <code class="token-val">#10b981</code>
+                    <span class="token-use">Stree Shakti Free & Boarded</span>
+                  </div>
+                </div>
+                <div class="figma-token-card" onclick="window.copyTokenHex('#f59e0b', this)">
+                  <div class="token-swatch" style="background:#f59e0b;"></div>
+                  <div class="token-info">
+                    <span class="token-name">Lambasingi Amber</span>
+                    <code class="token-val">#f59e0b</code>
+                    <span class="token-use">Sunrise Tourism & Gold Badges</span>
+                  </div>
+                </div>
+                <div class="figma-token-card" onclick="window.copyTokenHex('#ec4899', this)">
+                  <div class="token-swatch" style="background:#ec4899;"></div>
+                  <div class="token-info">
+                    <span class="token-name">Women Shakti Pink</span>
+                    <code class="token-val">#ec4899</code>
+                    <span class="token-use">Women Safety & Empowerment</span>
+                  </div>
+                </div>
+                <div class="figma-token-card" onclick="window.copyTokenHex('#0b1523', this)">
+                  <div class="token-swatch" style="background:#0b1523;"></div>
+                  <div class="token-info">
+                    <span class="token-name">Midnight Eastern Ghats</span>
+                    <code class="token-val">#0b1523</code>
+                    <span class="token-use">High-Contrast Surface Canvas</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="figma-modal-footer">
+          <div class="figma-footer-left">
+            <span class="figma-status-pulse"></span>
+            <span>Live Figma Cloud Canvas • Synced via Official Plugin API</span>
+          </div>
+          <div class="figma-footer-right">
+            <a href="https://www.figma.com/design/r4SF87ylfDyAphnKFJ4wlB" target="_blank" rel="noopener noreferrer" class="btn-figma-master">
+              🚀 Launch Figma Canvas in Browser ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- PANE 3: VANJANGI SUNRISE & CLOUD SEA LIVE TELEMETRY & HORIZON SIMULATOR -->
+        <div id="insightPaneSunrise" class="insight-pane" style="display:none;">
+          <div class="vanjangi-sunrise-card">
+            <div class="vs-header">
+              <div class="vs-title">
+                <span class="vs-icon">🌅</span>
+                <div>
+                  <h3>వనజాంగి కొండలు • మేఘ సముద్రం సూర్యోదయ మానిటర్</h3>
+                  <p>Vanjangi Hills (Megha Samudram) 360° Cloud Sea & Live Sunrise Horizon • 3,400 ft MSL</p>
+                </div>
+              </div>
+              <div class="vs-status-badge">
+                <span class="pulse-dot-gold"></span> PEAK VISIBILITY: 05:45 AM
+              </div>
+            </div>
+
+            <div class="vs-grid">
+              <!-- Sunrise Countdown Clock -->
+              <div class="vs-clock-card">
+                <span class="vs-clock-label">⏰ రేపటి సూర్యోదయ కౌంట్‌డౌన్ (Next Sunrise In)</span>
+                <div class="vs-countdown-display" id="vanjangiCountdown">00:00:00</div>
+                <small class="vs-clock-sub">సూర్యోదయ సమయం: <b>05:45:00 AM IST</b></small>
+              </div>
+
+              <!-- Cloud Inversion Telemetry -->
+              <div class="vs-cloud-meter-card">
+                <span class="vs-clock-label">☁️ మేఘ సముద్రం సాంద్రత (Cloud Inversion Index)</span>
+                <div class="vs-meter-val">
+                  <span class="vs-percent">94%</span>
+                  <span class="vs-grade">అద్భుతం (Prime Cloud Sea)</span>
+                </div>
+                <div class="cloud-progress-track">
+                  <div class="cloud-progress-fill" style="width: 94%;"></div>
+                </div>
+                <small class="vs-cloud-sub">ఉష్ణోగ్రత: <b>8°C</b> • గాలి వేగం: <b>6 km/h (Misty Calm)</b></small>
+              </div>
+            </div>
+
+            <!-- Virtual Sunrise Horizon Simulator Canvas -->
+            <div class="vs-simulator-box" id="vsSimulatorSky">
+              <div class="vs-sim-stars">✨ ✦ ⋆ ✦</div>
+              <div class="vs-sim-sun" id="vsSimSun"></div>
+              <div class="vs-sim-clouds">☁️ ☁️ ☁️ ☁️ ☁️ ☁️ ☁️ ☁️ ☁️</div>
+              <div class="vs-sim-caption" id="vsSimCaption">సూర్యోదయ దృశ్యం: తెల్లవారుజాము మంచు కొండలు (Pre-Dawn Horizon)</div>
+            </div>
+
+            <div class="vs-actions-row">
+              <button type="button" class="btn-vs-simulate" onclick="window.simulateVanjangiSunrise()">
+                🌄 సూర్యోదయ సిమ్యులేషన్ ప్లే చేయండి (Simulate Sunrise)
+              </button>
+              <button type="button" class="btn-vs-book" onclick="window.bookSunriseSpecialBus()">
+                🚍 04:15 AM సూర్యోదయ స్పెషల్ బస్సు బుక్ చేయండి (₹42) ➔
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </div>
